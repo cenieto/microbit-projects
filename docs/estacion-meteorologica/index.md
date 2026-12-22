@@ -22,7 +22,7 @@ Cada 15 minutos, la estación sube las medidas a internet. Desde el móvil puede
 
 ## Cómo está organizado
 
-Construirás la estación en cinco etapas. Empiezas sin cables, en la pantalla del ordenador, y terminas con la estación funcionando sola en el huerto:
+Primero, en la **etapa 0**, preparas el sitio de internet donde se guardarán las medidas y lo pruebas con unas medidas que escribes tú. Luego construirás la estación en cinco etapas. Empiezas sin cables, en la pantalla del ordenador, y terminas con la estación funcionando sola en el huerto:
 
 1. **Simulador:** pruebas el programa sin cables y subes tus primeras medidas a internet.
 2. **Primer sensor:** mides el aire de verdad, con la micro:bit conectada al ordenador.

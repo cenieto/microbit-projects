@@ -6,7 +6,7 @@
 
 Cada reto tiene **muchas soluciones correctas**. Aquí tienes algunas. Si la tuya es distinta pero hace lo que pide el reto, ¡también vale!
 
-Para usar una solución, cambia en MakeCode de **Bloques** a **JavaScript**, pega el programa y vuelve a **Bloques** para ver cómo queda.
+Las soluciones del reto 1 están en **bloques**: constrúyelas tú en MakeCode, bloque a bloque. Las de los demás retos son programas en JavaScript: para usarlas, cambia en MakeCode de **Bloques** a **JavaScript**, pega el programa y vuelve a **Bloques** para ver cómo queda.
 
 ## Reto 1: inventa las medidas { #reto-1 }
 
@@ -16,25 +16,18 @@ Vuelve al [reto 1, en la etapa 1](etapa-1-simulador.md).
 
     El botón **A** sube la presión y el botón **B** la baja. La humedad no cambia.
 
-    ```typescript
-    let simulatedPressureInHectopascals: number = 1013
-    let simulatedHumidityInPercent: number = 50
-    let simulatedBatteryVoltageInVolts: number = 3.9
-
+    ```blocks
+    let presion = 1013
+    let humedad = 50
+    let bateria = 3.9
     input.onButtonPressed(Button.A, function () {
-        simulatedPressureInHectopascals += 1
+        presion += 1
     })
     input.onButtonPressed(Button.B, function () {
-        simulatedPressureInHectopascals -= 1
+        presion += -1
     })
-
     basic.forever(function () {
-        serial.writeLine(
-            "T=" + input.temperature() +
-            ",P=" + simulatedPressureInHectopascals +
-            ",H=" + simulatedHumidityInPercent +
-            ",B=" + simulatedBatteryVoltageInVolts
-        )
+        serial.writeLine('{"temperatura":' + input.temperature() + ',"presion":' + presion + ',"humedad":' + humedad + ',"bateria":' + bateria + '}')
         basic.pause(20000)
     })
     ```
@@ -43,24 +36,14 @@ Vuelve al [reto 1, en la etapa 1](etapa-1-simulador.md).
 
     Cada vez, la presión cambia un poquito al azar, y la humedad también. El bloque **limitar** evita que la humedad baje de 0 o pase de 100.
 
-    ```typescript
-    let simulatedPressureInHectopascals: number = 1013
-    let simulatedHumidityInPercent: number = 50
-    let simulatedBatteryVoltageInVolts: number = 3.9
-
+    ```blocks
+    let presion = 1013
+    let humedad = 50
+    let bateria = 3.9
     basic.forever(function () {
-        simulatedPressureInHectopascals += randint(-1, 1)
-        simulatedHumidityInPercent = Math.constrain(
-            simulatedHumidityInPercent + randint(-2, 2),
-            0,
-            100
-        )
-        serial.writeLine(
-            "T=" + input.temperature() +
-            ",P=" + simulatedPressureInHectopascals +
-            ",H=" + simulatedHumidityInPercent +
-            ",B=" + simulatedBatteryVoltageInVolts
-        )
+        presion += randint(-1, 1)
+        humedad = Math.constrain(humedad + randint(-2, 2), 0, 100)
+        serial.writeLine('{"temperatura":' + input.temperature() + ',"presion":' + presion + ',"humedad":' + humedad + ',"bateria":' + bateria + '}')
         basic.pause(20000)
     })
     ```

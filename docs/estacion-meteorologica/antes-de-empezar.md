@@ -36,13 +36,14 @@ Sensor ──► micro:bit ──► internet ──► ThingSpeak ──► Gra
     - **Una etapa cada vez.** No pases a la siguiente etapa hasta que la anterior funcione **un día entero** sin fallos.
     - **La clave de ThingSpeak es secreta**, como una contraseña. No la enseñes en fotos ni la escribas en papeles que vayan a ver otras personas.
 
-## Las cinco etapas
+## Las etapas
 
-Vas a construir la estación en cinco etapas. Cada una añade algo nuevo:
+Vas a construir la estación en cinco etapas, después de una etapa 0 para preparar ThingSpeak. Cada una añade algo nuevo:
 
 | Etapa | Qué vas a hacer | ¿Cuándo está terminada? |
 |---|---|---|
-| [1](etapa-1-simulador.md) | Probar el programa en el simulador, sin cables, y subir sus medidas a ThingSpeak | Ves tus medidas de prueba en ThingSpeak |
+| [0](etapa-0-thingspeak.md) | Crear el canal de ThingSpeak y enviarle unas medidas escritas a mano | Ves tus medidas de prueba en ThingSpeak |
+| [1](etapa-1-simulador.md) | Probar el programa en el simulador, sin cables, y subir sus medidas a ThingSpeak | Ves las medidas del simulador en ThingSpeak |
 | [2](etapa-2-sensor.md) | Conectar el sensor y mandar los datos por el cable del ordenador | Llegan medidas de verdad a ThingSpeak |
 | [3](etapa-3-wifi.md) | Mandar los datos por el wifi, sin ordenador | Llegan datos con el ordenador apagado |
 | [4](etapa-4-red-movil.md) | Mandar los datos por la red de móviles | Llegan datos con el wifi apagado |
@@ -52,4 +53,4 @@ Vas a construir la estación en cinco etapas. Cada una añade algo nuevo:
 
     Ten a mano una libreta. Apunta la fecha, lo que hiciste en cada etapa, lo que falló y cómo lo arreglaste. Los científicos de verdad lo hacen siempre.
 
-¿Lo tienes todo claro? Pues [empieza por la etapa 1](etapa-1-simulador.md). ¡Adelante!
+¿Lo tienes todo claro? Pues [empieza por la etapa 0](etapa-0-thingspeak.md). ¡Adelante!

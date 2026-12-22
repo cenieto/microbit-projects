@@ -1,5 +1,6 @@
 * [Presentación](index.md)
 * [Antes de empezar](antes-de-empezar.md)
+* [Etapa 0: ThingSpeak](etapa-0-thingspeak.md)
 * [Etapa 1: el simulador](etapa-1-simulador.md)
 * [Etapa 2: el sensor](etapa-2-sensor.md)
 * [Etapa 3: el wifi](etapa-3-wifi.md)

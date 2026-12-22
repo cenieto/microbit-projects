@@ -1,0 +1,154 @@
+# Etapa 0: prepara ThingSpeak
+
+Antes de programar la micro:bit, vas a preparar el sitio de internet donde se guardarán las medidas: tu **canal de ThingSpeak**. Y lo vas a probar enviándole unas medidas que escribirás tú a mano.
+
+Así, cuando lleguen las medidas de verdad, ya sabrás que el canal funciona. Si algo falla más adelante, el problema no estará aquí.
+
+En esta etapa **no necesitas la micro:bit**. Solo el ordenador.
+
+## Paso 1: crea el canal de ThingSpeak
+
+**ThingSpeak** es la web donde se guardarán las medidas. Cada estación tiene su propio **canal**, que es como un cajón con compartimentos, uno para cada medida. Los compartimentos se llaman **campos** (*fields*, en inglés).
+
+!!! note "🧑 Con un adulto"
+
+    El adulto crea una cuenta gratuita en [ThingSpeak](https://thingspeak.com). Luego, en **Channels → New Channel**, crea un canal con estos cinco campos:
+
+    | Campo | Nombre |
+    |---|---|
+    | Field 1 | Tiempo |
+    | Field 2 | Temperatura |
+    | Field 3 | Presión |
+    | Field 4 | Humedad |
+    | Field 5 | Batería |
+
+    Para tener los cinco, marca las casillas de **Field 1** a **Field 5**. Al final de la página, pulsa **Save Channel**.
+
+    En la pestaña **API Keys** del canal está la **Write API Key**, la clave de escritura. Es la clave secreta de la que hablan las reglas de oro: con ella, el programa puede escribir en el canal. Apuntadla en un sitio seguro.
+
+    Apuntad también el **Channel ID**, el número del canal. Sale arriba, en la página del canal. Ese número no es secreto.
+
+## Paso 2: descarga el programa que envía los datos
+
+Para subir las medidas hay un programa que se llama **`estacion-thingspeak.exe`**. Funciona como un **cartero**: lee tus medidas de un archivo y las lleva a ThingSpeak, una a una.
+
+1. Crea una carpeta nueva que se llame `estacion`, por ejemplo en el Escritorio. Ahí guardarás todo lo de la estación.
+2. Entra en la [página de descargas del programa](https://github.com/cenieto/estacion-thingspeak/releases).
+3. Descarga la última versión de `estacion-thingspeak.exe`.
+4. Guárdalo en tu carpeta `estacion`.
+
+!!! note "🧑 Con un adulto"
+
+    Es un programa descargado de internet, así que Windows o el antivirus pueden avisar antes de abrirlo. Si sale **Windows protegió su PC**, el adulto comprueba que el programa viene de la página de arriba y decide si pulsa **Más información → Ejecutar de todas formas**.
+
+## Paso 3: escribe un archivo de medidas de prueba
+
+Vas a inventarte unas medidas y a escribirlas en un archivo. Las medidas se escriben en **JSON**.
+
+!!! info "¿Qué es JSON?"
+
+    **JSON** es una forma de escribir datos que entienden casi todos los programas del mundo. Cada medida tiene un **nombre** entre comillas, dos puntos `:` y su **valor**. Las medidas se separan con comas `,` y todo va entre llaves `{ }`:
+
+    ```json
+    {"temperatura":20,"presion":1013,"humedad":50,"bateria":3.9}
+    ```
+
+    Fíjate en que los nombres no llevan tilde: `presion` y `bateria`. ¡A los ordenadores las tildes les dan problemas! Y los decimales se escriben con punto, no con coma: `3.9`.
+
+    Si hay varias medidas, se ponen en una **lista**: entre corchetes `[ ]` y separadas por comas.
+
+1. Abre el **Bloc de notas** de Windows.
+2. Copia este texto y pégalo:
+
+    ```json
+    [
+    {"temperatura":20,"presion":1013,"humedad":50,"bateria":3.9},
+    {"temperatura":21,"presion":1012,"humedad":55,"bateria":3.9},
+    {"temperatura":23,"presion":1010,"humedad":60,"bateria":3.9},
+    {"temperatura":22,"presion":1008,"humedad":70,"bateria":3.9},
+    {"temperatura":19,"presion":1009,"humedad":80,"bateria":3.9}
+    ]
+    ```
+
+3. Cambia algunos números por los que tú quieras. Cada línea es una medida de la estación: ¿qué tiempo está haciendo en tu estación de mentira? ¿Va a llover?
+4. Guárdalo en **Archivo → Guardar como**:
+    - Busca tu carpeta `estacion`.
+    - En **Tipo**, elige **Todos los archivos (\*.\*)**.
+    - En **Nombre**, escribe `prueba.json`.
+    - Pulsa **Guardar**.
+
+!!! tip "Si no te sale"
+
+    Si te cuesta escribirlo, puedes [descargar el archivo de prueba](prueba.json){ download="prueba.json" } y guardarlo en tu carpeta `estacion`. Pero inténtalo antes: ¡en la etapa 1 tu micro:bit escribirá líneas como estas!
+
+!!! warning "Cuidado con las comas"
+
+    Todas las líneas de medidas terminan con una coma `,` menos la última. Si una línea tiene un error, el programa se la salta y te avisa.
+
+## Paso 4: envía las medidas a ThingSpeak
+
+1. Abre tu carpeta `estacion` y haz doble clic en `estacion-thingspeak.exe`. Se abrirá la ventana del programa.
+2. Rellénala de arriba abajo:
+
+    | En la ventana | Qué pones |
+    |---|---|
+    | **1. Clave de escritura** | La **Write API Key** del canal. Pulsa **Ver** si quieres comprobar que está bien escrita |
+    | **2. Segundos entre envíos** | Déjalo en **20** |
+    | **3. Qué variable va en cada campo** | Ya viene bien puesto, como en el canal: `(hora de subida)` en el Field 1, `temperatura` en el 2, `presion` en el 3, `humedad` en el 4 y `bateria` en el 5. No lo cambies |
+    | **4. Fichero de datos** | Pulsa **Elegir fichero…** y elige tu `prueba.json` |
+
+3. Pulsa **Empezar a enviar**. El programa enviará una línea cada 20 segundos, y te avisará abajo por cada una:
+
+    ```
+    Entrada 1 subida: temperatura=20, presion=1013, humedad=50, bateria=3.9
+    Entrada 2 subida: temperatura=21, presion=1012, humedad=55, bateria=3.9
+    ...
+    ```
+
+4. Cuando ponga **No quedan líneas por enviar**, es que ha enviado todas. Pulsa **Parar** y cierra la ventana.
+
+!!! note "🧑 Con un adulto"
+
+    La clave se queda escrita en la ventana mientras está abierta. Cerradla al terminar y no hagáis capturas de pantalla con la clave a la vista.
+
+!!! info "¿Por qué tarda tanto?"
+
+    ThingSpeak gratis solo deja subir un dato **cada 15 segundos**. Si se manda más rápido, **tira los datos sin avisar**. Por eso el programa espera 20 segundos entre una línea y la siguiente, y no te deja poner menos de 15. Con 5 líneas, tardará un minuto y medio.
+
+!!! tip "Si sale un mensaje en rojo"
+
+    - **ThingSpeak no ha guardado los datos. Revisa la clave de escritura:** la clave está mal copiada, o es la *Read API Key* en vez de la *Write API Key*.
+    - **No puedo conectar con ThingSpeak. ¿Hay internet?:** comprueba que el ordenador tiene internet.
+    - **La línea ... del fichero no tiene datos JSON:** esa línea tiene un error. Ábrela en el Bloc de notas y busca la coma, la comilla o la llave que falta.
+
+## Paso 5: mira tus medidas en ThingSpeak
+
+1. Entra en ThingSpeak, abre tu canal y ve a la pestaña **Private View**.
+2. Verás una gráfica por cada campo. Las de **Temperatura**, **Presión**, **Humedad** y **Batería** tienen que tener 5 puntos, los de tu archivo.
+
+La gráfica de **Tiempo** sale vacía: es normal. Ese campo guarda la hora a la que se envió cada medida, que es un texto y no un número, así que no se puede dibujar.
+
+## 🧪 Experimento: rompe una línea
+
+¿Qué pasa si una medida no está bien escrita en JSON? ¡Compruébalo!
+
+1. Abre `prueba.json` en el Bloc de notas y añade al final, antes del `]`, una línea con un error. Por ejemplo, sin las comillas de `humedad`:
+
+    ```json
+    {"temperatura":20,"presion":1013,humedad:50,"bateria":3.9}
+    ```
+
+    Pon una coma al final de la línea de antes, para que siga siendo una lista. Guarda el archivo.
+
+2. Envíalo otra vez con el programa. ¿Qué te dice de esa línea? ¿Ha llegado a ThingSpeak?
+
+Así de exigentes son los ordenadores: si falta una comilla, ya no entienden nada. Acuérdate en la etapa 1, cuando tu micro:bit escriba sus propias líneas.
+
+## ¿Lo has conseguido?
+
+- [ ] Tienes un canal de ThingSpeak con los cinco campos, y tenéis apuntadas la **Write API Key** y el **Channel ID**.
+- [ ] Tienes `estacion-thingspeak.exe` y `prueba.json` en tu carpeta `estacion`.
+- [ ] El programa ha escrito `Entrada ... subida` por cada línea.
+- [ ] En ThingSpeak, las gráficas del canal tienen tus puntos.
+
+¡Ya tienes dónde guardar las medidas! Ahora toca que las mida una micro:bit: [sigue con la etapa 1](etapa-1-simulador.md).

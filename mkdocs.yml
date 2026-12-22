@@ -26,6 +26,12 @@ theme:
         icon: material/brightness-4
         name: Switch to light mode
 
+extra_javascript:
+  - javascripts/makecode-blocks.js
+
+extra_css:
+  - stylesheets/makecode-blocks.css
+
 plugins:
   - search
   - literate-nav:
@@ -35,7 +41,12 @@ markdown_extensions:
   - admonition
   - attr_list
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        # ```blocks se dibuja como bloques de MakeCode (ver docs/javascripts/makecode-blocks.js)
+        - name: blocks
+          class: makecode-blocks
+          format: !!python/name:pymdownx.superfences.fence_div_format
   - pymdownx.highlight
   - pymdownx.keys
   - pymdownx.tasklist:

@@ -2,7 +2,7 @@
 
 En esta etapa **no necesitas cables ni placas**. Solo el ordenador. Vas a escribir el programa de la micro:bit y a probarlo en el **simulador**, que es una micro:bit de mentira que vive en la pantalla.
 
-Después guardarás las medidas del simulador en un archivo y, con un programa del ordenador, las subirás a **ThingSpeak**. ¡Tus primeros datos en internet!
+Después guardarás las medidas del simulador en un archivo y, con el programa de la [etapa 0](etapa-0-thingspeak.md), las subirás a tu canal de **ThingSpeak**. ¡Tus primeras medidas de una micro:bit en internet!
 
 El simulador tiene termómetro, pero no tiene sensor de presión ni de humedad. Así que de momento tendrás que **inventarte** esas medidas. ¿Cómo? Eso lo decides tú.
 
@@ -17,20 +17,26 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
 
 !!! abstract "Tu programa tiene que..."
 
-    1. Cada **20 segundos**, escribir por el **puerto serie** una línea con las cuatro medidas, exactamente con esta forma:
+    1. Cada **20 segundos**, escribir por el **puerto serie** una línea con las cuatro medidas en formato **JSON**, exactamente con esta forma:
 
-        ```
-        T=21,P=1013,H=50,B=3.9
+        ```json
+        {"temperatura":21,"presion":1013,"humedad":50,"bateria":3.9}
         ```
 
-        | Letra | Medida | Valores que tienen sentido |
+        | Nombre | Medida | Valores que tienen sentido |
         |---|---|---|
-        | `T` | Temperatura en °C | La de verdad: el simulador tiene termómetro |
-        | `P` | Presión en hPa | Entre 980 y 1040. Lo normal es unos 1013 |
-        | `H` | Humedad en % | Entre 0 y 100 |
-        | `B` | Batería en voltios | 3.9, de momento no cambia |
+        | `temperatura` | Temperatura en °C | La de verdad: el simulador tiene termómetro |
+        | `presion` | Presión en hPa | Entre 980 y 1040. Lo normal es unos 1013 |
+        | `humedad` | Humedad en % | Entre 0 y 100 |
+        | `bateria` | Batería en voltios | 3.9, de momento no cambia |
 
     2. Hacer que la **presión** y la **humedad** cambien. Si siempre valen lo mismo, ¡las gráficas serán una raya aburrida!
+
+!!! info "¿Te acuerdas del JSON?"
+
+    Es lo mismo que escribiste a mano en el archivo de prueba de la [etapa 0](etapa-0-thingspeak.md#paso-3-escribe-un-archivo-de-medidas-de-prueba). Cada medida tiene un **nombre** entre comillas, dos puntos `:` y su **valor**. Las medidas se separan con comas `,` y todo va entre llaves `{ }`.
+
+    Fíjate en que los nombres no llevan tilde: `presion` y `bateria`. ¡A los ordenadores las tildes les dan problemas! Ahora no hacen falta los corchetes `[ ]` ni la coma del final: la micro:bit escribe cada medida en su propia línea.
 
 No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y busca tu manera.
 
@@ -38,6 +44,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
 
     - Para escribir por el puerto serie: **Avanzado → Serie → serie escribir línea**.
     - Para pegar textos y números en una sola línea: **Avanzado → Texto → unir**. Pulsa el **+** del bloque para añadir más trozos.
+    - Las llaves, las comillas, los dos puntos y las comas son **texto**: escríbelos dentro de los bloques de texto del **unir**, junto a los nombres. Por ejemplo, el primer trozo es `{"temperatura":` y el segundo es el bloque de temperatura.
     - Para la temperatura: **Entrada → temperatura (°C)**.
     - Para esperar: **Básico → pausa (ms)**. Recuerda que 1 segundo son 1000 milisegundos.
 
@@ -45,7 +52,17 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
 
     En **variables**. Crea una para la presión, otra para la humedad y otra para la batería. Dales un valor al principio, en el bloque **al iniciar**: por ejemplo 1013, 50 y 3.9.
 
-??? tip "Pista 3: ¿cómo hago que cambien?"
+??? tip "Pista 3: ¿cómo empiezo el bloque unir?"
+
+    Así empieza. Cada trozo de texto termina justo antes de un número y el siguiente empieza con una coma:
+
+    ```blocks
+    serial.writeLine('{"temperatura":' + input.temperature() + ',"presion":' + 1013 + '}')
+    ```
+
+    Faltan la humedad y la batería: añade más trozos con el **+** y termina con `}`. Y cambia el `1013` por tu variable de la presión.
+
+??? tip "Pista 4: ¿cómo hago que cambien?"
 
     Hay muchas formas. Aquí tienes dos ideas:
 
@@ -63,94 +80,76 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
 1. En el simulador aparecerá un botón **Mostrar consola**. Púlsalo para ver lo que escribe la micro:bit.
 2. Espera 20 segundos. Debe aparecer una línea parecida a esta:
 
-    ```
-    T=21,P=1013,H=50,B=3.9
+    ```json
+    {"temperatura":21,"presion":1013,"humedad":50,"bateria":3.9}
     ```
 
 3. Mueve el **termómetro** del simulador. Si tu programa usa botones, púlsalos. Espera a la siguiente línea.
 
 ### ¿Funciona el simulador?
 
-- [ ] Al mover el termómetro, cambia el número que va detrás de `T=`.
-- [ ] Los números de `P=` y `H=` cambian y tienen valores con sentido.
-- [ ] La línea siempre tiene la forma `T=..,P=..,H=..,B=..` y ocupa una sola línea.
+- [ ] Al mover el termómetro, cambia el número que va detrás de `"temperatura":`.
+- [ ] Los números de `"presion":` y `"humedad":` cambian y tienen valores con sentido.
+- [ ] La línea empieza por `{`, termina por `}` y ocupa una sola línea.
+- [ ] Cada nombre está entre comillas y no hay espacios ni comas de más.
 
 !!! warning "No cambies la forma de la línea"
 
-    Esa línea es el **idioma** que usa la micro:bit para hablar con el programa del ordenador. Si cambias una letra o una coma, el programa no la entenderá.
+    Esa línea es el **idioma** que usa la micro:bit para hablar con el programa del ordenador. Si te falta unas comillas, una coma o una llave, o cambias un nombre, el programa no la entenderá.
 
-## Paso 4: prepara tu canal de ThingSpeak
+## Paso 4: prepara el panel de Grafana
 
-**ThingSpeak** es la web donde se guardarán las medidas. Cada estación tiene su propio **canal**, que es como un cajón con cinco compartimentos, uno para cada medida.
+Tu canal de ThingSpeak ya está listo desde la [etapa 0](etapa-0-thingspeak.md). Ahora falta **Grafana**, la web que convierte las medidas en gráficas bonitas para el móvil.
 
 !!! note "🧑 Con un adulto"
 
-    El adulto crea una cuenta gratuita en [ThingSpeak](https://thingspeak.com). Luego, en **Channels → New Channel**, crea un canal con estos cinco campos:
-
-    | Campo | Nombre |
-    |---|---|
-    | Field 1 | Tiempo |
-    | Field 2 | Temperatura |
-    | Field 3 | Presión |
-    | Field 4 | Humedad |
-    | Field 5 | Batería |
-
-    En la pestaña **API Keys** del canal está la **Write API Key**, la clave de escritura. Es la clave secreta de la que hablan las reglas de oro: con ella, el programa puede escribir en el canal. Apuntadla en un sitio seguro.
-
-    También prepara el panel de **Grafana Cloud**. Cada gráfica lee las medidas del canal y elige su campo: la temperatura del campo 2, la presión del 3 y la humedad del 4.
+    El adulto prepara el panel de **Grafana Cloud**. Cada gráfica lee las medidas del canal y elige su campo: la temperatura del campo 2, la presión del 3 y la humedad del 4.
 
 ## Paso 5: guarda las medidas en un archivo
 
 1. Vuelve a poner en marcha el simulador y abre la consola.
 2. Deja que escriba unas **10 líneas**. Tardará unos 3 minutos. Mientras tanto, mueve el termómetro (y pulsa los botones, si tu programa los usa): así, luego, las gráficas tendrán subidas y bajadas.
 3. Encima de la consola hay un botón para **descargar** los datos, con una flecha hacia abajo. Púlsalo. Se guardará un archivo en tu carpeta **Descargas**.
-4. Busca el archivo, cámbiale el nombre a `datos` y muévelo a una carpeta nueva que se llame `estacion`, por ejemplo en el Escritorio.
+4. Busca el archivo, cámbiale el nombre a `datos` y muévelo a tu carpeta `estacion`, la de la etapa 0.
 
 !!! tip "Si no encuentras el botón de descargar"
 
     Selecciona con el ratón todas las líneas de la consola, cópialas (++ctrl+c++), pégalas en el **Bloc de notas** (++ctrl+v++) y guarda el archivo como `datos.txt` en la carpeta `estacion`.
 
-## Paso 6: descarga el programa que envía los datos
+## Paso 6: envía las medidas a ThingSpeak
 
-El simulador no puede llegar a internet. Para subir las medidas hay un programa que se llama **`estacion-thingspeak.exe`**. Funciona como un **cartero**: lee tus medidas y las lleva a ThingSpeak, una a una.
+El simulador no puede llegar a internet. Para subir sus medidas usarás el cartero de la etapa 0: el programa **`estacion-thingspeak.exe`**.
 
-1. Entra en la [página de descargas del programa](https://github.com/cenieto/estacion-thingspeak/releases).
-2. Descarga la última versión de `estacion-thingspeak.exe`.
-3. Guárdalo en tu carpeta `estacion`, junto al archivo de datos.
+1. Abre tu carpeta `estacion` y haz doble clic en `estacion-thingspeak.exe`.
+2. Rellena la ventana como en la [etapa 0](etapa-0-thingspeak.md#paso-4-envia-las-medidas-a-thingspeak): la **clave de escritura**, **20** segundos entre envíos y los campos como vienen. La única diferencia es el fichero: pulsa **Elegir fichero…** y elige tu archivo `datos`, no el `prueba.json`.
 
-!!! note "🧑 Con un adulto"
+    !!! tip "Si no ves tu archivo"
 
-    Es un programa descargado de internet, así que Windows o el antivirus pueden avisar antes de abrirlo. El adulto comprueba que viene de la página de arriba y decide si se ejecuta.
+        En la ventana de elegir, abajo a la derecha, cambia **Ficheros de datos** por **Todos los ficheros**.
 
-## Paso 7: envía las medidas a ThingSpeak
-
-1. Abre la carpeta `estacion`.
-2. Haz clic en la **barra de direcciones** de la carpeta (donde pone la ruta), escribe `cmd` y pulsa ++enter++. Se abrirá una ventana negra: la **terminal**. Ya está dentro de tu carpeta.
-3. Escribe esta orden, cambiando `TU_CLAVE` por la clave de escritura y `datos.txt` por el nombre de tu archivo:
+3. Pulsa **Empezar a enviar**. El programa irá subiendo las líneas, una cada 20 segundos, y te avisará por cada una:
 
     ```
-    estacion-thingspeak.exe fichero --clave TU_CLAVE --fichero datos.txt
-    ```
-
-4. Pulsa ++enter++. El programa irá subiendo las líneas, una cada 20 segundos, y te avisará con un mensaje por cada una:
-
-    ```
-    Entrada 1 subida
-    Entrada 2 subida
+    Entrada 6 subida: temperatura=21, presion=1013, humedad=50, bateria=3.9
+    Entrada 7 subida: temperatura=22, presion=1012, humedad=51, bateria=3.9
     ...
     ```
 
+    Los números de entrada siguen por donde se quedaron en la etapa 0: el canal es el mismo.
+
+4. Cuando ponga **No quedan líneas por enviar**, es que ha subido todas. Pulsa **Parar** y cierra la ventana.
+
 !!! note "🧑 Con un adulto"
 
-    La clave se queda escrita en la terminal. Cerrad la ventana al terminar y no hagáis capturas de pantalla.
+    La clave se queda escrita en la ventana mientras está abierta. Cerradla al terminar y no hagáis capturas de pantalla con la clave a la vista.
 
-!!! info "¿Por qué tarda tanto?"
+!!! info "Si el archivo trae otras cosas"
 
-    ThingSpeak gratis solo deja subir un dato **cada 15 segundos**. Si se manda más rápido, **tira los datos sin avisar**. Por eso el programa espera 20 segundos entre una línea y la siguiente. Con 10 líneas, tardará unos 3 minutos.
+    La consola de MakeCode a veces apunta la hora delante de cada línea. No pasa nada: el programa busca lo que hay entre `{` y `}` y se salta lo demás. Si una línea no tiene JSON, te lo dice en rojo y sigue con la siguiente.
 
 ## ¿Lo has conseguido?
 
-- [ ] El simulador escribe las líneas con la forma `T=..,P=..,H=..,B=..`.
+- [ ] El simulador escribe las líneas en JSON, con la forma `{"temperatura":..,"presion":..,"humedad":..,"bateria":..}`.
 - [ ] Tienes el archivo de datos en la carpeta `estacion`.
 - [ ] El programa ha escrito `Entrada ... subida` por cada línea.
 - [ ] En ThingSpeak, las gráficas del canal tienen tus puntos. ¿Ves cómo suben y bajan tus medidas inventadas?
