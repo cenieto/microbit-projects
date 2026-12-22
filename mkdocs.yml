@@ -1,6 +1,11 @@
 site_name: Proyectos con micro:bit
+site_url: https://cenieto.github.io/microbit-projects/
+repo_url: https://github.com/cenieto/microbit-projects
+exclude_docs: navigation.md
+
 theme:
   name: material
+  language: es
   features:
     - navigation.footer
   font:
