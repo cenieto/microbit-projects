@@ -14,7 +14,7 @@ Niños de unos 11 años que ya programan en MakeCode y trabajan con un adulto, e
 
 ## Estación meteorológica
 
-Etapas: 0 ThingSpeak, 1 simulador, 2 sensor por USB, 3 wifi, 4 red móvil, 5 energía solar. El menú está en `docs/estacion-meteorologica/navigation.md` (mkdocs-literate-nav): una página nueva va también ahí, y en las tablas de `index.md` y `antes-de-empezar.md`.
+Etapas: 0 ThingSpeak, 1 simulador, 2 sensor por USB, 3 wifi, 4 red móvil, 5 energía solar. La `ficha-de-diseno.md` es la hoja donde el niño apunta resultados (mapeo de campos, consumo de datos por mensaje y al día y a 30 días con un mensaje al minuto y a la hora, comprobación de campos): las etapas 0 a 3 remiten a ella. El menú está en `docs/estacion-meteorologica/navigation.md` (mkdocs-literate-nav): una página nueva va también ahí, y en las tablas de `index.md` y `antes-de-empezar.md`.
 
 Hay dos cosas que comparten todas las etapas y no se cambian sin revisar las demás:
 
@@ -25,9 +25,7 @@ Hay dos cosas que comparten todas las etapas y no se cambian sin revisar las dem
 
 ## El programa `estacion-thingspeak.exe`
 
-Vive en otro repositorio, `microbit-projects-tools`. Es una ventana: clave de escritura, segundos entre envíos (15 como mínimo), qué variable va en cada campo y un fichero elegido con el ratón. Las etapas 0 y 1 citan sus textos exactos ("Empezar a enviar", "Elegir fichero…", "No quedan líneas por enviar", "Entrada N subida: ..."): si cambian allí, cambian aquí.
-
-Pendiente: la etapa 2 usa `estacion-thingspeak.exe usb --puerto COM3` desde la terminal, que el programa no tiene. Hay que reescribir esa página cuando exista la lectura por USB en la ventana.
+Vive en otro repositorio, `microbit-projects-tools`, y se descarga de sus releases (el workflow lo construye al publicar una release). Es una ventana con la clave y el número del canal, qué variable va en cada campo y dos pestañas: **Fichero** (segundos entre envíos y un fichero elegido con el ratón, que se comprueba al elegirlo) y **USB** (puerto de la micro:bit; lee el cable cada segundo y sube la última línea). La ventana ejecuta la línea de órdenes (`estacion-thingspeak fichero|usb`), y cuenta los bytes de cada mensaje, con el *handshake*. Las etapas citan sus textos exactos ("Empezar a enviar", "Elegir fichero…", "Buscar puertos", "El fichero está bien", "No quedan líneas por enviar", "Entrada N subida: ...", "Consumo medio por mensaje"): si cambian allí, cambian aquí.
 
 ## Bloques de MakeCode
 

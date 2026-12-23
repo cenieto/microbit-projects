@@ -53,4 +53,6 @@ Vas a construir la estación en cinco etapas, después de una etapa 0 para prepa
 
     Ten a mano una libreta. Apunta la fecha, lo que hiciste en cada etapa, lo que falló y cómo lo arreglaste. Los científicos de verdad lo hacen siempre.
 
+    Además hay una [ficha de diseño](ficha-de-diseno.md) donde apuntar los resultados: el mapeo de los campos y cuántos datos gasta tu estación.
+
 ¿Lo tienes todo claro? Pues [empieza por la etapa 0](etapa-0-thingspeak.md). ¡Adelante!

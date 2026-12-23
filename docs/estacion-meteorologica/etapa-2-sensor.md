@@ -1,6 +1,6 @@
 # Etapa 2: tu primer sensor de verdad
 
-Ahora la micro:bit va a medir el aire de verdad con el sensor **BME280**. La micro:bit estará conectada al ordenador por el cable USB, y el programa `estacion-thingspeak.exe` de la etapa 1 leerá las medidas por el cable y las subirá a ThingSpeak al momento.
+Ahora la micro:bit va a medir el aire de verdad con el sensor **BME280**. La micro:bit estará conectada al ordenador por el cable USB, y el programa `estacion-thingspeak.exe` de las etapas anteriores leerá las medidas por el cable y las subirá a ThingSpeak al momento.
 
 ## Qué necesitas
 
@@ -13,7 +13,7 @@ Ahora la micro:bit va a medir el aire de verdad con el sensor **BME280**. La mic
 Además, de la etapa 1 necesitas:
 
 - [ ] La **clave de escritura** de tu canal de ThingSpeak
-- [ ] El programa `estacion-thingspeak.exe` en tu carpeta `estacion`
+- [ ] El **número del canal** y el programa `estacion-thingspeak.exe` en tu carpeta `estacion`
 
 ## Paso 1: conecta el sensor
 
@@ -42,7 +42,7 @@ Además, de la etapa 1 necesitas:
 1. Abre tu proyecto `estacion` en MakeCode.
 2. Pulsa **Extensiones** (está en la lista de bloques, abajo), busca `BME280` y añádela.
 3. Aparecerá una categoría nueva de bloques. En ella hay bloques para leer la **presión** y la **humedad**.
-4. Ahora cambia los números inventados por los de verdad:
+4. Ahora cambia los números inventados por los de verdad. La línea que escribe la micro:bit **no cambia**: tiene los mismos nombres y el mismo orden que en la etapa 1, para que cada medida caiga en el mismo campo de ThingSpeak.
     - Donde ponía la variable de **presión**, pon el bloque de presión del BME280.
     - Donde ponía la variable de **humedad**, pon el bloque de humedad del BME280.
     - Si la extensión tiene bloque de temperatura, úsalo también: es más preciso que el termómetro de la micro:bit.
@@ -70,16 +70,18 @@ El ordenador le da un nombre al cable de la micro:bit, que se llama **puerto**. 
 
 Ahora el programa no lee un archivo, sino **el cable**: cada vez que la micro:bit escribe una línea, el programa la sube a ThingSpeak. Por eso se dice que hace de **puente**.
 
-1. Cierra MakeCode en el navegador. Si lo dejas abierto, puede quedarse con el cable y el programa no podrá leerlo.
-2. Abre la terminal en tu carpeta `estacion`, como en la etapa 1: escribe `cmd` en la barra de direcciones y pulsa ++enter++.
-3. Escribe esta orden, cambiando `TU_CLAVE` por la clave de escritura y `COM3` por tu puerto:
+1. **Cierra MakeCode** en el navegador. Si lo dejas abierto, se queda con el cable y el programa no podrá leerlo.
+2. Abre tu carpeta `estacion` y haz doble clic en `estacion-thingspeak.exe`.
+3. Rellena el **número del canal**, la **clave de escritura** y deja los campos como vienen, igual que en la [etapa 0](etapa-0-thingspeak.md#paso-4-envia-las-medidas-a-thingspeak).
+4. Abre la pestaña **USB**. En **Puerto de la micro:bit**, elige el que apuntaste en el paso 4. Si no sale, pulsa **Buscar puertos**.
+5. Pulsa **Empezar a enviar**. Cada segundo, el programa mira el cable, **coge todo lo que ha llegado y se queda solo con la última línea**. Si no ha llegado nada, no envía nada. Cada vez que sube una medida, escribe:
 
     ```
-    estacion-thingspeak.exe usb --clave TU_CLAVE --puerto COM3
+    Entrada 1 subida: temperatura=22.5, presion=1013, humedad=48, bateria=3.9 (HTTPS 200; este mensaje ha gastado ...)
     ```
 
-4. Pulsa ++enter++ y espera. Cada vez que llegue una medida, saldrá un mensaje `Entrada ... subida`.
-5. Para pararlo, pulsa ++ctrl+c++ en la terminal.
+    Y debajo, cuánto gasta cada mensaje, la **media**, el **total** y lo que gastarías **al día** a ese ritmo.
+6. Para pararlo, pulsa **Parar**.
 
 !!! note "🧑 Con un adulto: la prueba de un día"
 
@@ -87,17 +89,25 @@ Ahora el programa no lee un archivo, sino **el cable**: cada vez que la micro:bi
 
 !!! tip "Si sale un error con el puerto"
 
-    - Comprueba que has escrito bien el número del puerto.
+    - Comprueba que has elegido el puerto correcto.
     - Comprueba que MakeCode está cerrado.
-    - Desenchufa la micro:bit, vuelve a enchufarla y prueba otra vez.
+    - Desenchufa la micro:bit, vuelve a enchufarla, pulsa **Buscar puertos** y prueba otra vez.
+
+## Paso 6: comprueba los campos y apunta los consumos
+
+1. En ThingSpeak, abre la pestaña **Private View** y mira que cada medida ha caído en **su** campo: la temperatura en **Temperatura**, la presión en **Presión** y la humedad en **Humedad**. Apúntalo en el apartado 4 de la [ficha de diseño](ficha-de-diseno.md).
+2. Deja el programa enviando un rato y apunta en la ficha, en la columna de la **etapa 2**, el consumo medio por mensaje.
+3. Con ese consumo, vuelve a calcular los datos que gastarías en **30 días** para los **mismos ritmos de la etapa 0**: un mensaje cada minuto y un mensaje cada hora. ¿Se parecen a los de la etapa 0?
 
 ## ¿Lo has conseguido?
 
-- [ ] En la terminal sale `Entrada 1 subida`, luego `Entrada 2 subida`...
+- [ ] En la ventana sale `Entrada 1 subida`, luego `Entrada 2 subida`...
 - [ ] En ThingSpeak, cada gráfica del canal recibe un punto nuevo.
 - [ ] En Grafana, al pulsar **Refresh**, aparecen tus medidas.
 - [ ] Sopla con cuidado cerca del sensor: la humedad debería subir un poco.
+- [ ] Cada medida cae en su campo.
+- [ ] Has apuntado en la ficha los consumos de 30 días, para un mensaje al minuto y uno a la hora.
 
 !!! info "¿Por qué no se sube cada segundo?"
 
-    ThingSpeak gratis solo deja subir un dato **cada 15 segundos**. Si mandas más rápido, **tira los datos sin avisar**. Por eso el programa espera 20 segundos en las pruebas y 15 minutos cuando ya funciona.
+    ThingSpeak gratis solo deja subir un dato **cada 15 segundos**. Si mandas más rápido, **tira los datos sin avisar**. Por eso la micro:bit manda una línea cada 20 segundos en las pruebas y cada 15 minutos cuando ya funciona. El programa mira el cable cada segundo, pero solo sube lo que llega.

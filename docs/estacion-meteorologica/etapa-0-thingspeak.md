@@ -33,7 +33,7 @@ En esta etapa **no necesitas la micro:bit**. Solo el ordenador.
 Para subir las medidas hay un programa que se llama **`estacion-thingspeak.exe`**. Funciona como un **cartero**: lee tus medidas de un archivo y las lleva a ThingSpeak, una a una.
 
 1. Crea una carpeta nueva que se llame `estacion`, por ejemplo en el Escritorio. Ahí guardarás todo lo de la estación.
-2. Entra en la [página de descargas del programa](https://github.com/cenieto/estacion-thingspeak/releases).
+2. Entra en la [página de descargas del programa](https://github.com/cenieto/microbit-projects-tools/releases).
 3. Descarga la última versión de `estacion-thingspeak.exe`.
 4. Guárdalo en tu carpeta `estacion`.
 
@@ -43,7 +43,7 @@ Para subir las medidas hay un programa que se llama **`estacion-thingspeak.exe`*
 
 ## Paso 3: escribe un archivo de medidas de prueba
 
-Vas a inventarte unas medidas y a escribirlas en un archivo. Las medidas se escriben en **JSON**.
+Vas a inventarte unas medidas y a escribirlas en un archivo. Las variables son cuatro, y una más que pone el programa: la **hora** a la que se envía cada medida. Las medidas se escriben en **JSON**.
 
 !!! info "¿Qué es JSON?"
 
@@ -92,20 +92,29 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Las medidas se escr
 
     | En la ventana | Qué pones |
     |---|---|
+    | **1. Número del canal** | El **Channel ID** de tu canal |
     | **1. Clave de escritura** | La **Write API Key** del canal. Pulsa **Ver** si quieres comprobar que está bien escrita |
-    | **2. Segundos entre envíos** | Déjalo en **20** |
-    | **3. Qué variable va en cada campo** | Ya viene bien puesto, como en el canal: `(hora de subida)` en el Field 1, `temperatura` en el 2, `presion` en el 3, `humedad` en el 4 y `bateria` en el 5. No lo cambies |
-    | **4. Fichero de datos** | Pulsa **Elegir fichero…** y elige tu `prueba.json` |
+    | **2. Qué variable va en cada campo** | Ya viene bien puesto, como en el canal: `(hora de subida)` en el Field 1, `temperatura` en el 2, `presion` en el 3, `humedad` en el 4 y `bateria` en el 5. No lo cambies |
+    | Pestaña **Fichero** → **Segundos entre envíos** | Déjalo en **20** |
+    | Pestaña **Fichero** → **Fichero de datos** | Pulsa **Elegir fichero…** y elige tu `prueba.json` |
 
-3. Pulsa **Empezar a enviar**. El programa enviará una línea cada 20 segundos, y te avisará abajo por cada una:
+3. Al elegir el fichero, el programa **comprueba que está bien escrito**. Si todo va bien, escribe abajo:
 
     ```
-    Entrada 1 subida: temperatura=20, presion=1013, humedad=50, bateria=3.9
-    Entrada 2 subida: temperatura=21, presion=1012, humedad=55, bateria=3.9
+    El fichero está bien: 5 líneas con datos.
+    ```
+
+    Si no, te dice en rojo qué línea tiene el error, para que lo arregles en el Bloc de notas y lo elijas otra vez.
+
+4. Pulsa **Empezar a enviar**. El programa enviará una línea cada 20 segundos, **sin cambiar tu fichero**: va leyéndolo de arriba abajo. Por cada envío te dice qué ha enviado, cómo ha contestado ThingSpeak (`HTTPS 200` quiere decir que todo ha ido bien) y cuántos datos ha gastado:
+
+    ```
+    Entrada 1 subida: temperatura=20, presion=1013, humedad=50, bateria=3.9 (HTTPS 200; este mensaje ha gastado ...)
+    Entrada 2 subida: temperatura=21, presion=1012, humedad=55, bateria=3.9 (HTTPS 200; ...)
     ...
     ```
 
-4. Cuando ponga **No quedan líneas por enviar**, es que ha enviado todas. Pulsa **Parar** y cierra la ventana.
+5. Cuando ponga **No quedan líneas por enviar**, es que ha enviado todas. Verás debajo el resumen de los datos que ha gastado (lo usarás en el paso 6). Pulsa **Parar** y cierra la ventana.
 
 !!! note "🧑 Con un adulto"
 
@@ -119,7 +128,7 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Las medidas se escr
 
     - **ThingSpeak no ha guardado los datos. Revisa la clave de escritura:** la clave está mal copiada, o es la *Read API Key* en vez de la *Write API Key*.
     - **No puedo conectar con ThingSpeak. ¿Hay internet?:** comprueba que el ordenador tiene internet.
-    - **La línea ... del fichero no tiene datos JSON:** esa línea tiene un error. Ábrela en el Bloc de notas y busca la coma, la comilla o la llave que falta.
+    - **Aviso: La línea ... no tiene datos JSON:** esa línea tiene un error. Ábrela en el Bloc de notas y busca la coma, la comilla o la llave que falta. Si envías el fichero así, el programa se salta esa línea.
 
 ## Paso 5: mira tus medidas en ThingSpeak
 
@@ -127,6 +136,43 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Las medidas se escr
 2. Verás una gráfica por cada campo. Las de **Temperatura**, **Presión**, **Humedad** y **Batería** tienen que tener 5 puntos, los de tu archivo.
 
 La gráfica de **Tiempo** sale vacía: es normal. Ese campo guarda la hora a la que se envió cada medida, que es un texto y no un número, así que no se puede dibujar.
+
+### ¿Cada medida ha caído en su campo?
+
+Esto es muy importante: si una medida cae en el campo equivocado, la gráfica de la temperatura podría enseñarte la humedad. Compruébalo con la **última línea** de tu archivo:
+
+1. Mira los valores de esa línea en `prueba.json`.
+2. Pasa el ratón por el último punto de cada gráfica de ThingSpeak y mira su valor.
+3. Apúntalos en el apartado 4 de la [ficha de diseño](ficha-de-diseno.md). ¿Coincide cada uno con el de su variable?
+
+## Paso 6: mide cuántos datos gastas
+
+Para guardar las medidas en ThingSpeak, el programa las tiene que mandar por internet, y **eso gasta datos**. Más adelante la estación estará en el huerto, sin wifi, y usará la **red de móviles**. Esa red se paga **por los datos que se gastan**, así que hay que saber cuántos son.
+
+Al enviar la última línea, el programa escribió un resumen parecido a este:
+
+```
+Mensajes enviados: 5.
+Consumo total para enviarlos: 0,0250 MB (25,00 KB).
+Consumo medio por mensaje: 5,00 KB.
+Consumo al día, enviando un mensaje cada 20 segundos: 21,60 MB.
+```
+
+(Los números de aquí son de ejemplo: los tuyos serán distintos.)
+
+El programa cuenta **todo** lo que viaja, también el saludo con el que se abre cada conexión segura (el *handshake*), porque la tarifa también lo cobra.
+
+!!! info "¿Por qué gasta tantos KB un mensaje tan pequeño?"
+
+    Tu medida son unas pocas letras. Pero antes de mandarlas, el ordenador y ThingSpeak tienen que **saludarse y ponerse de acuerdo en un código secreto**, para que nadie pueda leer el mensaje. Ese saludo gasta más datos que las medidas.
+
+## Paso 7: apunta y haz las cuentas
+
+Abre la [ficha de diseño](ficha-de-diseno.md) y:
+
+1. Apunta el **mapeo de los campos** y el **número de tu canal**.
+2. Apunta el **consumo medio por mensaje** y el resto del resumen, en la columna de la etapa 0.
+3. Calcula cuántos datos gastaría tu estación en **un día y en 30 días**, si mandase **un mensaje cada minuto** y si mandase **un mensaje cada hora**.
 
 ## 🧪 Experimento: rompe una línea
 
@@ -140,7 +186,7 @@ La gráfica de **Tiempo** sale vacía: es normal. Ese campo guarda la hora a la 
 
     Pon una coma al final de la línea de antes, para que siga siendo una lista. Guarda el archivo.
 
-2. Envíalo otra vez con el programa. ¿Qué te dice de esa línea? ¿Ha llegado a ThingSpeak?
+2. Elige el fichero otra vez en el programa. ¿Qué te dice nada más elegirlo? Envíalo y mira qué hace con esa línea. ¿Ha llegado a ThingSpeak?
 
 Así de exigentes son los ordenadores: si falta una comilla, ya no entienden nada. Acuérdate en la etapa 1, cuando tu micro:bit escriba sus propias líneas.
 
@@ -150,5 +196,7 @@ Así de exigentes son los ordenadores: si falta una comilla, ya no entienden nad
 - [ ] Tienes `estacion-thingspeak.exe` y `prueba.json` en tu carpeta `estacion`.
 - [ ] El programa ha escrito `Entrada ... subida` por cada línea.
 - [ ] En ThingSpeak, las gráficas del canal tienen tus puntos.
+- [ ] Has comprobado que cada medida ha caído en su campo.
+- [ ] Has apuntado en la ficha de diseño el consumo medio por mensaje y el de un día y 30 días, para un mensaje al minuto y uno a la hora.
 
 ¡Ya tienes dónde guardar las medidas! Ahora toca que las mida una micro:bit: [sigue con la etapa 1](etapa-1-simulador.md).

@@ -80,9 +80,22 @@ basic.forever(function () {
 2. Vuelve a pincharla en la IoT:bit.
 3. Enchufa el cargador de pared al **USB de la IoT:bit**, no al de la micro:bit.
 
+## Paso 4: haz un ensayo de envío directo
+
+1. Con la micro:bit y la IoT:bit enchufadas al cargador, y **el ordenador apagado o sin el programa abierto**, espera a que la micro:bit envíe sus primeras medidas. Para el ensayo, deja la pausa en 1 minuto (`60000`).
+2. Mira la pantalla (o las luces): tiene que decir que el wifi funciona.
+3. Entra en ThingSpeak, abre tu canal y ve a **Private View**. Tienen que aparecer puntos nuevos, aunque el ordenador esté apagado. ¡Esa es la prueba de que la estación manda los datos sola!
+
+## Paso 5: comprueba los datos en ThingSpeak
+
+1. Mira que cada medida ha caído en **su** campo, con el mismo mapeo de siempre: Field 2 la temperatura, Field 3 la presión, Field 4 la humedad y Field 5 la batería. Apúntalo en el apartado 4 de la [ficha de diseño](ficha-de-diseno.md).
+2. Pon la pausa en **15 minutos** (`900000`) y déjala un día entero. Apunta en el apartado 5 de la ficha si ha funcionado o qué ha fallado.
+
 ## ¿Lo has conseguido?
 
 - [ ] La pantalla dice `WiFi OK` (o la micro:bit muestra el ✔).
+- [ ] El ensayo de envío directo ha funcionado con el ordenador apagado.
+- [ ] Cada medida cae en su campo de ThingSpeak.
 - [ ] ThingSpeak recibe un punto cada 15 minutos.
 - [ ] Al día siguiente, en la gráfica no falta ningún punto.
 

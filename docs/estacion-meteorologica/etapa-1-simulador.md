@@ -121,7 +121,7 @@ Tu canal de ThingSpeak ya está listo desde la [etapa 0](etapa-0-thingspeak.md).
 El simulador no puede llegar a internet. Para subir sus medidas usarás el cartero de la etapa 0: el programa **`estacion-thingspeak.exe`**.
 
 1. Abre tu carpeta `estacion` y haz doble clic en `estacion-thingspeak.exe`.
-2. Rellena la ventana como en la [etapa 0](etapa-0-thingspeak.md#paso-4-envia-las-medidas-a-thingspeak): la **clave de escritura**, **20** segundos entre envíos y los campos como vienen. La única diferencia es el fichero: pulsa **Elegir fichero…** y elige tu archivo `datos`, no el `prueba.json`.
+2. Rellena la ventana como en la [etapa 0](etapa-0-thingspeak.md#paso-4-envia-las-medidas-a-thingspeak): el **número del canal**, la **clave de escritura**, los campos como vienen y, en la pestaña **Fichero**, **20** segundos entre envíos. La única diferencia es el fichero: pulsa **Elegir fichero…** y elige tu archivo `datos`, no el `prueba.json`. Al elegirlo, el programa comprueba que está bien escrito.
 
     !!! tip "Si no ves tu archivo"
 
@@ -137,7 +137,7 @@ El simulador no puede llegar a internet. Para subir sus medidas usarás el carte
 
     Los números de entrada siguen por donde se quedaron en la etapa 0: el canal es el mismo.
 
-4. Cuando ponga **No quedan líneas por enviar**, es que ha subido todas. Pulsa **Parar** y cierra la ventana.
+4. Cuando ponga **No quedan líneas por enviar**, es que ha subido todas. Debajo saldrá el resumen de los datos gastados. Pulsa **Parar** y cierra la ventana.
 
 !!! note "🧑 Con un adulto"
 
@@ -147,6 +147,12 @@ El simulador no puede llegar a internet. Para subir sus medidas usarás el carte
 
     La consola de MakeCode a veces apunta la hora delante de cada línea. No pasa nada: el programa busca lo que hay entre `{` y `}` y se salta lo demás. Si una línea no tiene JSON, te lo dice en rojo y sigue con la siguiente.
 
+## Paso 7: apunta cuántos datos gastas
+
+Igual que en la etapa 0, el programa ha escrito el resumen de lo que han gastado los envíos. Apúntalo en la columna de la **etapa 1** de la [ficha de diseño](ficha-de-diseno.md), y comprueba que cada medida ha caído en su campo.
+
+¿Gasta lo mismo cada mensaje del simulador que cada mensaje de la etapa 0? ¿Por qué crees que es así?
+
 ## ¿Lo has conseguido?
 
 - [ ] El simulador escribe las líneas en JSON, con la forma `{"temperatura":..,"presion":..,"humedad":..,"bateria":..}`.
@@ -154,3 +160,4 @@ El simulador no puede llegar a internet. Para subir sus medidas usarás el carte
 - [ ] El programa ha escrito `Entrada ... subida` por cada línea.
 - [ ] En ThingSpeak, las gráficas del canal tienen tus puntos. ¿Ves cómo suben y bajan tus medidas inventadas?
 - [ ] En Grafana, al pulsar **Refresh**, aparecen tus medidas.
+- [ ] Has apuntado en la ficha de diseño el consumo de datos de la etapa 1.

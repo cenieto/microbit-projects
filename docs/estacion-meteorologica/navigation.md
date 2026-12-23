@@ -7,4 +7,5 @@
 * [Etapa 4: la red de móviles](etapa-4-red-movil.md)
 * [Explorador de señal](explorador-de-senal.md)
 * [Etapa 5: la energía del sol](etapa-5-energia-solar.md)
+* [Ficha de diseño](ficha-de-diseno.md)
 * [Soluciones de los retos](soluciones.md)

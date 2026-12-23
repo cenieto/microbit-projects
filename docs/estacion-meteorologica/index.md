@@ -30,7 +30,7 @@ Primero, en la **etapa 0**, preparas el sitio de internet donde se guardarán la
 4. **Red de móviles:** la estación funciona donde no hay wifi.
 5. **Energía del sol:** la estación ya no necesita enchufes.
 
-No hay prisa. Cada etapa tiene que funcionar **un día entero** antes de pasar a la siguiente.
+No hay prisa. Cada etapa tiene que funcionar **un día entero** antes de pasar a la siguiente. Los resultados, como los datos que gasta la estación, se apuntan en la [ficha de diseño](ficha-de-diseno.md).
 
 Algunas partes las hace un adulto, como el módem y las baterías. Las instrucciones te avisan en cada paso de quién lo hace.
 
