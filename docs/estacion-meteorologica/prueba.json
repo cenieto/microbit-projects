@@ -1,7 +1,7 @@
 [
-{"temperatura":20,"presion":1013,"humedad":50,"bateria":3.9},
-{"temperatura":21,"presion":1012,"humedad":55,"bateria":3.9},
-{"temperatura":23,"presion":1010,"humedad":60,"bateria":3.9},
-{"temperatura":22,"presion":1008,"humedad":70,"bateria":3.9},
-{"temperatura":19,"presion":1009,"humedad":80,"bateria":3.9}
+{"field2":20,"field3":1013,"field4":50,"field5":3.9},
+{"field2":21,"field3":1012,"field4":55,"field5":3.9},
+{"field2":23,"field3":1010,"field4":60,"field5":3.9},
+{"field2":22,"field3":1008,"field4":70,"field5":3.9},
+{"field2":19,"field3":1009,"field4":80,"field5":3.9}
 ]

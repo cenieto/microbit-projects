@@ -43,17 +43,17 @@ Para subir las medidas hay un programa que se llama **`estacion-thingspeak.exe`*
 
 ## Paso 3: escribe un archivo de medidas de prueba
 
-Vas a inventarte unas medidas y a escribirlas en un archivo. Las variables son cuatro, y una más que pone el programa: la **hora** a la que se envía cada medida. Las medidas se escriben en **JSON**.
+Vas a inventarte unas medidas y a escribirlas en un archivo. Hay cuatro medidas (temperatura, presión, humedad y batería), y una más que pone el programa: la **hora** a la que se envía cada una. Las medidas se escriben en **JSON**.
 
 !!! info "¿Qué es JSON?"
 
     **JSON** es una forma de escribir datos que entienden casi todos los programas del mundo. Cada medida tiene un **nombre** entre comillas, dos puntos `:` y su **valor**. Las medidas se separan con comas `,` y todo va entre llaves `{ }`:
 
     ```json
-    {"temperatura":20,"presion":1013,"humedad":50,"bateria":3.9}
+    {"field2":20,"field3":1013,"field4":50,"field5":3.9}
     ```
 
-    Fíjate en que los nombres no llevan tilde: `presion` y `bateria`. ¡A los ordenadores las tildes les dan problemas! Y los decimales se escriben con punto, no con coma: `3.9`.
+    Los nombres de las medidas son **el nombre del campo de ThingSpeak** al que va cada una: `field2` va al Field 2 (la temperatura), `field3` al Field 3 (la presión), `field4` al Field 4 (la humedad) y `field5` al Field 5 (la batería). El Field 1, la hora, lo pone el programa. Así la micro:bit habla siempre igual en todas las etapas. Y los decimales se escriben con punto, no con coma: `3.9`.
 
     Si hay varias medidas, se ponen en una **lista**: entre corchetes `[ ]` y separadas por comas.
 
@@ -62,11 +62,11 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Las variables son c
 
     ```json
     [
-    {"temperatura":20,"presion":1013,"humedad":50,"bateria":3.9},
-    {"temperatura":21,"presion":1012,"humedad":55,"bateria":3.9},
-    {"temperatura":23,"presion":1010,"humedad":60,"bateria":3.9},
-    {"temperatura":22,"presion":1008,"humedad":70,"bateria":3.9},
-    {"temperatura":19,"presion":1009,"humedad":80,"bateria":3.9}
+    {"field2":20,"field3":1013,"field4":50,"field5":3.9},
+    {"field2":21,"field3":1012,"field4":55,"field5":3.9},
+    {"field2":23,"field3":1010,"field4":60,"field5":3.9},
+    {"field2":22,"field3":1008,"field4":70,"field5":3.9},
+    {"field2":19,"field3":1009,"field4":80,"field5":3.9}
     ]
     ```
 
@@ -94,7 +94,7 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Las variables son c
     |---|---|
     | **1. Número del canal** | El **Channel ID** de tu canal |
     | **1. Clave de escritura** | La **Write API Key** del canal. Pulsa **Ver** si quieres comprobar que está bien escrita |
-    | **2. Qué variable va en cada campo** | Ya viene bien puesto, como en el canal: `(hora de subida)` en el Field 1, `temperatura` en el 2, `presion` en el 3, `humedad` en el 4 y `bateria` en el 5. No lo cambies |
+    | **2. Qué guarda cada campo del canal** | Es solo para que lo leas: `field2` va al Field 2, `field3` al 3, y así. No hay que cambiar nada |
     | Pestaña **Fichero** → **Segundos entre envíos** | Déjalo en **20** |
     | Pestaña **Fichero** → **Fichero de datos** | Pulsa **Elegir fichero…** y elige tu `prueba.json` |
 
@@ -143,7 +143,7 @@ Esto es muy importante: si una medida cae en el campo equivocado, la gráfica de
 
 1. Mira los valores de esa línea en `prueba.json`.
 2. Pasa el ratón por el último punto de cada gráfica de ThingSpeak y mira su valor.
-3. Apúntalos en el apartado 4 de la [ficha de diseño](ficha-de-diseno.md). ¿Coincide cada uno con el de su variable?
+3. Apúntalos en el apartado 4 de la [ficha de diseño](ficha-de-diseno.md). ¿Coincide cada uno con el de su medida?
 
 ## Paso 6: mide cuántos datos gastas
 
@@ -178,10 +178,10 @@ Abre la [ficha de diseño](ficha-de-diseno.md) y:
 
 ¿Qué pasa si una medida no está bien escrita en JSON? ¡Compruébalo!
 
-1. Abre `prueba.json` en el Bloc de notas y añade al final, antes del `]`, una línea con un error. Por ejemplo, sin las comillas de `humedad`:
+1. Abre `prueba.json` en el Bloc de notas y añade al final, antes del `]`, una línea con un error. Por ejemplo, sin las comillas de `field4`:
 
     ```json
-    {"temperatura":20,"presion":1013,humedad:50,"bateria":3.9}
+    {"field2":20,"field3":1013,field4:50,"field5":3.9}
     ```
 
     Pon una coma al final de la línea de antes, para que siga siendo una lista. Guarda el archivo.

@@ -13,15 +13,15 @@ Esta es la **hoja donde apuntas los resultados** de tu estación. Los ingenieros
 | Número del canal (*Channel ID*) | |
 | Nombre de mi estación | |
 
-Cada **campo** del canal guarda una variable. Este **mapeo** es el mismo en todas las etapas: ¡no lo cambies!
+Cada **campo** del canal guarda una medida, y la micro:bit la escribe con el nombre de su campo. Este **mapeo** es el mismo en todas las etapas: ¡no lo cambies!
 
-| Campo de ThingSpeak | Variable | Qué guarda |
+| Campo de ThingSpeak | Nombre en la línea de la micro:bit | Qué guarda |
 |---|---|---|
-| Field 1 | `(hora de subida)` | El momento en que se envió la medida (*timestamp*) |
-| Field 2 | `temperatura` | Grados (°C) |
-| Field 3 | `presion` | Hectopascales (hPa) |
-| Field 4 | `humedad` | Tanto por ciento (%) |
-| Field 5 | `bateria` | Voltios (V) |
+| Field 1 | (lo pone el programa) | El momento en que se envió la medida (*timestamp*) |
+| Field 2 | `field2` | Temperatura, en grados (°C) |
+| Field 3 | `field3` | Presión, en hectopascales (hPa) |
+| Field 4 | `field4` | Humedad, en tanto por ciento (%) |
+| Field 5 | `field5` | Batería, en voltios (V) |
 
 ## 2. Cuántos datos gasta mi estación
 
@@ -73,12 +73,12 @@ Cuando tengas la etapa 2, vuelve a calcular los 30 días con los **mismos ritmos
 
 En cada etapa, mira en ThingSpeak que cada medida ha caído en **su** campo.
 
-| Variable | Valor que envié | Campo donde lo veo en ThingSpeak | ¿Coincide? |
+| Medida | Valor que envié | Campo donde lo veo en ThingSpeak | ¿Coincide? |
 |---|---|---|---|
-| `temperatura` | | Field 2 | |
-| `presion` | | Field 3 | |
-| `humedad` | | Field 4 | |
-| `bateria` | | Field 5 | |
+| `field2` (temperatura) | | Field 2 | |
+| `field3` (presión) | | Field 3 | |
+| `field4` (humedad) | | Field 4 | |
+| `field5` (batería) | | Field 5 | |
 
 ## 5. Mis resultados, etapa a etapa
 

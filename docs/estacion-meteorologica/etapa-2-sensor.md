@@ -60,11 +60,43 @@ Además, de la etapa 1 necesitas:
 
 ## Paso 4: busca el puerto de la micro:bit
 
-El ordenador le da un nombre al cable de la micro:bit, que se llama **puerto**. En Windows es la palabra `COM` y un número, por ejemplo `COM3`. Tienes que averiguar cuál es el tuyo.
+El ordenador le da un nombre al cable de la micro:bit, que se llama **puerto**. En Windows es la palabra `COM` y un número, por ejemplo `COM3`. El programa necesita saber cuál es el tuyo para leer las medidas.
+
+### Con el programa
+
+1. **Enchufa la micro:bit** al ordenador con el cable USB. Espera a que se encienda.
+2. Abre `estacion-thingspeak.exe` y entra en la pestaña **USB**.
+3. Pulsa **Buscar puertos**. El programa reconoce la micro:bit por sus números de identificación USB y la deja elegida en **Puerto de la micro:bit**, con este aspecto:
+
+    ```
+    COM3 (micro:bit)
+    ```
+
+    Y escribe abajo: `La micro:bit está en COM3.` Apunta el nombre de tu puerto en la libreta.
+
+4. Si no la encuentra, mira qué dice:
+
+    | Lo que dice | Qué hacer |
+    |---|---|
+    | **No veo la micro:bit** | Comprueba que está enchufada y que la luz de detrás está encendida. Prueba con **otro cable**: algunos cables solo cargan y no pasan datos. Después, pulsa **Buscar puertos** otra vez |
+    | **Hay varias micro:bit enchufadas** | Desenchufa las que no uses y pulsa **Buscar puertos** |
+
+!!! info "¿Cómo sabe cuál es la micro:bit?"
+
+    Todos los aparatos USB llevan dos números de identificación, como un carnet. El de la micro:bit es `0D28:0204`. El programa mira el carnet de cada puerto del ordenador y se queda con el que lo lleva.
+
+### Sin el programa: el Administrador de dispositivos
+
+Si prefieres comprobarlo tú mismo, o el programa no la encuentra:
 
 1. Haz clic derecho en el botón de **Inicio** de Windows y elige **Administrador de dispositivos**.
 2. Abre la sección **Puertos (COM y LPT)**.
-3. Desenchufa la micro:bit y mira qué puerto desaparece. Vuelve a enchufarla y mira cuál aparece. ¡Ese es el tuyo! Apúntalo en tu cuaderno.
+3. Desenchufa la micro:bit y mira qué puerto desaparece. Vuelve a enchufarla y mira cuál aparece. ¡Ese es el tuyo! Suele llamarse **mbed Serial Port** o **Dispositivo de serie USB**.
+4. Escribe ese nombre (`COM3`, por ejemplo) en **Puerto de la micro:bit**.
+
+!!! note "🧑 Con un adulto: si no sale ningún puerto"
+
+    Si al enchufar la micro:bit no aparece ningún puerto nuevo, el adulto prueba con otro cable de datos y otro puerto USB del ordenador. Si sigue sin salir, comprueba que la micro:bit tiene el programa (debe parpadear al descargarlo) y que Windows está actualizado: el controlador se instala solo.
 
 ## Paso 5: haz el puente con el ordenador
 
@@ -73,7 +105,7 @@ Ahora el programa no lee un archivo, sino **el cable**: cada vez que la micro:bi
 1. **Cierra MakeCode** en el navegador. Si lo dejas abierto, se queda con el cable y el programa no podrá leerlo.
 2. Abre tu carpeta `estacion` y haz doble clic en `estacion-thingspeak.exe`.
 3. Rellena el **número del canal**, la **clave de escritura** y deja los campos como vienen, igual que en la [etapa 0](etapa-0-thingspeak.md#paso-4-envia-las-medidas-a-thingspeak).
-4. Abre la pestaña **USB**. En **Puerto de la micro:bit**, elige el que apuntaste en el paso 4. Si no sale, pulsa **Buscar puertos**.
+4. Abre la pestaña **USB**. En **Puerto de la micro:bit**, pulsa **Buscar puertos**: debería salir `COM3 (micro:bit)`, con el número que apuntaste en el paso 4.
 5. Pulsa **Empezar a enviar**. Cada segundo, el programa mira el cable, **coge todo lo que ha llegado y se queda solo con la última línea**. Si no ha llegado nada, no envía nada. Cada vez que sube una medida, escribe:
 
     ```
@@ -89,7 +121,7 @@ Ahora el programa no lee un archivo, sino **el cable**: cada vez que la micro:bi
 
 !!! tip "Si sale un error con el puerto"
 
-    - Comprueba que has elegido el puerto correcto.
+    - Comprueba que has elegido el puerto correcto: pulsa **Buscar puertos** otra vez.
     - Comprueba que MakeCode está cerrado.
     - Desenchufa la micro:bit, vuelve a enchufarla, pulsa **Buscar puertos** y prueba otra vez.
 

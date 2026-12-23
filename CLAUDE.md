@@ -18,14 +18,14 @@ Etapas: 0 ThingSpeak, 1 simulador, 2 sensor por USB, 3 wifi, 4 red móvil, 5 ene
 
 Hay dos cosas que comparten todas las etapas y no se cambian sin revisar las demás:
 
-- **La línea que escribe la micro:bit**: un objeto JSON por línea, `{"temperatura":21,"presion":1013,"humedad":50,"bateria":3.9}`, con nombres sin tilde.
+- **La línea que escribe la micro:bit**: un objeto JSON por línea, `{"field2":21,"field3":1013,"field4":50,"field5":3.9}`, la clave de cada medida es el nombre del campo de ThingSpeak al que va (`field2` temperatura, `field3` presión, `field4` humedad, `field5` batería). El Field 1, la hora, lo pone el programa.
 - **Los campos del canal**: Field 1 hora de subida, 2 temperatura, 3 presión, 4 humedad, 5 batería. Grafana lee los campos 2, 3 y 4.
 
 `design-doc/` tiene el diseño original, pero git lo ignora: solo está en el ordenador del autor, no en el repositorio. Puede ir por detrás de las páginas (por ejemplo, ahí Field 1 es tiempo Unix y no hay etapa 0): las páginas de `docs/` mandan.
 
 ## El programa `estacion-thingspeak.exe`
 
-Vive en otro repositorio, `microbit-projects-tools`, y se descarga de sus releases (el workflow lo construye al publicar una release). Es una ventana con la clave y el número del canal, qué variable va en cada campo y dos pestañas: **Fichero** (segundos entre envíos y un fichero elegido con el ratón, que se comprueba al elegirlo) y **USB** (puerto de la micro:bit; lee el cable cada segundo y sube la última línea). La ventana ejecuta la línea de órdenes (`estacion-thingspeak fichero|usb`), y cuenta los bytes de cada mensaje, con el *handshake*. Las etapas citan sus textos exactos ("Empezar a enviar", "Elegir fichero…", "Buscar puertos", "El fichero está bien", "No quedan líneas por enviar", "Entrada N subida: ...", "Consumo medio por mensaje"): si cambian allí, cambian aquí.
+Vive en otro repositorio, `microbit-projects-tools`, y se descarga de sus releases (el workflow lo construye al publicar una release). Es una ventana con la clave y el número del canal y dos pestañas: **Fichero** (segundos entre envíos y un fichero elegido con el ratón, que se comprueba al elegirlo) y **USB** (puerto de la micro:bit, que "Buscar puertos" detecta por su identificador USB 0D28:0204; lee el cable cada segundo y sube la última línea). La ventana ejecuta la línea de órdenes (`estacion-thingspeak fichero|usb`), y cuenta los bytes de cada mensaje, con el *handshake*. Las etapas citan sus textos exactos ("Empezar a enviar", "Elegir fichero…", "Buscar puertos", "La micro:bit está en COM3", "No veo la micro:bit", "El fichero está bien", "No quedan líneas por enviar", "Entrada N subida: ...", "Consumo medio por mensaje"): si cambian allí, cambian aquí.
 
 ## Bloques de MakeCode
 

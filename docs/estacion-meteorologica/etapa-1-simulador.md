@@ -20,15 +20,17 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
     1. Cada **20 segundos**, escribir por el **puerto serie** una línea con las cuatro medidas en formato **JSON**, exactamente con esta forma:
 
         ```json
-        {"temperatura":21,"presion":1013,"humedad":50,"bateria":3.9}
+        {"field2":21,"field3":1013,"field4":50,"field5":3.9}
         ```
 
         | Nombre | Medida | Valores que tienen sentido |
         |---|---|---|
-        | `temperatura` | Temperatura en °C | La de verdad: el simulador tiene termómetro |
-        | `presion` | Presión en hPa | Entre 980 y 1040. Lo normal es unos 1013 |
-        | `humedad` | Humedad en % | Entre 0 y 100 |
-        | `bateria` | Batería en voltios | 3.9, de momento no cambia |
+        | `field2` | Temperatura en °C | La de verdad: el simulador tiene termómetro |
+        | `field3` | Presión en hPa | Entre 980 y 1040. Lo normal es unos 1013 |
+        | `field4` | Humedad en % | Entre 0 y 100 |
+        | `field5` | Batería en voltios | 3.9, de momento no cambia |
+
+        Cada nombre es **el del campo de ThingSpeak** al que va la medida. Es el mismo en todas las etapas, así la línea nunca cambia.
 
     2. Hacer que la **presión** y la **humedad** cambien. Si siempre valen lo mismo, ¡las gráficas serán una raya aburrida!
 
@@ -36,7 +38,7 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
 
     Es lo mismo que escribiste a mano en el archivo de prueba de la [etapa 0](etapa-0-thingspeak.md#paso-3-escribe-un-archivo-de-medidas-de-prueba). Cada medida tiene un **nombre** entre comillas, dos puntos `:` y su **valor**. Las medidas se separan con comas `,` y todo va entre llaves `{ }`.
 
-    Fíjate en que los nombres no llevan tilde: `presion` y `bateria`. ¡A los ordenadores las tildes les dan problemas! Ahora no hacen falta los corchetes `[ ]` ni la coma del final: la micro:bit escribe cada medida en su propia línea.
+    Fíjate en que los nombres son `field2`, `field3`, `field4` y `field5`, como los campos de tu canal. El Field 1, la hora, lo pone el programa. Ahora no hacen falta los corchetes `[ ]` ni la coma del final: la micro:bit escribe cada medida en su propia línea.
 
 No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y busca tu manera.
 
@@ -44,7 +46,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
 
     - Para escribir por el puerto serie: **Avanzado → Serie → serie escribir línea**.
     - Para pegar textos y números en una sola línea: **Avanzado → Texto → unir**. Pulsa el **+** del bloque para añadir más trozos.
-    - Las llaves, las comillas, los dos puntos y las comas son **texto**: escríbelos dentro de los bloques de texto del **unir**, junto a los nombres. Por ejemplo, el primer trozo es `{"temperatura":` y el segundo es el bloque de temperatura.
+    - Las llaves, las comillas, los dos puntos y las comas son **texto**: escríbelos dentro de los bloques de texto del **unir**, junto a los nombres. Por ejemplo, el primer trozo es `{"field2":` y el segundo es el bloque de temperatura.
     - Para la temperatura: **Entrada → temperatura (°C)**.
     - Para esperar: **Básico → pausa (ms)**. Recuerda que 1 segundo son 1000 milisegundos.
 
@@ -57,7 +59,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
     Así empieza. Cada trozo de texto termina justo antes de un número y el siguiente empieza con una coma:
 
     ```blocks
-    serial.writeLine('{"temperatura":' + input.temperature() + ',"presion":' + 1013 + '}')
+    serial.writeLine('{"field2":' + input.temperature() + ',"field3":' + 1013 + '}')
     ```
 
     Faltan la humedad y la batería: añade más trozos con el **+** y termina con `}`. Y cambia el `1013` por tu variable de la presión.
@@ -81,15 +83,15 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
 2. Espera 20 segundos. Debe aparecer una línea parecida a esta:
 
     ```json
-    {"temperatura":21,"presion":1013,"humedad":50,"bateria":3.9}
+    {"field2":21,"field3":1013,"field4":50,"field5":3.9}
     ```
 
 3. Mueve el **termómetro** del simulador. Si tu programa usa botones, púlsalos. Espera a la siguiente línea.
 
 ### ¿Funciona el simulador?
 
-- [ ] Al mover el termómetro, cambia el número que va detrás de `"temperatura":`.
-- [ ] Los números de `"presion":` y `"humedad":` cambian y tienen valores con sentido.
+- [ ] Al mover el termómetro, cambia el número que va detrás de `"field2":`.
+- [ ] Los números de `"field3":` y `"field4":` cambian y tienen valores con sentido.
 - [ ] La línea empieza por `{`, termina por `}` y ocupa una sola línea.
 - [ ] Cada nombre está entre comillas y no hay espacios ni comas de más.
 
@@ -155,7 +157,7 @@ Igual que en la etapa 0, el programa ha escrito el resumen de lo que han gastado
 
 ## ¿Lo has conseguido?
 
-- [ ] El simulador escribe las líneas en JSON, con la forma `{"temperatura":..,"presion":..,"humedad":..,"bateria":..}`.
+- [ ] El simulador escribe las líneas en JSON, con la forma `{"field2":..,"field3":..,"field4":..,"field5":..}`.
 - [ ] Tienes el archivo de datos en la carpeta `estacion`.
 - [ ] El programa ha escrito `Entrada ... subida` por cada línea.
 - [ ] En ThingSpeak, las gráficas del canal tienen tus puntos. ¿Ves cómo suben y bajan tus medidas inventadas?
