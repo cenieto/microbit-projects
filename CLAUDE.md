@@ -18,8 +18,8 @@ Etapas: 0 ThingSpeak, 1 simulador, 2 sensor por USB, 3 wifi, 4 red móvil, 5 ene
 
 Hay dos cosas que comparten todas las etapas y no se cambian sin revisar las demás:
 
-- **La línea que escribe la micro:bit**: un objeto JSON por línea, `{"field2":21,"field3":1013,"field4":50,"field5":3.9}`, la clave de cada medida es el nombre del campo de ThingSpeak al que va (`field2` temperatura, `field3` presión, `field4` humedad, `field5` batería). El Field 1, la hora, lo pone el programa.
-- **Los campos del canal**: Field 1 hora de subida, 2 temperatura, 3 presión, 4 humedad, 5 batería. Grafana lee los campos 2, 3 y 4.
+- **La línea que escribe la micro:bit**: un objeto JSON por línea, `{"field1":3600,"field2":21,"field3":1013,"field4":50,"field5":3.9}`; la clave de cada valor es el nombre del campo de ThingSpeak al que va (`field1` hora de la medición, en segundos desde que se enciende la micro:bit; `field2` temperatura, `field3` presión, `field4` humedad, `field5` batería). La hora la genera MakeCode en la línea: el programa no añade nada.
+- **Los campos del canal**: Field 1 hora de la medición, 2 temperatura, 3 presión, 4 humedad, 5 batería. Grafana lee los campos 2, 3 y 4.
 
 `design-doc/` tiene el diseño original, pero git lo ignora: solo está en el ordenador del autor, no en el repositorio. Puede ir por detrás de las páginas (por ejemplo, ahí Field 1 es tiempo Unix y no hay etapa 0): las páginas de `docs/` mandan.
 

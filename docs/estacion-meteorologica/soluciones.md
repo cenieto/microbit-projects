@@ -27,7 +27,7 @@ Vuelve al [reto 1, en la etapa 1](etapa-1-simulador.md).
         presion += -1
     })
     basic.forever(function () {
-        serial.writeLine('{"field2":' + input.temperature() + ',"field3":' + presion + ',"field4":' + humedad + ',"field5":' + bateria + '}')
+        serial.writeLine('{"field1":' + Math.idiv(control.millis(), 1000) + ',"field2":' + input.temperature() + ',"field3":' + presion + ',"field4":' + humedad + ',"field5":' + bateria + '}')
         basic.pause(20000)
     })
     ```
@@ -43,7 +43,7 @@ Vuelve al [reto 1, en la etapa 1](etapa-1-simulador.md).
     basic.forever(function () {
         presion += randint(-1, 1)
         humedad = Math.constrain(humedad + randint(-2, 2), 0, 100)
-        serial.writeLine('{"field2":' + input.temperature() + ',"field3":' + presion + ',"field4":' + humedad + ',"field5":' + bateria + '}')
+        serial.writeLine('{"field1":' + Math.idiv(control.millis(), 1000) + ',"field2":' + input.temperature() + ',"field3":' + presion + ',"field4":' + humedad + ',"field5":' + bateria + '}')
         basic.pause(20000)
     })
     ```

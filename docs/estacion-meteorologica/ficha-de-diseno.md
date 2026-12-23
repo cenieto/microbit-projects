@@ -17,7 +17,7 @@ Cada **campo** del canal guarda una medida, y la micro:bit la escribe con el nom
 
 | Campo de ThingSpeak | Nombre en la línea de la micro:bit | Qué guarda |
 |---|---|---|
-| Field 1 | (lo pone el programa) | El momento en que se envió la medida (*timestamp*) |
+| Field 1 | `field1` | La hora de la medición, en segundos (*timestamp*): la escribe MakeCode |
 | Field 2 | `field2` | Temperatura, en grados (°C) |
 | Field 3 | `field3` | Presión, en hectopascales (hPa) |
 | Field 4 | `field4` | Humedad, en tanto por ciento (%) |
@@ -75,6 +75,7 @@ En cada etapa, mira en ThingSpeak que cada medida ha caído en **su** campo.
 
 | Medida | Valor que envié | Campo donde lo veo en ThingSpeak | ¿Coincide? |
 |---|---|---|---|
+| `field1` (hora) | | Field 1 | |
 | `field2` (temperatura) | | Field 2 | |
 | `field3` (presión) | | Field 3 | |
 | `field4` (humedad) | | Field 4 | |

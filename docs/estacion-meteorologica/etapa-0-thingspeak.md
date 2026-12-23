@@ -43,17 +43,17 @@ Para subir las medidas hay un programa que se llama **`estacion-thingspeak.exe`*
 
 ## Paso 3: escribe un archivo de medidas de prueba
 
-Vas a inventarte unas medidas y a escribirlas en un archivo. Hay cuatro medidas (temperatura, presión, humedad y batería), y una más que pone el programa: la **hora** a la que se envía cada una. Las medidas se escriben en **JSON**.
+Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva cinco datos: la **hora** a la que se hizo la medida (en segundos) y cuatro medidas (temperatura, presión, humedad y batería). Las medidas se escriben en **JSON**.
 
 !!! info "¿Qué es JSON?"
 
     **JSON** es una forma de escribir datos que entienden casi todos los programas del mundo. Cada medida tiene un **nombre** entre comillas, dos puntos `:` y su **valor**. Las medidas se separan con comas `,` y todo va entre llaves `{ }`:
 
     ```json
-    {"field2":20,"field3":1013,"field4":50,"field5":3.9}
+    {"field1":0,"field2":20,"field3":1013,"field4":50,"field5":3.9}
     ```
 
-    Los nombres de las medidas son **el nombre del campo de ThingSpeak** al que va cada una: `field2` va al Field 2 (la temperatura), `field3` al Field 3 (la presión), `field4` al Field 4 (la humedad) y `field5` al Field 5 (la batería). El Field 1, la hora, lo pone el programa. Así la micro:bit habla siempre igual en todas las etapas. Y los decimales se escriben con punto, no con coma: `3.9`.
+    Los nombres de las medidas son **el nombre del campo de ThingSpeak** al que va cada una: `field1` va al Field 1 (la hora de la medición, en segundos), `field2` al Field 2 (la temperatura), `field3` al Field 3 (la presión), `field4` al Field 4 (la humedad) y `field5` al Field 5 (la batería). **La hora la escribe la micro:bit en la línea**, como las demás medidas: el programa no añade nada. Así la micro:bit habla siempre igual en todas las etapas. Y los decimales se escriben con punto, no con coma: `3.9`.
 
     Si hay varias medidas, se ponen en una **lista**: entre corchetes `[ ]` y separadas por comas.
 
@@ -62,11 +62,11 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Hay cuatro medidas 
 
     ```json
     [
-    {"field2":20,"field3":1013,"field4":50,"field5":3.9},
-    {"field2":21,"field3":1012,"field4":55,"field5":3.9},
-    {"field2":23,"field3":1010,"field4":60,"field5":3.9},
-    {"field2":22,"field3":1008,"field4":70,"field5":3.9},
-    {"field2":19,"field3":1009,"field4":80,"field5":3.9}
+    {"field1":0,"field2":20,"field3":1013,"field4":50,"field5":3.9},
+    {"field1":20,"field2":21,"field3":1012,"field4":55,"field5":3.9},
+    {"field1":40,"field2":23,"field3":1010,"field4":60,"field5":3.9},
+    {"field1":60,"field2":22,"field3":1008,"field4":70,"field5":3.9},
+    {"field1":80,"field2":19,"field3":1009,"field4":80,"field5":3.9}
     ]
     ```
 
@@ -135,7 +135,7 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Hay cuatro medidas 
 1. Entra en ThingSpeak, abre tu canal y ve a la pestaña **Private View**.
 2. Verás una gráfica por cada campo. Las de **Temperatura**, **Presión**, **Humedad** y **Batería** tienen que tener 5 puntos, los de tu archivo.
 
-La gráfica de **Tiempo** sale vacía: es normal. Ese campo guarda la hora a la que se envió cada medida, que es un texto y no un número, así que no se puede dibujar.
+La gráfica de **Tiempo** enseña los segundos de cada medida: 0, 20, 40, 60 y 80, los números de `field1` de tu archivo.
 
 ### ¿Cada medida ha caído en su campo?
 
@@ -181,7 +181,7 @@ Abre la [ficha de diseño](ficha-de-diseno.md) y:
 1. Abre `prueba.json` en el Bloc de notas y añade al final, antes del `]`, una línea con un error. Por ejemplo, sin las comillas de `field4`:
 
     ```json
-    {"field2":20,"field3":1013,field4:50,"field5":3.9}
+    {"field1":0,"field2":20,"field3":1013,field4:50,"field5":3.9}
     ```
 
     Pon una coma al final de la línea de antes, para que siga siendo una lista. Guarda el archivo.
