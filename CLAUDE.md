@@ -31,6 +31,14 @@ Vive en otro repositorio, `microbit-projects-tools`, y se descarga de sus releas
 
 Un bloque de código ` ```blocks ` con JavaScript de MakeCode se dibuja como bloques en la página (`docs/javascripts/makecode-blocks.js`, con el renderizador oficial de MakeCode). Úsalo en pistas y soluciones en vez de capturas.
 
+## Estilo del código Python (`scripts/` y el repositorio `microbit-projects-tools`)
+
+Las reglas completas están en el `CLAUDE.md` de `microbit-projects-tools`. En resumen:
+
+- Un `if`, `elif` o `while` solo lleva una variable `bool`: la comparación se evalúa antes y se guarda en una variable con nombre (`is_interval_too_short = seconds < MINIMUM_INTERVAL_S`).
+- Variables, argumentos y funciones con nombres descriptivos y verbosos, sin abreviaturas.
+- Funciones pequeñas: si tienen lógica compleja, se saca una parte a otra función con nombre propio.
+
 ## Comandos
 
 Local, con Docker: `./stack build`, `./stack start`, `./stack serve` (en <http://localhost:8000>), `./stack stop`.

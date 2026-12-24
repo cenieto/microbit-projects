@@ -83,9 +83,22 @@ def build_html_from_markdown(markdown_text: str) -> str:
         extension_configs=MARKDOWN_EXTENSION_CONFIGS,
     )
     body_with_open_details = body_html.replace("<details", "<details open")
+    return wrap_body_in_printable_page(body_with_open_details)
+
+
+def wrap_body_in_printable_page(body_html: str) -> str:
+    """
+    Puts the HTML of the body in a complete page with the print style.
+
+    Args:
+        body_html: The HTML that goes inside the body.
+
+    Returns:
+        A complete HTML document.
+    """
     return (
         '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
-        f"<style>{PRINT_STYLE}</style></head><body>{body_with_open_details}</body></html>"
+        f"<style>{PRINT_STYLE}</style></head><body>{body_html}</body></html>"
     )
 
 
@@ -113,5 +126,6 @@ def main() -> int:
     return 0
 
 
-if __name__ == "__main__":
+is_run_as_script = __name__ == "__main__"
+if is_run_as_script:
     raise SystemExit(main())
