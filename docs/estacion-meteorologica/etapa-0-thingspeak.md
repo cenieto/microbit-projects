@@ -83,7 +83,7 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva c
 
 !!! warning "Cuidado con las comas"
 
-    Todas las líneas de medidas terminan con una coma `,` menos la última. Si una línea tiene un error, el programa se la salta y te avisa.
+    Todas las líneas de medidas terminan con una coma `,` menos la última. El archivo tiene que estar escrito **exactamente** en JSON: si hay un error, el programa no envía nada y te dice en qué línea está.
 
 ## Paso 4: envía las medidas a ThingSpeak
 
@@ -127,7 +127,7 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva c
 
     - **ThingSpeak no ha guardado los datos. Revisa la clave de escritura:** la clave está mal copiada, o es la *Read API Key* en vez de la *Write API Key*.
     - **No puedo conectar con ThingSpeak. ¿Hay internet?:** comprueba que el ordenador tiene internet.
-    - **Aviso: La línea ... no tiene datos JSON:** esa línea tiene un error. Ábrela en el Bloc de notas y busca la coma, la comilla o la llave que falta. Si envías el fichero así, el programa se salta esa línea.
+    - **Error: La línea ... no está bien escrita:** esa línea tiene un error. Ábrela en el Bloc de notas y busca la coma, la comilla o la llave que falta, o las que sobran (comillas repetidas, una coma al final...). Arréglala, vuelve a elegir el fichero y pulsa **Empezar a enviar**: mientras el archivo esté mal, el programa no envía nada.
 
 ## Paso 5: mira tus medidas en ThingSpeak
 
@@ -185,7 +185,7 @@ Abre la [ficha de diseño](ficha-de-diseno.md) y:
 
     Pon una coma al final de la línea de antes, para que siga siendo una lista. Guarda el archivo.
 
-2. Elige el fichero otra vez en el programa. ¿Qué te dice nada más elegirlo? Envíalo y mira qué hace con esa línea. ¿Ha llegado a ThingSpeak?
+2. Elige el fichero otra vez en el programa. ¿Qué te dice nada más elegirlo? Pulsa **Empezar a enviar** y mira qué hace. ¿Ha llegado algo a ThingSpeak? Después arregla la línea y comprueba que ya funciona.
 
 Así de exigentes son los ordenadores: si falta una comilla, ya no entienden nada. Acuérdate en la etapa 1, cuando tu micro:bit escriba sus propias líneas.
 
