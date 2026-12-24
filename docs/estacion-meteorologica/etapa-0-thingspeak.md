@@ -97,6 +97,8 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva c
     | Pestaña **Fichero** → **Segundos entre envíos** | Déjalo en **20** |
     | Pestaña **Fichero** → **Fichero de datos** | Pulsa **Elegir fichero…** y elige tu `prueba.json` |
 
+    La pestaña **Fichero** sirve para ficheros que son una **lista** entre corchetes `[ ]`, como `prueba.json`. En la etapa 1 usarás otra pestaña, **Log**, para el fichero que guarda MakeCode.
+
 3. Al elegir el fichero, el programa **comprueba que está bien escrito**. Si todo va bien, escribe abajo:
 
     ```

@@ -166,7 +166,10 @@ Tu canal de ThingSpeak ya está listo desde la [etapa 0](etapa-0-thingspeak.md).
 El simulador no puede llegar a internet. Para subir sus medidas usarás el cartero de la etapa 0: el programa **`estacion-thingspeak.exe`**.
 
 1. Abre tu carpeta `estacion` y haz doble clic en `estacion-thingspeak.exe`.
-2. Rellena la ventana como en la [etapa 0](etapa-0-thingspeak.md#paso-4-envia-las-medidas-a-thingspeak): el **número del canal**, la **clave de escritura**, los campos como vienen y, en la pestaña **Fichero**, **20** segundos entre envíos. La única diferencia es el fichero: pulsa **Elegir fichero…** y elige tu archivo `datos`, no el `prueba.json`. Al elegirlo, el programa comprueba que está bien escrito.
+2. Rellena la ventana como en la [etapa 0](etapa-0-thingspeak.md#paso-4-envia-las-medidas-a-thingspeak): el **número del canal**, la **clave de escritura**, los campos como vienen y **20** segundos entre envíos. Hay dos diferencias:
+
+    - Esta vez entra en la pestaña **Log**, no en **Fichero**. Un *log* es un fichero en el que un programa va apuntando lo que hace, una línea detrás de otra. Tu archivo `datos` es un log: tiene una medida en cada línea y no lleva corchetes.
+    - Pulsa **Elegir fichero…** y elige tu archivo `datos`, no el `prueba.json`. Al elegirlo, el programa comprueba que está bien escrito.
 
     !!! tip "Si no ves tu archivo"
 
