@@ -1,7 +1,7 @@
 [
-{"field1":"2026-12-24T09:42:00","field2":20,"field3":1013,"field4":50,"field5":3.9},
-{"field1":"2026-12-24T09:42:20","field2":21,"field3":1012,"field4":55,"field5":3.9},
-{"field1":"2026-12-24T09:42:40","field2":23,"field3":1010,"field4":60,"field5":3.9},
-{"field1":"2026-12-24T09:43:00","field2":22,"field3":1008,"field4":70,"field5":3.9},
-{"field1":"2026-12-24T09:43:20","field2":19,"field3":1009,"field4":80,"field5":3.9}
+{"field1":20261224094200,"field2":20,"field3":1013,"field4":50,"field5":3.9},
+{"field1":20261224094220,"field2":21,"field3":1012,"field4":55,"field5":3.9},
+{"field1":20261224094240,"field2":23,"field3":1010,"field4":60,"field5":3.9},
+{"field1":20261224094300,"field2":22,"field3":1008,"field4":70,"field5":3.9},
+{"field1":20261224094320,"field2":19,"field3":1009,"field4":80,"field5":3.9}
 ]

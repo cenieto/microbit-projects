@@ -12,7 +12,7 @@ Las soluciones del reto 1 están en **bloques**: constrúyelas tú en MakeCode, 
 
 Vuelve al [reto 1, en la etapa 1](etapa-1-simulador.md).
 
-En los bloques, `horaReal` sale con un texto fijo para poder dibujarlos. En tu programa es la hora real: se calcula con `timeanddate` y `buildIsoDateTimeText`, como en el recuadro *La hora real* de la etapa 1.
+En los bloques, `horaReal` sale con un número fijo para poder dibujarlos. En tu programa es la hora real: se calcula con `timeanddate` y `buildRealTimeNumber`, como en el recuadro *La hora real* de la etapa 1.
 
 ??? success "Solución A: la presión la controlas tú con los botones"
 
@@ -22,7 +22,7 @@ En los bloques, `horaReal` sale con un texto fijo para poder dibujarlos. En tu p
     let presion = 1013
     let humedad = 50
     let bateria = 3.9
-    let horaReal = "2026-12-24T09:42:00"
+    let horaReal = 20261224094200
     input.onButtonPressed(Button.A, function () {
         presion += 1
     })
@@ -30,7 +30,7 @@ En los bloques, `horaReal` sale con un texto fijo para poder dibujarlos. En tu p
         presion += -1
     })
     basic.forever(function () {
-        serial.writeLine('{"field1":"' + horaReal + '","field2":' + input.temperature() + ',"field3":' + presion + ',"field4":' + humedad + ',"field5":' + bateria + '}')
+        serial.writeLine('{"field1":' + horaReal + ',"field2":' + input.temperature() + ',"field3":' + presion + ',"field4":' + humedad + ',"field5":' + bateria + '}')
         basic.pause(20000)
     })
     ```
@@ -43,11 +43,11 @@ En los bloques, `horaReal` sale con un texto fijo para poder dibujarlos. En tu p
     let presion = 1013
     let humedad = 50
     let bateria = 3.9
-    let horaReal = "2026-12-24T09:42:00"
+    let horaReal = 20261224094200
     basic.forever(function () {
         presion += randint(-1, 1)
         humedad = Math.constrain(humedad + randint(-2, 2), 0, 100)
-        serial.writeLine('{"field1":"' + horaReal + '","field2":' + input.temperature() + ',"field3":' + presion + ',"field4":' + humedad + ',"field5":' + bateria + '}')
+        serial.writeLine('{"field1":' + horaReal + ',"field2":' + input.temperature() + ',"field3":' + presion + ',"field4":' + humedad + ',"field5":' + bateria + '}')
         basic.pause(20000)
     })
     ```
