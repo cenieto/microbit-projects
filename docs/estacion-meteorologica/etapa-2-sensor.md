@@ -42,7 +42,7 @@ Además, de la etapa 1 necesitas:
 1. Abre tu proyecto `estacion` en MakeCode.
 2. Pulsa **Extensiones** (está en la lista de bloques, abajo), busca `BME280` y añádela.
 3. Aparecerá una categoría nueva de bloques. En ella hay bloques para leer la **presión** y la **humedad**.
-4. Ahora cambia los números inventados por los de verdad. La línea que escribe la micro:bit **no cambia**: tiene los mismos nombres y el mismo orden que en la etapa 1, para que cada medida caiga en el mismo campo de ThingSpeak.
+4. Ahora cambia los números inventados por los de verdad. La línea que escribe la micro:bit **no cambia**: tiene los mismos nombres y el mismo orden que en la etapa 1, para que cada medida caiga en el mismo campo de ThingSpeak. Eso incluye la hora real de `field1`. Recuerda que **la micro:bit se olvida de la hora cuando se apaga**: cada vez que la enciendas, descarga el programa para ponerla en hora.
     - Donde ponía la variable de **presión**, pon el bloque de presión del BME280.
     - Donde ponía la variable de **humedad**, pon el bloque de humedad del BME280.
     - Si la extensión tiene bloque de temperatura, úsalo también: es más preciso que el termómetro de la micro:bit.

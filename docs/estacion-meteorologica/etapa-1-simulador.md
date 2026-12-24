@@ -20,12 +20,12 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
     1. Cada **20 segundos**, escribir por el **puerto serie** una línea con la hora y las cuatro medidas en formato **JSON**, exactamente con esta forma:
 
         ```json
-        {"field1":3600,"field2":21,"field3":1013,"field4":50,"field5":3.9}
+        {"field1":20261224094200,"field2":21,"field3":1013,"field4":50,"field5":3.9}
         ```
 
         | Nombre | Medida | Valores que tienen sentido |
         |---|---|---|
-        | `field1` | Hora de la medida, en segundos | Los segundos desde que se encendió la micro:bit. Sube en cada línea |
+        | `field1` | Hora real de la medida | Año, mes, día, hora, minuto y segundo, todo seguido: `20261224094200` es el 24/12/2026 a las 09:42:00 |
         | `field2` | Temperatura en °C | La de verdad: el simulador tiene termómetro |
         | `field3` | Presión en hPa | Entre 980 y 1040. Lo normal es unos 1013 |
         | `field4` | Humedad en % | Entre 0 y 100 |
@@ -41,6 +41,27 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
 
     Fíjate en que los nombres son `field1`, `field2`... hasta `field5`, como los campos de tu canal. La hora (`field1`) la escribe la micro:bit en la línea, como las demás medidas. Ahora no hacen falta los corchetes `[ ]` ni la coma del final: la micro:bit escribe cada medida en su propia línea.
 
+!!! info "La hora real: la extensión `timeanddate`"
+
+    La micro:bit no sabe qué hora es. Hay que decírselo, y la línea lleva esa hora en `field1`. Hazlo así:
+
+    1. Pulsa **Extensiones**, busca `timeanddate` y añádela.
+    2. En **al iniciar**, pon la fecha y la hora de tu reloj con los bloques **set date** y **set 24 hour time**. Descarga el programa justo después: así la micro:bit arranca con tu hora.
+    3. Dentro de **para siempre**, usa **numeric time**: te da la hora, los minutos, los segundos, el mes, el día y el año.
+    4. Con esos seis números, la función `buildRealTimeNumber` los pega en un solo número, el que va en `field1`.
+
+    ```typescript
+    function buildRealTimeNumber(year: number, month: number, day: number, hour: number, minute: number, second: number): number {
+        return year * 10000000000 + month * 100000000 + day * 1000000 + hour * 10000 + minute * 100 + second
+    }
+    ```
+
+    En las pistas y en las soluciones, la hora ya hecha se llama `horaReal`.
+
+    !!! warning "Cada vez que enciendes, hay que poner la hora"
+
+        La micro:bit se olvida de la hora cuando se apaga. **Cada vez que la enciendas, tienes que poner el reloj en hora otra vez**, descargando el programa de nuevo. Las micro:bit con una pila de reloj no se olvidan: la tendrás en la [etapa 3](etapa-3-wifi.md).
+
 No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y busca tu manera.
 
 ??? tip "Pista 1: ¿qué bloques necesito?"
@@ -48,7 +69,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
     - Para escribir por el puerto serie: **Avanzado → Serie → serie escribir línea**.
     - Para pegar textos y números en una sola línea: **Avanzado → Texto → unir**. Pulsa el **+** del bloque para añadir más trozos.
     - Las llaves, las comillas, los dos puntos y las comas son **texto**: escríbelos dentro de los bloques de texto del **unir**, junto a los nombres. Por ejemplo, el primer trozo es `{"field1":` y el segundo es la hora.
-    - Para la hora: **Control → tiempo (ms)** te dice los milisegundos desde que se encendió la micro:bit. Divídelos entre 1000 con el bloque **dividir** para tener segundos.
+    - Para la hora: mira el recuadro de arriba, *La hora real*. Aquí la llamamos `horaReal`.
     - Para la temperatura: **Entrada → temperatura (°C)**.
     - Para esperar: **Básico → pausa (ms)**. Recuerda que 1 segundo son 1000 milisegundos.
 
@@ -61,7 +82,8 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
     Así empieza. Cada trozo de texto termina justo antes de un número y el siguiente empieza con una coma:
 
     ```blocks
-    serial.writeLine('{"field1":' + Math.idiv(control.millis(), 1000) + ',"field2":' + input.temperature() + ',"field3":' + 1013 + '}')
+    let horaReal = 20261224094200
+    serial.writeLine('{"field1":' + horaReal + ',"field2":' + input.temperature() + ',"field3":' + 1013 + '}')
     ```
 
     Faltan la humedad y la batería: añade más trozos con el **+** y termina con `}`. Y cambia el `1013` por tu variable de la presión.
@@ -85,14 +107,14 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
 2. Espera 20 segundos. Debe aparecer una línea parecida a esta:
 
     ```json
-    {"field1":3600,"field2":21,"field3":1013,"field4":50,"field5":3.9}
+    {"field1":20261224094200,"field2":21,"field3":1013,"field4":50,"field5":3.9}
     ```
 
 3. Mueve el **termómetro** del simulador. Si tu programa usa botones, púlsalos. Espera a la siguiente línea.
 
 ### ¿Funciona el simulador?
 
-- [ ] La hora, `"field1":`, sube con cada línea.
+- [ ] La hora, `"field1":`, es la de tu reloj y sube con cada línea.
 - [ ] Al mover el termómetro, cambia el número que va detrás de `"field2":`.
 - [ ] Los números de `"field3":` y `"field4":` cambian y tienen valores con sentido.
 - [ ] La línea empieza por `{`, termina por `}` y ocupa una sola línea.

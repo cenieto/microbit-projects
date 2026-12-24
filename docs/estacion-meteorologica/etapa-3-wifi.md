@@ -9,6 +9,7 @@
 - [ ] La pantalla OLED (si la tienes)
 - [ ] El cable USB de la micro:bit, para programarla
 - [ ] Otro cable USB para la IoT:bit
+- [ ] Una pila de botón **CR1220** para el reloj de la IoT:bit (si no la tienes, hay que poner la hora cada vez que se enciende)
 - [ ] Un cargador USB de pared de 5 V
 
 ## Paso 1: monta las placas
@@ -16,9 +17,14 @@
 1. Saca la micro:bit de la placa Keyestudio y pínchala en la **IoT:bit**. Las dos placas usan el mismo conector, así que **no se pueden usar a la vez**.
 2. Conecta el sensor BME280 (y la pantalla OLED, si la tienes) al conector que pone **IIC** en la IoT:bit.
 
-!!! tip "La pila pequeña de la IoT:bit"
+!!! tip "La pila pequeña de la IoT:bit: el reloj"
 
-    La IoT:bit trae una pila de botón. Solo sirve para un reloj que no vamos a usar. No hace falta ponerla.
+    La IoT:bit tiene un **reloj** (se llama RTC, *real time clock*) que guarda la hora real. Para que siga contando la hora aunque la apagues, necesita una **pila de botón CR1220**. La pila no viene con la placa: hay que comprarla y ponerla en su hueco, con el adulto.
+
+    - **Con la pila CR1220:** pones el reloj en hora una vez y la IoT:bit se acuerda de la hora, aunque la desenchufes.
+    - **Sin la pila:** el reloj se olvida de la hora cada vez que se apaga. **Hay que ponerlo en hora cada vez que se enciende.**
+
+    Este reloj es el que usa `field1`, la hora real de cada medida.
 
 ## Paso 2: el programa con wifi
 
@@ -29,6 +35,11 @@
 let simulatedPressureInHectopascals: number = 1013
 let simulatedHumidityInPercent: number = 50
 let simulatedBatteryVoltageInVolts: number = 3.9
+let realTimeNumber: number = 0
+
+function buildRealTimeNumber(year: number, month: number, day: number, hour: number, minute: number, second: number): number {
+    return year * 10000000000 + month * 100000000 + day * 1000000 + hour * 10000 + minute * 100 + second
+}
 
 OLED.init(128, 64)
 ESP8266_IoT.initWIFI(SerialPin.P8, SerialPin.P12, BaudRate.BaudRate115200)
@@ -45,9 +56,11 @@ if (isWifiConnected) {
 ESP8266_IoT.connectThingSpeak()
 
 basic.forever(function () {
+    // Step 4 of the page: replace the zeros with the RTC blocks of the IoT:bit extension
+    realTimeNumber = buildRealTimeNumber(0, 0, 0, 0, 0, 0)
     ESP8266_IoT.setData(
         "TU_CLAVE_DE_ESCRITURA",
-        control.millis() / 1000,
+        realTimeNumber,
         input.temperature(),
         simulatedPressureInHectopascals,
         simulatedHumidityInPercent,
@@ -59,6 +72,8 @@ basic.forever(function () {
 ```
 
 3. Vuelve a **Bloques** y cambia, igual que en la etapa 2, la temperatura y las variables inventadas por los bloques del BME280.
+
+4. **Pon la hora real.** En la extensión de la IoT:bit busca los bloques del **reloj** (RTC): unos para **poner** la fecha y la hora, y otros para **leer** año, mes, día, hora, minuto y segundo. Cambia los seis ceros de `buildRealTimeNumber` por los bloques que leen la hora. Pon la hora de tu reloj una sola vez en **al iniciar**, descarga el programa, y después quita ese bloque si tienes la pila CR1220 (así no se pone en hora otra vez al encender). Sin la pila, déjalo: se pondrá la hora cada vez que enciendas, así que descarga el programa justo antes de dejarlo trabajando.
 
 !!! note "🧑 Con un adulto: las claves"
 
@@ -96,6 +111,7 @@ basic.forever(function () {
 - [ ] La pantalla dice `WiFi OK` (o la micro:bit muestra el ✔).
 - [ ] El ensayo de envío directo ha funcionado con el ordenador apagado.
 - [ ] Cada medida cae en su campo de ThingSpeak.
+- [ ] El Field 1 enseña la hora real de la medida. Si no tienes la pila CR1220, has puesto el reloj en hora al encender.
 - [ ] ThingSpeak recibe un punto cada 15 minutos.
 - [ ] Al día siguiente, en la gráfica no falta ningún punto.
 
