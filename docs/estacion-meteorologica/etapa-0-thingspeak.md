@@ -43,14 +43,14 @@ Para subir las medidas hay un programa que se llama **`estacion-thingspeak.exe`*
 
 ## Paso 3: escribe un archivo de medidas de prueba
 
-Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva cinco datos: la **hora real** a la que se hizo la medida (año, mes, día, hora, minuto y segundo, todo seguido en un número: `20261224094200` es el 24 de diciembre de 2026 a las 09:42:00) y cuatro medidas (temperatura, presión, humedad y batería). Las medidas se escriben en **JSON**.
+Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva cinco datos: la **hora real** a la que se hizo la medida, como un **timestamp Unix**: los segundos que han pasado desde el 1 de enero de 1970 a las 00:00 en UTC (la hora del meridiano de Greenwich). Por ejemplo, `1798101720` es el 24 de diciembre de 2026 a las 08:42:00 UTC, que son las 09:42:00 en Francia o en España en invierno y cuatro medidas (temperatura, presión, humedad y batería). Las medidas se escriben en **JSON**.
 
 !!! info "¿Qué es JSON?"
 
     **JSON** es una forma de escribir datos que entienden casi todos los programas del mundo. Cada medida tiene un **nombre** entre comillas, dos puntos `:` y su **valor**. Las medidas se separan con comas `,` y todo va entre llaves `{ }`:
 
     ```json
-    {"field1":20261224094200,"field2":20,"field3":1013,"field4":50,"field5":3.9}
+    {"field1":1798101720,"field2":20,"field3":1013,"field4":50,"field5":3.9}
     ```
 
     Los nombres de las medidas son **el nombre del campo de ThingSpeak** al que va cada una: `field1` va al Field 1 (la hora real de la medición), `field2` al Field 2 (la temperatura), `field3` al Field 3 (la presión), `field4` al Field 4 (la humedad) y `field5` al Field 5 (la batería). **La hora la escribe la micro:bit en la línea**, como las demás medidas: el programa no añade nada. Así la micro:bit habla siempre igual en todas las etapas. Y los decimales se escriben con punto, no con coma: `3.9`.
@@ -62,11 +62,11 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva c
 
     ```json
     [
-    {"field1":20261224094200,"field2":20,"field3":1013,"field4":50,"field5":3.9},
-    {"field1":20261224094220,"field2":21,"field3":1012,"field4":55,"field5":3.9},
-    {"field1":20261224094240,"field2":23,"field3":1010,"field4":60,"field5":3.9},
-    {"field1":20261224094300,"field2":22,"field3":1008,"field4":70,"field5":3.9},
-    {"field1":20261224094320,"field2":19,"field3":1009,"field4":80,"field5":3.9}
+    {"field1":1798101720,"field2":20,"field3":1013,"field4":50,"field5":3.9},
+    {"field1":1798101740,"field2":21,"field3":1012,"field4":55,"field5":3.9},
+    {"field1":1798101760,"field2":23,"field3":1010,"field4":60,"field5":3.9},
+    {"field1":1798101780,"field2":22,"field3":1008,"field4":70,"field5":3.9},
+    {"field1":1798101800,"field2":19,"field3":1009,"field4":80,"field5":3.9}
     ]
     ```
 
@@ -135,7 +135,7 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva c
 1. Entra en ThingSpeak, abre tu canal y ve a la pestaña **Private View**.
 2. Verás una gráfica por cada campo. Las de **Temperatura**, **Presión**, **Humedad** y **Batería** tienen que tener 5 puntos, los de tu archivo.
 
-La gráfica de **Tiempo** enseña la hora de cada medida como un número largo, como `20261224094200`: son los números de `field1` de tu archivo.
+La gráfica de **Tiempo** enseña la hora de cada medida como un número muy largo, como `1798101720`: son los números de `field1` de tu archivo, y suben de 20 en 20 porque tus medidas van separadas 20 segundos.
 
 ### ¿Cada medida ha caído en su campo?
 
@@ -181,7 +181,7 @@ Abre la [ficha de diseño](ficha-de-diseno.md) y:
 1. Abre `prueba.json` en el Bloc de notas y añade al final, antes del `]`, una línea con un error. Por ejemplo, sin las comillas de `field4`:
 
     ```json
-    {"field1":20261224094200,"field2":20,"field3":1013,field4:50,"field5":3.9}
+    {"field1":1798101720,"field2":20,"field3":1013,field4:50,"field5":3.9}
     ```
 
     Pon una coma al final de la línea de antes, para que siga siendo una lista. Guarda el archivo.

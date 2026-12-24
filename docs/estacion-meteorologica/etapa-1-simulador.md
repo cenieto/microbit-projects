@@ -20,12 +20,12 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
     1. Cada **20 segundos**, escribir por el **puerto serie** una línea con la hora y las cuatro medidas en formato **JSON**, exactamente con esta forma:
 
         ```json
-        {"field1":20261224094200,"field2":21,"field3":1013,"field4":50,"field5":3.9}
+        {"field1":1798101720,"field2":21,"field3":1013,"field4":50,"field5":3.9}
         ```
 
         | Nombre | Medida | Valores que tienen sentido |
         |---|---|---|
-        | `field1` | Hora real de la medida | Año, mes, día, hora, minuto y segundo, todo seguido: `20261224094200` es el 24/12/2026 a las 09:42:00 |
+        | `field1` | Hora real de la medida | Timestamp Unix: los segundos desde el 1/1/1970 en UTC. `1798101720` es el 24/12/2026 a las 08:42:00 UTC |
         | `field2` | Temperatura en °C | La de verdad: el simulador tiene termómetro |
         | `field3` | Presión en hPa | Entre 980 y 1040. Lo normal es unos 1013 |
         | `field4` | Humedad en % | Entre 0 y 100 |
@@ -48,11 +48,23 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
     1. Pulsa **Extensiones**, busca `timeanddate` y añádela.
     2. En **al iniciar**, pon la fecha y la hora de tu reloj con los bloques **set date** y **set 24 hour time**. Descarga el programa justo después: así la micro:bit arranca con tu hora.
     3. Dentro de **para siempre**, usa **numeric time**: te da la hora, los minutos, los segundos, el mes, el día y el año.
-    4. Con esos seis números, la función `buildRealTimeNumber` los pega en un solo número, el que va en `field1`.
+    4. Con esos seis números, la función `buildUnixTimestampInSeconds` calcula el timestamp Unix, el que va en `field1`. Le dices cuántas horas va tu hora por delante de UTC (`hoursAheadOfUtc`): **1** en invierno y **2** en verano en España o Francia.
 
     ```typescript
-    function buildRealTimeNumber(year: number, month: number, day: number, hour: number, minute: number, second: number): number {
-        return year * 10000000000 + month * 100000000 + day * 1000000 + hour * 10000 + minute * 100 + second
+    function buildUnixTimestampInSeconds(year: number, month: number, day: number, hour: number, minute: number, second: number, hoursAheadOfUtc: number): number {
+        let yearStartingInMarch = year
+        let monthStartingInMarch = month - 3
+        let isJanuaryOrFebruary = month <= 2
+        if (isJanuaryOrFebruary) {
+            yearStartingInMarch = year - 1
+            monthStartingInMarch = month + 9
+        }
+        let eraNumber = Math.idiv(yearStartingInMarch, 400)
+        let yearOfEra = yearStartingInMarch - eraNumber * 400
+        let dayOfYearStartingInMarch = Math.idiv(153 * monthStartingInMarch + 2, 5) + day - 1
+        let dayOfEra = yearOfEra * 365 + Math.idiv(yearOfEra, 4) - Math.idiv(yearOfEra, 100) + dayOfYearStartingInMarch
+        let daysSinceUnixEpoch = eraNumber * 146097 + dayOfEra - 719468
+        return daysSinceUnixEpoch * 86400 + (hour - hoursAheadOfUtc) * 3600 + minute * 60 + second
     }
     ```
 
@@ -82,7 +94,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
     Así empieza. Cada trozo de texto termina justo antes de un número y el siguiente empieza con una coma:
 
     ```blocks
-    let horaReal = 20261224094200
+    let horaReal = 1798101720
     serial.writeLine('{"field1":' + horaReal + ',"field2":' + input.temperature() + ',"field3":' + 1013 + '}')
     ```
 
@@ -107,14 +119,20 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
 2. Espera 20 segundos. Debe aparecer una línea parecida a esta:
 
     ```json
-    {"field1":20261224094200,"field2":21,"field3":1013,"field4":50,"field5":3.9}
+    {"field1":1798101720,"field2":21,"field3":1013,"field4":50,"field5":3.9}
     ```
 
 3. Mueve el **termómetro** del simulador. Si tu programa usa botones, púlsalos. Espera a la siguiente línea.
 
+!!! tip "¿Es la hora correcta?"
+
+    Mira el `field1` y compáralo con el timestamp de ahora en [unixtimestamp.com](https://www.unixtimestamp.com/), una web que enseña el timestamp Unix de este momento. Tienen que empezar por **las mismas cifras** y ser parecidos.
+
+    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, la hora de la micro:bit está mal puesta: mira las horas que va por delante de UTC.
+
 ### ¿Funciona el simulador?
 
-- [ ] La hora, `"field1":`, es la de tu reloj y sube con cada línea.
+- [ ] La hora, `"field1":`, sube con cada línea y se parece al timestamp de unixtimestamp.com.
 - [ ] Al mover el termómetro, cambia el número que va detrás de `"field2":`.
 - [ ] Los números de `"field3":` y `"field4":` cambian y tienen valores con sentido.
 - [ ] La línea empieza por `{`, termina por `}` y ocupa una sola línea.

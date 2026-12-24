@@ -37,8 +37,20 @@ let simulatedHumidityInPercent: number = 50
 let simulatedBatteryVoltageInVolts: number = 3.9
 let realTimeNumber: number = 0
 
-function buildRealTimeNumber(year: number, month: number, day: number, hour: number, minute: number, second: number): number {
-    return year * 10000000000 + month * 100000000 + day * 1000000 + hour * 10000 + minute * 100 + second
+function buildUnixTimestampInSeconds(year: number, month: number, day: number, hour: number, minute: number, second: number, hoursAheadOfUtc: number): number {
+    let yearStartingInMarch = year
+    let monthStartingInMarch = month - 3
+    let isJanuaryOrFebruary = month <= 2
+    if (isJanuaryOrFebruary) {
+        yearStartingInMarch = year - 1
+        monthStartingInMarch = month + 9
+    }
+    let eraNumber = Math.idiv(yearStartingInMarch, 400)
+    let yearOfEra = yearStartingInMarch - eraNumber * 400
+    let dayOfYearStartingInMarch = Math.idiv(153 * monthStartingInMarch + 2, 5) + day - 1
+    let dayOfEra = yearOfEra * 365 + Math.idiv(yearOfEra, 4) - Math.idiv(yearOfEra, 100) + dayOfYearStartingInMarch
+    let daysSinceUnixEpoch = eraNumber * 146097 + dayOfEra - 719468
+    return daysSinceUnixEpoch * 86400 + (hour - hoursAheadOfUtc) * 3600 + minute * 60 + second
 }
 
 OLED.init(128, 64)
@@ -57,7 +69,7 @@ ESP8266_IoT.connectThingSpeak()
 
 basic.forever(function () {
     // Step 4 of the page: replace the zeros with the RTC blocks of the IoT:bit extension
-    realTimeNumber = buildRealTimeNumber(0, 0, 0, 0, 0, 0)
+    realTimeNumber = buildUnixTimestampInSeconds(0, 0, 0, 0, 0, 0, 1)
     ESP8266_IoT.setData(
         "TU_CLAVE_DE_ESCRITURA",
         realTimeNumber,
@@ -73,7 +85,7 @@ basic.forever(function () {
 
 3. Vuelve a **Bloques** y cambia, igual que en la etapa 2, la temperatura y las variables inventadas por los bloques del BME280.
 
-4. **Pon la hora real.** En la extensión de la IoT:bit busca los bloques del **reloj** (RTC): unos para **poner** la fecha y la hora, y otros para **leer** año, mes, día, hora, minuto y segundo. Cambia los seis ceros de `buildRealTimeNumber` por los bloques que leen la hora. Pon la hora de tu reloj una sola vez en **al iniciar**, descarga el programa, y después quita ese bloque si tienes la pila CR1220 (así no se pone en hora otra vez al encender). Sin la pila, déjalo: se pondrá la hora cada vez que enciendas, así que descarga el programa justo antes de dejarlo trabajando.
+4. **Pon la hora real.** En la extensión de la IoT:bit busca los bloques del **reloj** (RTC): unos para **poner** la fecha y la hora, y otros para **leer** año, mes, día, hora, minuto y segundo. Cambia los seis primeros ceros de `buildUnixTimestampInSeconds` por los bloques que leen la hora. El último número, el `1`, son las horas que va tu hora por delante de UTC: 1 en invierno y 2 en verano. Pon la hora de tu reloj una sola vez en **al iniciar**, descarga el programa, y después quita ese bloque si tienes la pila CR1220 (así no se pone en hora otra vez al encender). Sin la pila, déjalo: se pondrá la hora cada vez que enciendas, así que descarga el programa justo antes de dejarlo trabajando.
 
 !!! note "🧑 Con un adulto: las claves"
 
@@ -106,12 +118,18 @@ basic.forever(function () {
 1. Mira que cada medida ha caído en **su** campo, con el mismo mapeo de siempre: Field 2 la temperatura, Field 3 la presión, Field 4 la humedad y Field 5 la batería. Apúntalo en el apartado 4 de la [ficha de diseño](ficha-de-diseno.md).
 2. Pon la pausa en **15 minutos** (`900000`) y déjala un día entero. Apunta en el apartado 5 de la ficha si ha funcionado o qué ha fallado.
 
+!!! tip "¿Es la hora correcta?"
+
+    Mira el `field1` y compáralo con el timestamp de ahora en [unixtimestamp.com](https://www.unixtimestamp.com/), una web que enseña el timestamp Unix de este momento. Tienen que empezar por **las mismas cifras** y ser parecidos.
+
+    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, la hora de la micro:bit está mal puesta: mira las horas que va por delante de UTC.
+
 ## ¿Lo has conseguido?
 
 - [ ] La pantalla dice `WiFi OK` (o la micro:bit muestra el ✔).
 - [ ] El ensayo de envío directo ha funcionado con el ordenador apagado.
 - [ ] Cada medida cae en su campo de ThingSpeak.
-- [ ] El Field 1 enseña la hora real de la medida. Si no tienes la pila CR1220, has puesto el reloj en hora al encender.
+- [ ] El Field 1 enseña la hora real de la medida y se parece al timestamp de unixtimestamp.com (la comprobación es aproximada). Si no tienes la pila CR1220, has puesto el reloj en hora al encender.
 - [ ] ThingSpeak recibe un punto cada 15 minutos.
 - [ ] Al día siguiente, en la gráfica no falta ningún punto.
 

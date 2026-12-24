@@ -17,7 +17,7 @@ Cada **campo** del canal guarda una medida, y la micro:bit la escribe con el nom
 
 | Campo de ThingSpeak | Nombre en la línea de la micro:bit | Qué guarda |
 |---|---|---|
-| Field 1 | `field1` | La hora real de la medición, como un número `AAAAMMDDhhmmss` (*timestamp*): la escribe MakeCode |
+| Field 1 | `field1` | La hora real de la medición, como un **timestamp Unix** en segundos (UTC): la escribe MakeCode |
 | Field 2 | `field2` | Temperatura, en grados (°C) |
 | Field 3 | `field3` | Presión, en hectopascales (hPa) |
 | Field 4 | `field4` | Humedad, en tanto por ciento (%) |

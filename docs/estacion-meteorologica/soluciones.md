@@ -12,7 +12,7 @@ Las soluciones del reto 1 están en **bloques**: constrúyelas tú en MakeCode, 
 
 Vuelve al [reto 1, en la etapa 1](etapa-1-simulador.md).
 
-En los bloques, `horaReal` sale con un número fijo para poder dibujarlos. En tu programa es la hora real: se calcula con `timeanddate` y `buildRealTimeNumber`, como en el recuadro *La hora real* de la etapa 1.
+En los bloques, `horaReal` sale con un número fijo (un timestamp Unix) para poder dibujarlos. En tu programa es la hora real: se calcula con `timeanddate` y `buildUnixTimestampInSeconds`, como en el recuadro *La hora real* de la etapa 1.
 
 ??? success "Solución A: la presión la controlas tú con los botones"
 
@@ -22,7 +22,7 @@ En los bloques, `horaReal` sale con un número fijo para poder dibujarlos. En tu
     let presion = 1013
     let humedad = 50
     let bateria = 3.9
-    let horaReal = 20261224094200
+    let horaReal = 1798101720
     input.onButtonPressed(Button.A, function () {
         presion += 1
     })
@@ -43,7 +43,7 @@ En los bloques, `horaReal` sale con un número fijo para poder dibujarlos. En tu
     let presion = 1013
     let humedad = 50
     let bateria = 3.9
-    let horaReal = 20261224094200
+    let horaReal = 1798101720
     basic.forever(function () {
         presion += randint(-1, 1)
         humedad = Math.constrain(humedad + randint(-2, 2), 0, 100)

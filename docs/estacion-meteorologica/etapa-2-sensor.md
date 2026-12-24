@@ -131,6 +131,12 @@ Ahora el programa no lee un archivo, sino **el cable**: cada vez que la micro:bi
 2. Deja el programa enviando un rato y apunta en la ficha, en la columna de la **etapa 2**, el consumo medio por mensaje.
 3. Con ese consumo, vuelve a calcular los datos que gastarías en **30 días** para los **mismos ritmos de la etapa 0**: un mensaje cada minuto y un mensaje cada hora. ¿Se parecen a los de la etapa 0?
 
+!!! tip "¿Es la hora correcta?"
+
+    Mira el `field1` y compáralo con el timestamp de ahora en [unixtimestamp.com](https://www.unixtimestamp.com/), una web que enseña el timestamp Unix de este momento. Tienen que empezar por **las mismas cifras** y ser parecidos.
+
+    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, la hora de la micro:bit está mal puesta: mira las horas que va por delante de UTC.
+
 ## ¿Lo has conseguido?
 
 - [ ] En la ventana sale `Entrada 1 subida`, luego `Entrada 2 subida`...
@@ -138,6 +144,7 @@ Ahora el programa no lee un archivo, sino **el cable**: cada vez que la micro:bi
 - [ ] En Grafana, al pulsar **Refresh**, aparecen tus medidas.
 - [ ] Sopla con cuidado cerca del sensor: la humedad debería subir un poco.
 - [ ] Cada medida cae en su campo.
+- [ ] El Field 1 se parece al timestamp de unixtimestamp.com (sabes que la comprobación es aproximada).
 - [ ] Has apuntado en la ficha los consumos de 30 días, para un mensaje al minuto y uno a la hora.
 
 !!! info "¿Por qué no se sube cada segundo?"
