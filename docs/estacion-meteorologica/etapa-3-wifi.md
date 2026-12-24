@@ -24,7 +24,7 @@
     - **Con la pila CR1220:** pones el reloj en hora una vez y la IoT:bit se acuerda de la hora, aunque la desenchufes.
     - **Sin la pila:** el reloj se olvida de la hora cada vez que se apaga. **Hay que ponerlo en hora cada vez que se enciende.**
 
-    Este reloj es el que usa `field1`, la hora real de cada medida.
+    Este reloj es el que usa `field1`, la hora real de cada medida, escrita como texto (`2026-12-24T09:42:00`).
 
 ## Paso 2: el programa con wifi
 
@@ -35,10 +35,17 @@
 let simulatedPressureInHectopascals: number = 1013
 let simulatedHumidityInPercent: number = 50
 let simulatedBatteryVoltageInVolts: number = 3.9
-let realTimeNumber: number = 0
+let realTimeText: string = ""
 
-function buildRealTimeNumber(year: number, month: number, day: number, hour: number, minute: number, second: number): number {
-    return year * 10000000000 + month * 100000000 + day * 1000000 + hour * 10000 + minute * 100 + second
+function padTwoDigits(value: number): string {
+    if (value < 10) {
+        return "0" + value
+    }
+    return "" + value
+}
+
+function buildIsoDateTimeText(year: number, month: number, day: number, hour: number, minute: number, second: number): string {
+    return year + "-" + padTwoDigits(month) + "-" + padTwoDigits(day) + "T" + padTwoDigits(hour) + ":" + padTwoDigits(minute) + ":" + padTwoDigits(second)
 }
 
 OLED.init(128, 64)
@@ -57,10 +64,10 @@ ESP8266_IoT.connectThingSpeak()
 
 basic.forever(function () {
     // Step 4 of the page: replace the zeros with the RTC blocks of the IoT:bit extension
-    realTimeNumber = buildRealTimeNumber(0, 0, 0, 0, 0, 0)
+    realTimeText = buildIsoDateTimeText(0, 0, 0, 0, 0, 0)
     ESP8266_IoT.setData(
         "TU_CLAVE_DE_ESCRITURA",
-        realTimeNumber,
+        realTimeText,
         input.temperature(),
         simulatedPressureInHectopascals,
         simulatedHumidityInPercent,
@@ -73,7 +80,11 @@ basic.forever(function () {
 
 3. Vuelve a **Bloques** y cambia, igual que en la etapa 2, la temperatura y las variables inventadas por los bloques del BME280.
 
-4. **Pon la hora real.** En la extensión de la IoT:bit busca los bloques del **reloj** (RTC): unos para **poner** la fecha y la hora, y otros para **leer** año, mes, día, hora, minuto y segundo. Cambia los seis ceros de `buildRealTimeNumber` por los bloques que leen la hora. Pon la hora de tu reloj una sola vez en **al iniciar**, descarga el programa, y después quita ese bloque si tienes la pila CR1220 (así no se pone en hora otra vez al encender). Sin la pila, déjalo: se pondrá la hora cada vez que enciendas, así que descarga el programa justo antes de dejarlo trabajando.
+4. **Pon la hora real.** En la extensión de la IoT:bit busca los bloques del **reloj** (RTC): unos para **poner** la fecha y la hora, y otros para **leer** año, mes, día, hora, minuto y segundo. Cambia los seis ceros de `buildIsoDateTimeText` por los bloques que leen la hora. Pon la hora de tu reloj una sola vez en **al iniciar**, descarga el programa, y después quita ese bloque si tienes la pila CR1220 (así no se pone en hora otra vez al encender). Sin la pila, déjalo: se pondrá la hora cada vez que enciendas, así que descarga el programa justo antes de dejarlo trabajando.
+
+!!! note "🧑 Con un adulto: la hora es un texto"
+
+    El Field 1 de ThingSpeak recibe un **texto**, no un número. Mira que el bloque que envía los datos de la extensión de la IoT:bit acepte un texto en el primer campo. Si solo acepta números, no vale: habría que buscar otro bloque que mande texto, o enviar la hora de otra forma. En ThingSpeak la gráfica de ese campo saldrá vacía, y en Grafana hay que definirlo como texto (*string*).
 
 !!! note "🧑 Con un adulto: las claves"
 

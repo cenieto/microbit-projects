@@ -20,12 +20,12 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
     1. Cada **20 segundos**, escribir por el **puerto serie** una línea con la hora y las cuatro medidas en formato **JSON**, exactamente con esta forma:
 
         ```json
-        {"field1":20261224094200,"field2":21,"field3":1013,"field4":50,"field5":3.9}
+        {"field1":"2026-12-24T09:42:00","field2":21,"field3":1013,"field4":50,"field5":3.9}
         ```
 
         | Nombre | Medida | Valores que tienen sentido |
         |---|---|---|
-        | `field1` | Hora real de la medida | Año, mes, día, hora, minuto y segundo, todo seguido: `20261224094200` es el 24/12/2026 a las 09:42:00 |
+        | `field1` | Hora real de la medida | Es un **texto**, con comillas: `"2026-12-24T09:42:00"` es el 24/12/2026 a las 09:42:00 |
         | `field2` | Temperatura en °C | La de verdad: el simulador tiene termómetro |
         | `field3` | Presión en hPa | Entre 980 y 1040. Lo normal es unos 1013 |
         | `field4` | Humedad en % | Entre 0 y 100 |
@@ -48,11 +48,18 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
     1. Pulsa **Extensiones**, busca `timeanddate` y añádela.
     2. En **al iniciar**, pon la fecha y la hora de tu reloj con los bloques **set date** y **set 24 hour time**. Descarga el programa justo después: así la micro:bit arranca con tu hora.
     3. Dentro de **para siempre**, usa **numeric time**: te da la hora, los minutos, los segundos, el mes, el día y el año.
-    4. Con esos seis números, la función `buildRealTimeNumber` los pega en un solo número, el que va en `field1`.
+    4. Con esos seis números, la función `buildIsoDateTimeText` los pega en un texto, el que va en `field1`.
 
     ```typescript
-    function buildRealTimeNumber(year: number, month: number, day: number, hour: number, minute: number, second: number): number {
-        return year * 10000000000 + month * 100000000 + day * 1000000 + hour * 10000 + minute * 100 + second
+    function padTwoDigits(value: number): string {
+        if (value < 10) {
+            return "0" + value
+        }
+        return "" + value
+    }
+
+    function buildIsoDateTimeText(year: number, month: number, day: number, hour: number, minute: number, second: number): string {
+        return year + "-" + padTwoDigits(month) + "-" + padTwoDigits(day) + "T" + padTwoDigits(hour) + ":" + padTwoDigits(minute) + ":" + padTwoDigits(second)
     }
     ```
 
@@ -68,7 +75,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
 
     - Para escribir por el puerto serie: **Avanzado → Serie → serie escribir línea**.
     - Para pegar textos y números en una sola línea: **Avanzado → Texto → unir**. Pulsa el **+** del bloque para añadir más trozos.
-    - Las llaves, las comillas, los dos puntos y las comas son **texto**: escríbelos dentro de los bloques de texto del **unir**, junto a los nombres. Por ejemplo, el primer trozo es `{"field1":` y el segundo es la hora.
+    - Las llaves, las comillas, los dos puntos y las comas son **texto**: escríbelos dentro de los bloques de texto del **unir**, junto a los nombres. Por ejemplo, el primer trozo es `{"field1":"` (con las comillas de la hora, que es un texto) y el segundo es la hora.
     - Para la hora: mira el recuadro de arriba, *La hora real*. Aquí la llamamos `horaReal`.
     - Para la temperatura: **Entrada → temperatura (°C)**.
     - Para esperar: **Básico → pausa (ms)**. Recuerda que 1 segundo son 1000 milisegundos.
@@ -82,8 +89,8 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
     Así empieza. Cada trozo de texto termina justo antes de un número y el siguiente empieza con una coma:
 
     ```blocks
-    let horaReal = 20261224094200
-    serial.writeLine('{"field1":' + horaReal + ',"field2":' + input.temperature() + ',"field3":' + 1013 + '}')
+    let horaReal = "2026-12-24T09:42:00"
+    serial.writeLine('{"field1":"' + horaReal + '","field2":' + input.temperature() + ',"field3":' + 1013 + '}')
     ```
 
     Faltan la humedad y la batería: añade más trozos con el **+** y termina con `}`. Y cambia el `1013` por tu variable de la presión.
@@ -107,7 +114,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
 2. Espera 20 segundos. Debe aparecer una línea parecida a esta:
 
     ```json
-    {"field1":20261224094200,"field2":21,"field3":1013,"field4":50,"field5":3.9}
+    {"field1":"2026-12-24T09:42:00","field2":21,"field3":1013,"field4":50,"field5":3.9}
     ```
 
 3. Mueve el **termómetro** del simulador. Si tu programa usa botones, púlsalos. Espera a la siguiente línea.
