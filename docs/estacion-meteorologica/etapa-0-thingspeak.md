@@ -33,8 +33,8 @@ En esta etapa **no necesitas la micro:bit**. Solo el ordenador.
 Para subir las medidas hay un programa que se llama **`estacion-thingspeak.exe`**. Funciona como un **cartero**: lee tus medidas de un archivo y las lleva a ThingSpeak, una a una.
 
 1. Crea una carpeta nueva que se llame `estacion`, por ejemplo en el Escritorio. Ahí guardarás todo lo de la estación.
-2. Entra en la [página de descargas del programa](https://github.com/cenieto/microbit-projects-tools/releases).
-3. Descarga la última versión de `estacion-thingspeak.exe`.
+2. Descarga el programa: [estacion-thingspeak.exe](https://github.com/cenieto/microbit-projects-tools/releases/latest/download/estacion-thingspeak.exe). Si no se descarga, entra en la [página de descargas](https://github.com/cenieto/microbit-projects-tools/releases/latest) y elige `estacion-thingspeak.exe`.
+3. Espera a que termine la descarga.
 4. Guárdalo en tu carpeta `estacion`.
 
 !!! note "🧑 Con un adulto"
