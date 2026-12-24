@@ -190,7 +190,7 @@ El simulador no puede llegar a internet. Para subir sus medidas usarás el carte
 
 !!! info "Si el archivo trae otras cosas"
 
-    La consola de MakeCode a veces apunta la hora delante de cada línea. No pasa nada: el programa busca lo que hay entre `{` y `}` y se salta lo demás. Si una línea no tiene JSON, te lo dice en rojo y sigue con la siguiente.
+    La consola de MakeCode a veces apunta la hora delante de cada línea. Si pasa, el programa no envía nada y te dice **Error: La línea N no está bien escrita**. Abre el fichero en el Bloc de notas y borra, en esa línea, todo lo que haya antes de `{` y después de `}`. Cada línea tiene que ser un solo objeto JSON completo.
 
 ## Paso 7: apunta cuántos datos gastas
 
