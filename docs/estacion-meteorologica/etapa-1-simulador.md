@@ -182,7 +182,7 @@ El simulador no puede llegar a internet. Para subir sus medidas usarás el carte
 
     Los números de entrada siguen por donde se quedaron en la etapa 0: el canal es el mismo.
 
-4. Cuando ponga **No quedan líneas por enviar**, es que ha subido todas. Debajo saldrá el resumen de los datos gastados. Pulsa **Parar** y cierra la ventana.
+4. Cuando ponga **No quedan líneas por enviar**, es que ha subido todas. Debajo saldrá el resumen de los datos gastados. El programa se para solo y sale **Parado.** Puedes cerrar la ventana.
 
 !!! note "🧑 Con un adulto"
 

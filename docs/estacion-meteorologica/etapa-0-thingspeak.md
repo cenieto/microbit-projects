@@ -114,7 +114,7 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva c
     ...
     ```
 
-5. Cuando ponga **No quedan líneas por enviar**, es que ha enviado todas. Verás debajo el resumen de los datos que ha gastado (lo usarás en el paso 6). Pulsa **Parar** y cierra la ventana.
+5. Cuando ponga **No quedan líneas por enviar**, es que ha enviado todas. Verás debajo el resumen de los datos que ha gastado (lo usarás en el paso 6). El programa se para solo y sale **Parado.**: los botones **Empezar a enviar** vuelven a estar activos. Puedes cerrar la ventana.
 
 !!! note "🧑 Con un adulto"
 
