@@ -14,7 +14,7 @@ Niños de unos 11 años que ya programan en MakeCode y trabajan con un adulto, e
 
 ## Estación meteorológica
 
-Etapas: 0 ThingSpeak, 1 simulador, 2 sensor por USB, 3 wifi, 4 red móvil, 5 energía solar. La `ficha-de-diseno.md` es la hoja donde el niño apunta resultados (mapeo de campos, consumo de datos por mensaje y al día y a 30 días con un mensaje al minuto y a la hora, comprobación de campos): las etapas 0 a 3 remiten a ella. El menú está en `docs/estacion-meteorologica/navigation.md` (mkdocs-literate-nav): una página nueva va también ahí, y en las tablas de `index.md` y `antes-de-empezar.md`.
+Etapas: 0 ThingSpeak, 1 simulador, 2 sensor por USB, 3 wifi, 4 red móvil, 5 energía solar. La `ficha-de-diseno.md` es la hoja donde el niño apunta resultados (mapeo de campos, consumo de datos por mensaje y al día y a 30 días con un mensaje al minuto y a la hora, comprobación de campos): las etapas 0 a 3 remiten a ella. Su PDF descargable (`ficha-de-diseno.pdf`) se genera desde ese mismo Markdown con `python scripts/build_ficha_pdf.py` (weasyprint): si cambias la ficha, regénéralo y súbelo; el workflow de `docs.yaml` también lo regenera al publicar. El menú está en `docs/estacion-meteorologica/navigation.md` (mkdocs-literate-nav): una página nueva va también ahí, y en las tablas de `index.md` y `antes-de-empezar.md`.
 
 Hay dos cosas que comparten todas las etapas y no se cambian sin revisar las demás:
 

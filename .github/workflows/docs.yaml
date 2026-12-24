@@ -16,4 +16,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Build the PDF of the design sheet
+        run: python scripts/build_ficha_pdf.py
       - run: mkdocs gh-deploy --force

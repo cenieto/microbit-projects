@@ -2,6 +2,8 @@
 
 Esta es la **hoja donde apuntas los resultados** de tu estación. Los ingenieros hacen una igual con cada aparato que diseñan. Imprímela o cópiala en tu cuaderno de científico, y ve rellenándola etapa a etapa.
 
+📄 **[Descarga la ficha en PDF](ficha-de-diseno.pdf)** para imprimirla y rellenarla a mano.
+
 !!! danger "La clave no se apunta aquí"
 
     La **Write API Key** es secreta. En la ficha va el número del canal, que no es secreto, pero **nunca la clave**.
