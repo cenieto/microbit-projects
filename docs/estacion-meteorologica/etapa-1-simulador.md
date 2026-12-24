@@ -175,8 +175,8 @@ El simulador no puede llegar a internet. Para subir sus medidas usarás el carte
 3. Pulsa **Empezar a enviar**. El programa irá subiendo las líneas, una cada 20 segundos, y te avisará por cada una:
 
     ```
-    Entrada 6 subida: temperatura=21, presion=1013, humedad=50, bateria=3.9
-    Entrada 7 subida: temperatura=22, presion=1012, humedad=51, bateria=3.9
+    Entrada 6 subida: field1=1798101720, field2=21, field3=1013, field4=50, field5=3.9
+    Entrada 7 subida: field1=1798101740, field2=22, field3=1012, field4=51, field5=3.9
     ...
     ```
 

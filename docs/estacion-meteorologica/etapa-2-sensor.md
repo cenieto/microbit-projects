@@ -109,7 +109,7 @@ Ahora el programa no lee un archivo, sino **el cable**: cada vez que la micro:bi
 5. Pulsa **Empezar a enviar**. Cada segundo, el programa mira el cable, **coge todo lo que ha llegado y se queda solo con la última línea**. Si no ha llegado nada, no envía nada. Cada vez que sube una medida, escribe:
 
     ```
-    Entrada 1 subida: temperatura=22.5, presion=1013, humedad=48, bateria=3.9 (HTTPS 200; este mensaje ha gastado ...)
+    Entrada 1 subida: field1=1798101720, field2=22.5, field3=1013, field4=48, field5=3.9 (HTTPS 200; este mensaje ha gastado ...)
     ```
 
     Y debajo, cuánto gasta cada mensaje, la **media**, el **total** y lo que gastarías **al día** a ese ritmo.

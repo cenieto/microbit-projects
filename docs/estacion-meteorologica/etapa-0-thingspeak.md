@@ -94,7 +94,6 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva c
     |---|---|
     | **1. Número del canal** | El **Channel ID** de tu canal |
     | **1. Clave de escritura** | La **Write API Key** del canal. Pulsa **Ver** si quieres comprobar que está bien escrita |
-    | **2. Qué guarda cada campo del canal** | Es solo para que lo leas: `field2` va al Field 2, `field3` al 3, y así. No hay que cambiar nada |
     | Pestaña **Fichero** → **Segundos entre envíos** | Déjalo en **20** |
     | Pestaña **Fichero** → **Fichero de datos** | Pulsa **Elegir fichero…** y elige tu `prueba.json` |
 
@@ -109,8 +108,8 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva c
 4. Pulsa **Empezar a enviar**. El programa enviará una línea cada 20 segundos, **sin cambiar tu fichero**: va leyéndolo de arriba abajo. Por cada envío te dice qué ha enviado, cómo ha contestado ThingSpeak (`HTTPS 200` quiere decir que todo ha ido bien) y cuántos datos ha gastado:
 
     ```
-    Entrada 1 subida: temperatura=20, presion=1013, humedad=50, bateria=3.9 (HTTPS 200; este mensaje ha gastado ...)
-    Entrada 2 subida: temperatura=21, presion=1012, humedad=55, bateria=3.9 (HTTPS 200; ...)
+    Entrada 1 subida: field1=1798101720, field2=20, field3=1013, field4=50, field5=3.9 (HTTPS 200; este mensaje ha gastado ...)
+    Entrada 2 subida: field1=1798101740, field2=21, field3=1012, field4=55, field5=3.9 (HTTPS 200; ...)
     ...
     ```
 
