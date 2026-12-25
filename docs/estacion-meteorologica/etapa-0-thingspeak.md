@@ -55,35 +55,33 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva c
 
     Los nombres de las medidas son **el nombre del campo de ThingSpeak** al que va cada una: `field1` va al Field 1 (la hora real de la medición), `field2` al Field 2 (la temperatura), `field3` al Field 3 (la presión), `field4` al Field 4 (la humedad) y `field5` al Field 5 (la batería). **La hora la escribe la micro:bit en la línea**, como las demás medidas: el programa no añade nada. Así la micro:bit habla siempre igual en todas las etapas. Y los decimales se escriben con punto, no con coma: `3.9`.
 
-    Si hay varias medidas, se ponen en una **lista**: entre corchetes `[ ]` y separadas por comas.
+    Si hay varias medidas, se pone **cada una en su línea**, una debajo de otra. Entre una línea y otra no va ninguna coma.
 
 1. Abre el **Bloc de notas** de Windows.
 2. Copia este texto y pégalo:
 
     ```json
-    [
-    {"field1":1798101720,"field2":20,"field3":1013,"field4":50,"field5":3.9},
-    {"field1":1798101740,"field2":21,"field3":1012,"field4":55,"field5":3.9},
-    {"field1":1798101760,"field2":23,"field3":1010,"field4":60,"field5":3.9},
-    {"field1":1798101780,"field2":22,"field3":1008,"field4":70,"field5":3.9},
+    {"field1":1798101720,"field2":20,"field3":1013,"field4":50,"field5":3.9}
+    {"field1":1798101740,"field2":21,"field3":1012,"field4":55,"field5":3.9}
+    {"field1":1798101760,"field2":23,"field3":1010,"field4":60,"field5":3.9}
+    {"field1":1798101780,"field2":22,"field3":1008,"field4":70,"field5":3.9}
     {"field1":1798101800,"field2":19,"field3":1009,"field4":80,"field5":3.9}
-    ]
     ```
 
 3. Cambia algunos números por los que tú quieras. Cada línea es una medida de la estación: ¿qué tiempo está haciendo en tu estación de mentira? ¿Va a llover?
-4. Guárdalo en **Archivo → Guardar como**:
+4. Pon el cursor al final de la última línea y pulsa **Intro**. Así el programa sabe que esa línea está terminada.
+5. Guárdalo en **Archivo → Guardar como**:
     - Busca tu carpeta `estacion`.
-    - En **Tipo**, elige **Todos los archivos (\*.\*)**.
-    - En **Nombre**, escribe `prueba.json`.
+    - En **Nombre**, escribe `prueba.txt`.
     - Pulsa **Guardar**.
 
 !!! tip "Si no te sale"
 
-    Si te cuesta escribirlo, puedes [descargar el archivo de prueba](prueba.json){ download="prueba.json" } y guardarlo en tu carpeta `estacion`. Pero inténtalo antes: ¡en la etapa 1 tu micro:bit escribirá líneas como estas!
+    Si te cuesta escribirlo, puedes [descargar el archivo de prueba](prueba.txt){ download="prueba.txt" } y guardarlo en tu carpeta `estacion`. Pero inténtalo antes: ¡en la etapa 1 tu micro:bit escribirá líneas como estas!
 
-!!! warning "Cuidado con las comas"
+!!! warning "Cada medida, en su línea"
 
-    Todas las líneas de medidas terminan con una coma `,` menos la última. El archivo tiene que estar escrito **exactamente** en JSON: si hay un error, el programa no envía nada y te dice en qué línea está.
+    Cada línea empieza por `{` y termina por `}`, sin nada antes ni después. Y al final de **todas** las líneas, también de la última, hay que pulsar **Intro**. Si hay un error, el programa no envía nada y te dice en qué línea está.
 
 ## Paso 4: envía las medidas a ThingSpeak
 
@@ -95,9 +93,9 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva c
     | **1. Número del canal** | El **Channel ID** de tu canal |
     | **1. Clave de escritura** | La **Write API Key** del canal. Pulsa **Ver** si quieres comprobar que está bien escrita |
     | Pestaña **Fichero** → **Segundos entre envíos** | Déjalo en **20** |
-    | Pestaña **Fichero** → **Fichero de datos** | Pulsa **Elegir fichero…** y elige tu `prueba.json` |
+    | Pestaña **Fichero** → **Fichero de datos** | Pulsa **Elegir fichero…** y elige tu `prueba.txt` |
 
-    La pestaña **Fichero** sirve para ficheros que son una **lista** entre corchetes `[ ]`, como `prueba.json`. En la etapa 1 usarás otra pestaña, **Log**, para el fichero que guarda MakeCode.
+    La pestaña **Fichero** sirve para archivos que ya están terminados, como `prueba.txt`. Las pestañas **Log** y **USB** no las necesitas ahora.
 
 3. Al elegir el fichero, el programa **comprueba que está bien escrito**. Si todo va bien, escribe abajo:
 
@@ -107,7 +105,7 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva c
 
     Si no, te dice en rojo qué línea tiene el error, para que lo arregles en el Bloc de notas y lo elijas otra vez.
 
-4. Pulsa **Empezar a enviar**. El programa enviará una línea cada 20 segundos, **sin cambiar tu fichero**: va leyéndolo de arriba abajo. Por cada envío te dice qué ha enviado, cómo ha contestado ThingSpeak (`HTTPS 200` quiere decir que todo ha ido bien) y cuántos datos ha gastado:
+4. Pulsa **Empezar a enviar**. El programa enviará una línea cada 20 segundos, **sin cambiar tu fichero**: va leyéndolo de arriba abajo. Mientras lo envía, tú tampoco puedes cambiarlo: el programa lo tiene cogido. Por cada envío te dice qué ha enviado, cómo ha contestado ThingSpeak (`HTTPS 200` quiere decir que todo ha ido bien) y cuántos datos ha gastado:
 
     ```
     Entrada 1 subida: field1=1798101720, field2=20, field3=1013, field4=50, field5=3.9 (HTTPS 200; este mensaje ha gastado ...)
@@ -129,6 +127,8 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva c
 
     - **ThingSpeak no ha guardado los datos. Revisa la clave de escritura:** la clave está mal copiada, o es la *Read API Key* en vez de la *Write API Key*.
     - **No puedo conectar con ThingSpeak. ¿Hay internet?:** comprueba que el ordenador tiene internet.
+    - **La línea ..., la última, no está terminada:** abre el archivo en el Bloc de notas, pulsa **Intro** al final de la última línea, guárdalo y vuelve a elegirlo.
+    - **No puedo abrir el fichero: puede que otro programa lo esté usando:** cierra los otros programas que tengan abierto el archivo y vuelve a intentarlo.
     - **Error: La línea ... no está bien escrita:** esa línea tiene un error. Ábrela en el Bloc de notas y busca la coma, la comilla o la llave que falta, o las que sobran (comillas repetidas, una coma al final...). Arréglala, vuelve a elegir el fichero y pulsa **Empezar a enviar**: mientras el archivo esté mal, el programa no envía nada.
 
 ## Paso 5: mira tus medidas en ThingSpeak
@@ -142,7 +142,7 @@ La gráfica de **Tiempo** enseña la hora de cada medida como un número muy lar
 
 Esto es muy importante: si una medida cae en el campo equivocado, la gráfica de la temperatura podría enseñarte la humedad. Compruébalo con la **última línea** de tu archivo:
 
-1. Mira los valores de esa línea en `prueba.json`.
+1. Mira los valores de esa línea en `prueba.txt`.
 2. Pasa el ratón por el último punto de cada gráfica de ThingSpeak y mira su valor.
 3. Apúntalos en el apartado 4 de la [ficha de diseño](ficha-de-diseno.md). ¿Coincide cada uno con el de su medida?
 
@@ -179,13 +179,13 @@ Abre la [ficha de diseño](ficha-de-diseno.md) y:
 
 ¿Qué pasa si una medida no está bien escrita en JSON? ¡Compruébalo!
 
-1. Abre `prueba.json` en el Bloc de notas y añade al final, antes del `]`, una línea con un error. Por ejemplo, sin las comillas de `field4`:
+1. Abre `prueba.txt` en el Bloc de notas y añade al final una línea con un error. Por ejemplo, sin las comillas de `field4`:
 
     ```json
     {"field1":1798101720,"field2":20,"field3":1013,field4:50,"field5":3.9}
     ```
 
-    Pon una coma al final de la línea de antes, para que siga siendo una lista. Guarda el archivo.
+    Pulsa **Intro** al final de esa línea y guarda el archivo.
 
 2. Elige el fichero otra vez en el programa. ¿Qué te dice nada más elegirlo? Pulsa **Empezar a enviar** y mira qué hace. ¿Ha llegado algo a ThingSpeak? Después arregla la línea y comprueba que ya funciona.
 
@@ -194,7 +194,7 @@ Así de exigentes son los ordenadores: si falta una comilla, ya no entienden nad
 ## ¿Lo has conseguido?
 
 - [ ] Tienes un canal de ThingSpeak con los cinco campos, y tenéis apuntadas la **Write API Key** y el **Channel ID**.
-- [ ] Tienes `estacion-thingspeak.exe` y `prueba.json` en tu carpeta `estacion`.
+- [ ] Tienes `estacion-thingspeak.exe` y `prueba.txt` en tu carpeta `estacion`.
 - [ ] El programa ha escrito `Entrada ... subida` por cada línea.
 - [ ] En ThingSpeak, las gráficas del canal tienen tus puntos.
 - [ ] Has comprobado que cada medida ha caído en su campo.

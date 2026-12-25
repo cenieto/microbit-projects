@@ -39,7 +39,7 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
 
     Es lo mismo que escribiste a mano en el archivo de prueba de la [etapa 0](etapa-0-thingspeak.md#paso-3-escribe-un-archivo-de-medidas-de-prueba). Cada medida tiene un **nombre** entre comillas, dos puntos `:` y su **valor**. Las medidas se separan con comas `,` y todo va entre llaves `{ }`.
 
-    Fíjate en que los nombres son `field1`, `field2`... hasta `field5`, como los campos de tu canal. La hora (`field1`) la escribe la micro:bit en la línea, como las demás medidas. Ahora no hacen falta los corchetes `[ ]` ni la coma del final: la micro:bit escribe cada medida en su propia línea.
+    Fíjate en que los nombres son `field1`, `field2`... hasta `field5`, como los campos de tu canal. La hora (`field1`) la escribe la micro:bit en la línea, como las demás medidas. Y, como en tu archivo de prueba, cada medida va en su propia línea.
 
 !!! info "La hora real: la extensión `timeanddate`"
 
@@ -159,17 +159,14 @@ Tu canal de ThingSpeak ya está listo desde la [etapa 0](etapa-0-thingspeak.md).
 
 !!! tip "Si no encuentras el botón de descargar"
 
-    Selecciona con el ratón todas las líneas de la consola, cópialas (++ctrl+c++), pégalas en el **Bloc de notas** (++ctrl+v++) y guarda el archivo como `datos.txt` en la carpeta `estacion`.
+    Selecciona con el ratón todas las líneas de la consola, cópialas (++ctrl+c++), pégalas en el **Bloc de notas** (++ctrl+v++), pulsa **Intro** al final de la última línea y guarda el archivo como `datos.txt` en la carpeta `estacion`.
 
 ## Paso 6: envía las medidas a ThingSpeak
 
 El simulador no puede llegar a internet. Para subir sus medidas usarás el cartero de la etapa 0: el programa **`estacion-thingspeak.exe`**.
 
 1. Abre tu carpeta `estacion` y haz doble clic en `estacion-thingspeak.exe`.
-2. Rellena la ventana como en la [etapa 0](etapa-0-thingspeak.md#paso-4-envia-las-medidas-a-thingspeak): el **número del canal**, la **clave de escritura**, los campos como vienen y **20** segundos entre envíos. Hay dos diferencias:
-
-    - Esta vez entra en la pestaña **Log**, no en **Fichero**. Un *log* es un fichero en el que un programa va apuntando lo que hace, una línea detrás de otra. Tu archivo `datos` es un log: tiene una medida en cada línea y no lleva corchetes.
-    - Pulsa **Elegir fichero…** y elige tu archivo `datos`, no el `prueba.json`. Al elegirlo, el programa comprueba que está bien escrito.
+2. Rellena la ventana como en la [etapa 0](etapa-0-thingspeak.md#paso-4-envia-las-medidas-a-thingspeak): el **número del canal**, la **clave de escritura**, la pestaña **Fichero** y **20** segundos entre envíos. La única diferencia es el archivo: pulsa **Elegir fichero…** y elige tu archivo `datos`, no el `prueba.txt`. Al elegirlo, el programa comprueba que está bien escrito.
 
     !!! tip "Si no ves tu archivo"
 
@@ -194,6 +191,8 @@ El simulador no puede llegar a internet. Para subir sus medidas usarás el carte
 !!! info "Si el archivo trae otras cosas"
 
     La consola de MakeCode a veces apunta la hora delante de cada línea. Si pasa, el programa no envía nada y te dice **Error: La línea N no está bien escrita**. Abre el fichero en el Bloc de notas y borra, en esa línea, todo lo que haya antes de `{` y después de `}`. Cada línea tiene que ser un solo objeto JSON completo.
+
+    Si te dice que **la última línea no está terminada**, pulsa **Intro** al final de esa línea y guarda el archivo.
 
 ## Paso 7: apunta cuántos datos gastas
 
