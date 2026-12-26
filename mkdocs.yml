@@ -28,9 +28,11 @@ theme:
 
 extra_javascript:
   - javascripts/makecode-blocks.js
+  - javascripts/roby-video.js
 
 extra_css:
   - stylesheets/makecode-blocks.css
+  - stylesheets/roby-video.css
 
 plugins:
   - search

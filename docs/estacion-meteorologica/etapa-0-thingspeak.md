@@ -6,6 +6,8 @@ Así, cuando lleguen las medidas de verdad, ya sabrás que el canal funciona. Si
 
 En esta etapa **no necesitas la micro:bit**. Solo el ordenador.
 
+🎬 ¿Prefieres verlo primero? [Mira el vídeo de Roby](video-etapa-0.md), que hace esta etapa paso a paso.
+
 ## Paso 1: crea el canal de ThingSpeak
 
 **ThingSpeak** es la web donde se guardarán las medidas. Cada estación tiene su propio **canal**, que es como un cajón con compartimentos, uno para cada medida. Los compartimentos se llaman **campos** (*fields*, en inglés).
