@@ -95,7 +95,7 @@ Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva c
     | Pestaña **Fichero** → **Segundos entre envíos** | Déjalo en **20** |
     | Pestaña **Fichero** → **Fichero de datos** | Pulsa **Elegir fichero…** y elige tu `prueba.txt` |
 
-    La pestaña **Fichero** sirve para archivos que ya están terminados, como `prueba.txt`. Las pestañas **Log** y **USB** no las necesitas ahora.
+    La pestaña **Fichero** sirve para archivos que ya están terminados, como `prueba.txt`. La pestaña **USB** la usarás en la etapa 2.
 
 3. Al elegir el fichero, el programa **comprueba que está bien escrito**. Si todo va bien, escribe abajo:
 
