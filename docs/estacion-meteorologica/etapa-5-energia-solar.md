@@ -87,7 +87,7 @@ El adulto puede preparar también una alerta en Grafana, para que llegue un avis
 
 - [ ] La estación manda datos varios días seguidos sin que nadie la toque.
 - [ ] En Grafana ves la gráfica de la batería (campo 5).
-- [ ] 🧒 **Tú**: cada mañana, al despertarte, mira la batería en el móvil y apúntala. Si cada día amanece un poco más baja, el panel no da suficiente energía y hay que avisar al adulto.
+- [ ] 🧒 **Tú**: cada mañana, al despertarte, mira la batería en el móvil y apúntala en el apartado 7 de la [ficha de diseño](ficha-de-diseno.md). Si cada día amanece un poco más baja, el panel no da suficiente energía y hay que avisar al adulto.
 
 ## ¡Enhorabuena! 🎉
 

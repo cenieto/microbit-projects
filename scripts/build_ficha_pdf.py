@@ -48,6 +48,8 @@ th, td { border: 1px solid #555; padding: 0.22cm 0.25cm; text-align: left;
          vertical-align: top; }
 th { background: #e9eef3; }
 td { height: 0.75cm; }
+th:first-child:nth-last-child(2) { width: 42%; }
+p:has(+ table) { break-after: avoid; }
 code { font-family: "DejaVu Sans Mono", monospace; font-size: 9.5pt;
        background: #f0f0f0; padding: 0 2px; }
 .admonition { border: 1px solid #888; border-left: 5px solid #3b82a0;

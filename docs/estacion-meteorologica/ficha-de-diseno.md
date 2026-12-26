@@ -1,6 +1,6 @@
 # Ficha de diseño
 
-Esta es la **hoja donde apuntas los resultados** de tu estación. Los ingenieros hacen una igual con cada aparato que diseñan. Imprímela o cópiala en tu cuaderno de científico, y ve rellenándola etapa a etapa.
+Esta es la **hoja donde apuntas los resultados** de tu equipo de medida. Los ingenieros hacen una igual con cada aparato que diseñan. Imprímela y ve rellenándola etapa a etapa.
 
 📄 **[Descarga la ficha en PDF](ficha-de-diseno.pdf)** para imprimirla y rellenarla a mano.
 
@@ -13,23 +13,23 @@ Esta es la **hoja donde apuntas los resultados** de tu estación. Los ingenieros
 | Dato | Lo que apunto |
 |---|---|
 | Número del canal (*Channel ID*) | |
-| Nombre de mi estación | |
+| Nombre de mi equipo | |
 
 Cada **campo** del canal guarda una medida, y la micro:bit la escribe con el nombre de su campo. Este **mapeo** es el mismo en todas las etapas: ¡no lo cambies!
 
-| Campo de ThingSpeak | Nombre en la línea de la micro:bit | Qué guarda |
+| Campo de ThingSpeak | Nombre en la línea | Qué guarda |
 |---|---|---|
-| Field 1 | `field1` | La hora real de la medición, como un **timestamp Unix** en segundos (UTC): la escribe MakeCode |
+| Field 1 | `field1` | La hora real de la medición, como un **timestamp Unix**: los segundos desde el 1 de enero de 1970, en UTC. La escribe la micro:bit |
 | Field 2 | `field2` | Temperatura, en grados (°C) |
 | Field 3 | `field3` | Presión, en hectopascales (hPa) |
 | Field 4 | `field4` | Humedad, en tanto por ciento (%) |
-| Field 5 | `field5` | Batería, en voltios (V) |
+| Field 5 | `field5` | Batería, en voltios (V). Hasta la etapa 5 siempre vale 3.9 |
 
-## 2. Cuántos datos gasta mi estación
+## 2. Cuántos datos gasta mi equipo
 
-El programa `estacion-thingspeak.exe` te dice cuántos datos gasta cada mensaje. Cuenta **todo lo que viaja por la conexión**, incluido el saludo con el que empieza cada envío. Es importante porque la red de móviles **se paga por los datos que se gastan**. Con estos números, el adulto elegirá la tarifa.
+El programa que sube las medidas te dice cuántos datos gasta cada mensaje. Cuenta también el saludo con el que empieza cada envío. Es importante porque la red de móviles **se paga por los datos que se gastan**. Con estos números, el adulto elegirá la tarifa.
 
-Apunta lo que dice el programa cuando termina:
+En las etapas 0 y 1, copia el resumen que sale al terminar. En la etapa 2, copia lo último que haya escrito el programa antes de pulsar **Parar**.
 
 | | Etapa 0 | Etapa 1 | Etapa 2 |
 |---|---|---|---|
@@ -44,44 +44,55 @@ Apunta lo que dice el programa cuando termina:
 
 ## 3. Haz las cuentas
 
-Con el **consumo medio por mensaje** de la etapa 0, calcula cuántos datos gastaría tu estación en un día y en 30 días. Para pasar de KB a MB, divide entre 1000.
+¿Cuántos datos gastaría tu equipo en un día y en 30 días? Usa el **consumo medio por mensaje**:
 
-1. **Un mensaje cada minuto.** Un día tiene 24 horas y cada hora tiene 60 minutos, así que hay **1440** mensajes al día.
-2. **Un mensaje cada hora.** Hay **24** mensajes al día.
+1. Multiplica los KB de un mensaje por los mensajes que hay en un día.
+2. Divide entre 1000 para pasar de KB a MB. Ese es el consumo de **un día**.
+3. Multiplica por 30. Ese es el consumo de **30 días**.
 
-| | Mensajes al día | Consumo al día (MB) | Consumo en 30 días (MB) |
+**Con el consumo de la etapa 0:**
+
+| Ritmo | Mensajes al día | En un día (MB) | En 30 días (MB) |
 |---|---|---|---|
 | Un mensaje al minuto | 1440 | | |
 | Un mensaje a la hora | 24 | | |
-| Un mensaje cada 15 minutos (el de tu estación) | 96 | | |
+| Un mensaje cada 15 minutos (el de tu equipo) | 96 | | |
 
-??? tip "Un ejemplo con números inventados"
+**Con el consumo de la etapa 2:**
 
-    Si cada mensaje gastara **5 KB**:
+| Ritmo | Mensajes al día | En un día (MB) | En 30 días (MB) |
+|---|---|---|---|
+| Un mensaje al minuto | 1440 | | |
+| Un mensaje a la hora | 24 | | |
+| Un mensaje cada 15 minutos (el de tu equipo) | 96 | | |
 
-    - Al minuto: 5 KB × 1440 = 7200 KB, que son **7,2 MB al día** y 7,2 × 30 = **216 MB en 30 días**.
-    - A la hora: 5 KB × 24 = 120 KB, que son **0,12 MB al día** y 0,12 × 30 = **3,6 MB en 30 días**.
+!!! tip "Un ejemplo con números inventados"
 
-    Los números de tu estación serán distintos: usa los tuyos.
+    Si cada mensaje gastara **5 KB**, a un mensaje por hora serían 5 × 24 = 120 KB, que son **0,12 MB al día**. En 30 días, 0,12 × 30 = **3,6 MB**. Tus números serán distintos: usa los tuyos.
 
-Cuando tengas la etapa 2, vuelve a calcular los 30 días con los **mismos ritmos** (uno al minuto y uno a la hora) y compara con los de la etapa 0. ¿Gasta lo mismo un mensaje con medidas inventadas que con medidas de verdad?
+**Piensa y contesta:**
 
-!!! question "Piensa"
-
-    - ¿Cuánto cambia el gasto de 30 días entre mandar un mensaje cada minuto y mandarlo cada hora?
-    - ¿Qué ritmo de envío necesita tu estación para saber el tiempo del huerto? ¿Hace falta un mensaje cada minuto?
+| Pregunta | Mi respuesta |
+|---|---|
+| ¿Gasta lo mismo un mensaje con medidas inventadas que con medidas de verdad? | |
+| ¿Cuánto cambia el gasto de 30 días entre un mensaje al minuto y uno a la hora? | |
+| ¿Qué ritmo necesitas para ver cómo cambian las medidas? ¿Hace falta un mensaje al minuto? | |
 
 ## 4. Comprobación de los datos
 
-En cada etapa, mira en ThingSpeak que cada medida ha caído en **su** campo.
+En cada etapa, mira en ThingSpeak el último punto de cada gráfica. Apunta su valor y pon un ✔ si la medida ha caído en **su** campo.
 
-| Medida | Valor que envié | Campo donde lo veo en ThingSpeak | ¿Coincide? |
-|---|---|---|---|
-| `field1` (hora) | | Field 1 | |
-| `field2` (temperatura) | | Field 2 | |
-| `field3` (presión) | | Field 3 | |
-| `field4` (humedad) | | Field 4 | |
-| `field5` (batería) | | Field 5 | |
+| Medida | Campo | Etapa 0 | Etapa 1 | Etapa 2 | Etapa 3 |
+|---|---|---|---|---|---|
+| Hora | Field 1 | | | | |
+| Temperatura | Field 2 | | | | |
+| Presión | Field 3 | | | | |
+| Humedad | Field 4 | | | | |
+| Batería | Field 5 | | | | |
+
+!!! tip "¿Es la hora correcta?"
+
+    Desde la etapa 1, compara el Field 1 con el número de [unixtimestamp.com](https://www.unixtimestamp.com/). Es una comprobación aproximada: unos minutos de diferencia son normales. Si es de horas, la hora de la micro:bit está mal puesta.
 
 ## 5. Mis resultados, etapa a etapa
 
@@ -91,10 +102,36 @@ En cada etapa, mira en ThingSpeak que cada medida ha caído en **su** campo.
 | 1: simulador | | | |
 | 2: sensor | | | |
 | 3: wifi | | | |
+| 4: red de móviles | | | |
+| 5: energía solar | | | |
+
+## 6. Etapa 4: ¿llegan todos los mensajes?
+
+Con un mensaje cada 15 minutos, en un día tienen que llegar **96**. Deja el equipo funcionando 24 horas y cuenta los puntos de ThingSpeak.
+
+| Dato | Lo que apunto |
+|---|---|
+| Mensajes que han llegado | |
+| Mensajes que se han perdido (96 menos los que han llegado) | |
+
+Si llegan menos de 91, hay algo que arreglar. Avisa al adulto.
+
+## 7. Etapa 5: la batería cada mañana
+
+Mira en el móvil la batería (Field 5) al despertarte y apúntala durante una semana.
+
+| | Día 1 | Día 2 | Día 3 | Día 4 | Día 5 | Día 6 | Día 7 |
+|---|---|---|---|---|---|---|---|
+| Fecha | | | | | | | |
+| Batería (V) | | | | | | | |
+
+Si cada día amanece un poco más baja, el panel no da suficiente energía. Avisa al adulto.
 
 ## ¿Lo has conseguido?
 
-- [ ] Tengo apuntado el número de mi canal y el mapeo de los campos.
-- [ ] Tengo el consumo medio por mensaje de la etapa 0.
-- [ ] He calculado el consumo de un día y de 30 días para un mensaje al minuto y uno a la hora.
-- [ ] He comprobado que cada variable cae en su campo.
+- [ ] Tengo apuntado el número de mi canal, y no he apuntado la clave.
+- [ ] Tengo el consumo medio por mensaje de las etapas 0, 1 y 2.
+- [ ] He calculado el consumo de un día y de 30 días con los datos de la etapa 0 y de la etapa 2.
+- [ ] He comprobado en cada etapa que cada medida cae en su campo.
+- [ ] He contado los mensajes que llegan en un día por la red de móviles.
+- [ ] He apuntado la batería durante una semana.

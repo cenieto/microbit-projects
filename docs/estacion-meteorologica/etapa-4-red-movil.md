@@ -83,4 +83,4 @@ Con esa función, el adulto escribe la secuencia completa: comprobar el módem, 
 
 - [ ] Antes de instalar nada, medisteis la señal en el huerto (mira [Explorador de señal](explorador-de-senal.md)).
 - [ ] ThingSpeak recibe datos **con el wifi de casa apagado**.
-- [ ] Durante un día, apuntaste cuántos envíos se perdieron.
+- [ ] Durante un día, contaste cuántos envíos se perdieron y lo apuntaste en el apartado 6 de la [ficha de diseño](ficha-de-diseno.md).
