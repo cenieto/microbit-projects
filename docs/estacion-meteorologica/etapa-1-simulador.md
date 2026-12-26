@@ -41,38 +41,24 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
 
     Fíjate en que los nombres son `field1`, `field2`... hasta `field5`, como los campos de tu canal. La hora (`field1`) la escribe la micro:bit en la línea, como las demás medidas. Y, como en tu archivo de prueba, cada medida va en su propia línea.
 
-!!! info "La hora real: la extensión `timeanddate`"
+!!! info "La hora real: el bloque **hora real**"
 
-    La micro:bit no sabe qué hora es. Hay que decírselo, y la línea lleva esa hora en `field1`. Hazlo así:
+    La micro:bit no sabe qué hora es, pero tu ordenador sí. Con esta **extensión** (bloques nuevos que se añaden a MakeCode), el simulador le pregunta la hora al ordenador:
 
-    1. Pulsa **Extensiones**, busca `timeanddate` y añádela.
-    2. En **al iniciar**, pon la fecha y la hora de tu reloj con los bloques **set date** y **set 24 hour time**. Descarga el programa justo después: así la micro:bit arranca con tu hora.
-    3. Dentro de **para siempre**, usa **numeric time**: te da la hora, los minutos, los segundos, el mes, el día y el año.
-    4. Con esos seis números, la función `buildUnixTimestampInSeconds` calcula el timestamp Unix, el que va en `field1`. Le dices cuántas horas va tu hora por delante de UTC (`hoursAheadOfUtc`): **1** en invierno y **2** en verano en España o Francia.
+    1. Pulsa **Extensiones**, al final de la lista de bloques.
+    2. Pega este enlace en el buscador, pulsa ++enter++ y elige **hora-real**:
 
-    ```typescript
-    function buildUnixTimestampInSeconds(year: number, month: number, day: number, hour: number, minute: number, second: number, hoursAheadOfUtc: number): number {
-        let yearStartingInMarch = year
-        let monthStartingInMarch = month - 3
-        let isJanuaryOrFebruary = month <= 2
-        if (isJanuaryOrFebruary) {
-            yearStartingInMarch = year - 1
-            monthStartingInMarch = month + 9
-        }
-        let eraNumber = Math.idiv(yearStartingInMarch, 400)
-        let yearOfEra = yearStartingInMarch - eraNumber * 400
-        let dayOfYearStartingInMarch = Math.idiv(153 * monthStartingInMarch + 2, 5) + day - 1
-        let dayOfEra = yearOfEra * 365 + Math.idiv(yearOfEra, 4) - Math.idiv(yearOfEra, 100) + dayOfYearStartingInMarch
-        let daysSinceUnixEpoch = eraNumber * 146097 + dayOfEra - 719468
-        return daysSinceUnixEpoch * 86400 + (hour - hoursAheadOfUtc) * 3600 + minute * 60 + second
-    }
-    ```
+        ```text
+        https://github.com/cenieto/microbit-projects-extensions/hora-real
+        ```
 
-    En las pistas y en las soluciones, la hora ya hecha se llama `horaReal`.
+        Este enlace es solo para MakeCode: si lo abres en el navegador, da error.
 
-    !!! warning "Cada vez que enciendes, hay que poner la hora"
+    3. En la lista de bloques aparece **Hora real**. Dentro hay un solo bloque, también llamado **hora real**: ya da el número que va en `field1`. ¡No tienes que poner nada en hora!
 
-        La micro:bit se olvida de la hora cuando se apaga. **Cada vez que la enciendas, tienes que poner el reloj en hora otra vez**, descargando el programa de nuevo. Las micro:bit con una pila de reloj no se olvidan: la tendrás en la [etapa 3](etapa-3-wifi.md).
+    En las pistas y en las soluciones, donde pone `horaReal`, pon tú ese bloque.
+
+    **Solo funciona en el simulador.** Una micro:bit de verdad no puede mirar el reloj del ordenador: en la [etapa 2](etapa-2-sensor.md) aprenderás a ponerla en hora.
 
 No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y busca tu manera.
 
@@ -81,7 +67,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
     - Para escribir por el puerto serie: **Avanzado → Serie → serie escribir línea**.
     - Para pegar textos y números en una sola línea: **Avanzado → Texto → unir**. Pulsa el **+** del bloque para añadir más trozos.
     - Las llaves, las comillas, los dos puntos y las comas son **texto**: escríbelos dentro de los bloques de texto del **unir**, junto a los nombres. Por ejemplo, el primer trozo es `{"field1":` y el segundo es la hora.
-    - Para la hora: mira el recuadro de arriba, *La hora real*. Aquí la llamamos `horaReal`.
+    - Para la hora: **Hora real → hora real**, de la extensión del recuadro de arriba. Aquí la llamamos `horaReal`.
     - Para la temperatura: **Entrada → temperatura (°C)**.
     - Para esperar: **Básico → pausa (ms)**. Recuerda que 1 segundo son 1000 milisegundos.
 
@@ -128,7 +114,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
 
     Mira el `field1` y compáralo con el timestamp de ahora en [unixtimestamp.com](https://www.unixtimestamp.com/), una web que enseña el timestamp Unix de este momento. Tienen que empezar por **las mismas cifras** y ser parecidos.
 
-    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, la hora de la micro:bit está mal puesta: mira las horas que va por delante de UTC.
+    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, mira el reloj de tu ordenador: puede que esté mal puesto.
 
 ### ¿Funciona el simulador?
 

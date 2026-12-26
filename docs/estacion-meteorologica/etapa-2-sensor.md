@@ -42,12 +42,45 @@ Además, de la etapa 1 necesitas:
 1. Abre tu proyecto `estacion` en MakeCode.
 2. Pulsa **Extensiones** (está en la lista de bloques, abajo), busca `BME280` y añádela.
 3. Aparecerá una categoría nueva de bloques. En ella hay bloques para leer la **presión** y la **humedad**.
-4. Ahora cambia los números inventados por los de verdad. La línea que escribe la micro:bit **no cambia**: tiene los mismos nombres y el mismo orden que en la etapa 1, para que cada medida caiga en el mismo campo de ThingSpeak. Eso incluye la hora real de `field1`. Recuerda que **la micro:bit se olvida de la hora cuando se apaga**: cada vez que la enciendas, descarga el programa para ponerla en hora.
+4. Ahora cambia los números inventados por los de verdad. La línea que escribe la micro:bit **no cambia**: tiene los mismos nombres y el mismo orden que en la etapa 1, para que cada medida caiga en el mismo campo de ThingSpeak. Eso incluye la hora real de `field1`, pero ahora se consigue de otra manera: mira el recuadro de abajo.
     - Donde ponía la variable de **presión**, pon el bloque de presión del BME280.
     - Donde ponía la variable de **humedad**, pon el bloque de humedad del BME280.
     - Si la extensión tiene bloque de temperatura, úsalo también: es más preciso que el termómetro de la micro:bit.
     - La **batería** se queda en `3.9` de momento. La medirás de verdad en la etapa 5.
 5. Deja la pausa en **20 segundos** para las pruebas. Cuando todo funcione, cámbiala a **15 minutos**, que son `900000` milisegundos.
+
+!!! info "La hora real: ahora la pones tú"
+
+    El bloque **hora real** de la etapa 1 solo funciona en el simulador: en la micro:bit de verdad vale `0`. La micro:bit no puede mirar el reloj del ordenador, así que hay que ponerla en hora:
+
+    1. Pulsa **Extensiones**, busca `timeanddate` y añádela.
+    2. En **al iniciar**, pon la fecha y la hora de tu reloj con los bloques **set date** y **set 24 hour time**. Descarga el programa justo después: así la micro:bit arranca con tu hora.
+    3. Dentro de **para siempre**, usa **numeric time**: te da la hora, los minutos, los segundos, el mes, el día y el año.
+    4. Con esos seis números, la función `buildUnixTimestampInSeconds` calcula el timestamp Unix. Pon su resultado donde estaba el bloque **hora real**. Le dices cuántas horas va tu hora por delante de UTC (`hoursAheadOfUtc`): **1** en invierno y **2** en verano en España o Francia.
+
+    Para tener la función, cambia a **JavaScript**, pégala al final del programa y vuelve a **Bloques**:
+
+    ```typescript
+    function buildUnixTimestampInSeconds(year: number, month: number, day: number, hour: number, minute: number, second: number, hoursAheadOfUtc: number): number {
+        let yearStartingInMarch = year
+        let monthStartingInMarch = month - 3
+        let isJanuaryOrFebruary = month <= 2
+        if (isJanuaryOrFebruary) {
+            yearStartingInMarch = year - 1
+            monthStartingInMarch = month + 9
+        }
+        let eraNumber = Math.idiv(yearStartingInMarch, 400)
+        let yearOfEra = yearStartingInMarch - eraNumber * 400
+        let dayOfYearStartingInMarch = Math.idiv(153 * monthStartingInMarch + 2, 5) + day - 1
+        let dayOfEra = yearOfEra * 365 + Math.idiv(yearOfEra, 4) - Math.idiv(yearOfEra, 100) + dayOfYearStartingInMarch
+        let daysSinceUnixEpoch = eraNumber * 146097 + dayOfEra - 719468
+        return daysSinceUnixEpoch * 86400 + (hour - hoursAheadOfUtc) * 3600 + minute * 60 + second
+    }
+    ```
+
+    !!! warning "Cada vez que enciendes, hay que poner la hora"
+
+        La micro:bit se olvida de la hora cuando se apaga. **Cada vez que la enciendas, tienes que poner el reloj en hora otra vez**, descargando el programa de nuevo. Las micro:bit con una pila de reloj no se olvidan: la tendrás en la [etapa 3](etapa-3-wifi.md).
 
 !!! tip "Si no encuentras un bloque"
 
