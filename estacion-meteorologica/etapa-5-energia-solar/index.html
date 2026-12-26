@@ -1,0 +1,936 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cenieto.github.io/microbit-projects/estacion-meteorologica/etapa-5-energia-solar/">
+      
+      
+        <link rel="prev" href="../explorador-de-senal/">
+      
+      
+        <link rel="next" href="../ficha-de-diseno/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.7">
+    
+    
+      
+        <title>Etapa 5: la energía del sol - Proyectos con micro:bit</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.f2e4d321.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inconsolata:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inconsolata";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/makecode-blocks.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#etapa-5-energia-del-sol" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Proyectos con micro:bit" class="md-header__button md-logo" aria-label="Proyectos con micro:bit" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Proyectos con micro:bit
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Etapa 5: la energía del sol
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cenieto/microbit-projects" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Proyectos con micro:bit" class="md-nav__button md-logo" aria-label="Proyectos con micro:bit" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Proyectos con micro:bit
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cenieto/microbit-projects" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Inicio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Estación Meteorológica
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Estación Meteorológica
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Presentación
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antes-de-empezar/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Antes de empezar
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-0-thingspeak/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 0: ThingSpeak
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-1-simulador/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 1: el simulador
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-2-sensor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 2: el sensor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-3-wifi/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 3: el wifi
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-4-red-movil/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 4: la red de móviles
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explorador-de-senal/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Explorador de señal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Etapa 5: la energía del sol
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 5: la energía del sol
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-necesitas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Qué necesitas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-1-prueba-en-casa-sin-sol" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 1: prueba en casa, sin sol
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-2-mide-la-bateria" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 2: mide la batería
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-3-reto-el-aviso-de-bateria-baja" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 3: 🏆 Reto: el aviso de batería baja
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-4-al-huerto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 4: al huerto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lo-has-conseguido" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¿Lo has conseguido?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enhorabuena" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¡Enhorabuena! 🎉
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ficha-de-diseno/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ficha de diseño
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../soluciones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Soluciones de los retos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-necesitas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Qué necesitas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-1-prueba-en-casa-sin-sol" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 1: prueba en casa, sin sol
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-2-mide-la-bateria" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 2: mide la batería
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-3-reto-el-aviso-de-bateria-baja" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 3: 🏆 Reto: el aviso de batería baja
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-4-al-huerto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 4: al huerto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lo-has-conseguido" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¿Lo has conseguido?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enhorabuena" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¡Enhorabuena! 🎉
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="etapa-5-energia-del-sol">Etapa 5: energía del sol<a class="headerlink" href="#etapa-5-energia-del-sol" title="Permanent link">&para;</a></h1>
+<p>¡La última etapa! La estación dejará de usar enchufes. Un <strong>panel solar</strong> cargará unas <strong>baterías</strong> durante el día, y las baterías mantendrán la estación encendida por la noche.</p>
+<div class="highlight"><pre><span></span><code>Panel solar ──► Gestor solar ◄──► 3 baterías
+                     │
+              Salida de 5 V
+              ┌──────┴──────┐
+          micro:bit       Módem
+</code></pre></div>
+<p>El <strong>gestor solar</strong> es el cerebro de la energía: decide cuándo cargar las baterías y reparte la energía a la micro:bit y al módem.</p>
+<div class="admonition danger">
+<p class="admonition-title">🧑 Las baterías son cosa del adulto</p>
+<p>Las baterías de litio guardan mucha energía y pueden ser peligrosas si se montan mal. <strong>El adulto las monta la primera vez y vigila la primera carga.</strong> Tú no las toques hasta que el adulto te diga que está todo bien.</p>
+</div>
+<h2 id="que-necesitas">Qué necesitas<a class="headerlink" href="#que-necesitas" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Todo lo de la etapa 4</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El gestor <strong>Waveshare Solar Power Manager (C)</strong></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 3 baterías <strong>Samsung 18650-35E</strong> iguales</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un panel solar de 20 W</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 2 resistencias de 100 kΩ y un condensador de 100 nF</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Una caja que no deje pasar el agua y bolsitas de sílice</li>
+</ul>
+<h2 id="paso-1-prueba-en-casa-sin-sol">Paso 1: prueba en casa, sin sol<a class="headerlink" href="#paso-1-prueba-en-casa-sin-sol" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">🧑 Con un adulto</p>
+<p>Primero se prueba todo en casa. En lugar del panel, el adulto usa un <strong>adaptador de corriente</strong> de 12 a 18 V que hace como si fuera el sol. Pone las tres baterías en el gestor y conecta la IoT:bit a una salida USB y el módem a la otra.</p>
+<p>El gestor tiene un interruptor llamado <strong>MPPT</strong>. Se pone en el valor más parecido a la tensión del adaptador (o del panel, cuando se use).</p>
+</div>
+<h2 id="paso-2-mide-la-bateria">Paso 2: mide la batería<a class="headerlink" href="#paso-2-mide-la-bateria" title="Permanent link">&para;</a></h2>
+<p>Para saber si a la estación le queda energía, la micro:bit medirá la batería.</p>
+<div class="admonition note">
+<p class="admonition-title">🧑 Con un adulto</p>
+<p>El adulto conecta las dos resistencias en fila entre el <strong>+</strong> de la batería y <strong>GND</strong>. El punto del medio va al pin <strong>P1</strong> de la micro:bit, y el condensador va entre P1 y GND.</p>
+</div>
+<p>🧒 <strong>Tú</strong>: añade esta función al programa y úsala en lugar de la variable de batería inventada:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">readBatteryVoltageInVolts</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">rawBatteryReading</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">pins</span><span class="p">.</span><span class="nx">analogReadPin</span><span class="p">(</span><span class="nx">AnalogPin</span><span class="p">.</span><span class="nx">P1</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">rawBatteryReading</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1023</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">3.3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">2</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">¿Por qué dos resistencias?</p>
+<p>La batería tiene más tensión de la que la micro:bit puede medir. Las dos resistencias iguales la <strong>parten por la mitad</strong>. Por eso, en la función, el resultado se multiplica por 2.</p>
+</div>
+<p>🧒 <strong>Tú</strong>: comprueba con el adulto la medida con un <strong>polímetro</strong>. Si la micro:bit da un número un poco distinto, ajustad la cuenta de la función hasta que coincidan.</p>
+<h2 id="paso-3-reto-el-aviso-de-bateria-baja">Paso 3: 🏆 Reto: el aviso de batería baja<a class="headerlink" href="#paso-3-reto-el-aviso-de-bateria-baja" title="Permanent link">&para;</a></h2>
+<p>🧒 <strong>Tú</strong>: haz que la micro:bit avise cuando le quede poca energía.</p>
+<ul>
+<li>Si la batería baja de <strong>3,5 V</strong>, muestra un icono en las luces de la micro:bit.</li>
+<li>Y además, que espere <strong>más tiempo entre envíos</strong> para ahorrar energía. Por ejemplo, una hora en lugar de 15 minutos.</li>
+<li>Cuando la batería se recupere, el icono se apaga y vuelve a enviar cada 15 minutos.</li>
+</ul>
+<details class="tip">
+<summary>Pista</summary>
+<p>Necesitas un bloque <strong>si ... si no</strong> de <strong>Lógica</strong>, y comparar la tensión de la batería con 3.5. ¿Y si guardas en una variable cuánto tiempo tiene que esperar?</p>
+</details>
+<p>¿Atascado? Mira las <a href="../soluciones/#reto-3">soluciones del reto 3</a>.</p>
+<p>El adulto puede preparar también una alerta en Grafana, para que llegue un aviso al móvil si la batería baja de 3,5 V.</p>
+<h2 id="paso-4-al-huerto">Paso 4: al huerto<a class="headerlink" href="#paso-4-al-huerto" title="Permanent link">&para;</a></h2>
+<ol>
+<li>🧒 <strong>Tú</strong>: busca un sitio donde dé el sol todo el día. El panel tiene que <strong>mirar al sur</strong> y estar bastante inclinado en invierno, unos 60 grados.</li>
+<li>🧑 <strong>Con un adulto</strong>: metéis el gestor, las baterías, la IoT:bit y el módem en la <strong>caja estanca</strong>. Los cables salen por unos agujeros especiales con tapón de goma.</li>
+<li>🧒 <strong>Tú</strong>: mete dentro unas <strong>bolsitas de sílice</strong>. Chupan la humedad y protegen la electrónica.</li>
+<li>Pon la antena alta, en el sitio donde mejor señal mediste.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Cuidado con el frío</p>
+<p>Las baterías de litio <strong>no se deben cargar si hiela</strong>. Por eso van bien protegidas dentro de la caja.</p>
+</div>
+<h2 id="lo-has-conseguido">¿Lo has conseguido?<a class="headerlink" href="#lo-has-conseguido" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La estación manda datos varios días seguidos sin que nadie la toque.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> En Grafana ves la gráfica de la batería (campo 5).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 🧒 <strong>Tú</strong>: cada mañana, al despertarte, mira la batería en el móvil y apúntala en el apartado 7 de la <a href="../ficha-de-diseno/">ficha de diseño</a>. Si cada día amanece un poco más baja, el panel no da suficiente energía y hay que avisar al adulto.</li>
+</ul>
+<h2 id="enhorabuena">¡Enhorabuena! 🎉<a class="headerlink" href="#enhorabuena" title="Permanent link">&para;</a></h2>
+<p>Has construido una estación meteorológica de verdad, que funciona sola con el sol y te manda el tiempo al móvil. Ahora puedes:</p>
+<ul>
+<li>Comparar la temperatura del huerto con la de casa.</li>
+<li>Mirar si la presión baja antes de que llueva.</li>
+<li>Ver a qué hora del día hace más calor.</li>
+</ul>
+<p>¡Apúntalo todo en tu cuaderno de científico!</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../explorador-de-senal/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Explorador de señal">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Explorador de señal
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ficha-de-diseno/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Ficha de diseño">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Ficha de diseño
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.footer"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.caa56a14.min.js"></script>
+      
+        <script src="../../javascripts/makecode-blocks.js"></script>
+      
+    
+  </body>
+</html>

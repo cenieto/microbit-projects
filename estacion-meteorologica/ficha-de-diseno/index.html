@@ -1,0 +1,1251 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cenieto.github.io/microbit-projects/estacion-meteorologica/ficha-de-diseno/">
+      
+      
+        <link rel="prev" href="../etapa-5-energia-solar/">
+      
+      
+        <link rel="next" href="../soluciones/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.7">
+    
+    
+      
+        <title>Ficha de diseño - Proyectos con micro:bit</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.f2e4d321.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inconsolata:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inconsolata";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/makecode-blocks.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ficha-de-diseno" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Proyectos con micro:bit" class="md-header__button md-logo" aria-label="Proyectos con micro:bit" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Proyectos con micro:bit
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ficha de diseño
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cenieto/microbit-projects" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Proyectos con micro:bit" class="md-nav__button md-logo" aria-label="Proyectos con micro:bit" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Proyectos con micro:bit
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cenieto/microbit-projects" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Inicio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Estación Meteorológica
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Estación Meteorológica
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Presentación
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antes-de-empezar/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Antes de empezar
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-0-thingspeak/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 0: ThingSpeak
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-1-simulador/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 1: el simulador
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-2-sensor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 2: el sensor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-3-wifi/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 3: el wifi
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-4-red-movil/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 4: la red de móviles
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explorador-de-senal/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Explorador de señal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-5-energia-solar/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 5: la energía del sol
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Ficha de diseño
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Ficha de diseño
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-mi-canal-y-que-guarda-cada-campo" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Mi canal y qué guarda cada campo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cuantos-datos-gasta-mi-equipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Cuántos datos gasta mi equipo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-haz-las-cuentas" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Haz las cuentas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-comprobacion-de-los-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Comprobación de los datos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-mis-resultados-etapa-a-etapa" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Mis resultados, etapa a etapa
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-etapa-4-llegan-todos-los-mensajes" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Etapa 4: ¿llegan todos los mensajes?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-etapa-5-la-bateria-cada-manana" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Etapa 5: la batería cada mañana
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lo-has-conseguido" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¿Lo has conseguido?
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../soluciones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Soluciones de los retos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-mi-canal-y-que-guarda-cada-campo" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Mi canal y qué guarda cada campo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cuantos-datos-gasta-mi-equipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Cuántos datos gasta mi equipo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-haz-las-cuentas" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Haz las cuentas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-comprobacion-de-los-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Comprobación de los datos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-mis-resultados-etapa-a-etapa" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Mis resultados, etapa a etapa
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-etapa-4-llegan-todos-los-mensajes" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Etapa 4: ¿llegan todos los mensajes?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-etapa-5-la-bateria-cada-manana" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Etapa 5: la batería cada mañana
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lo-has-conseguido" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¿Lo has conseguido?
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="ficha-de-diseno">Ficha de diseño<a class="headerlink" href="#ficha-de-diseno" title="Permanent link">&para;</a></h1>
+<p>Esta es la <strong>hoja donde apuntas los resultados</strong> de tu equipo de medida. Los ingenieros hacen una igual con cada aparato que diseñan. Imprímela y ve rellenándola etapa a etapa.</p>
+<p>📄 <strong><a href="../ficha-de-diseno.pdf">Descarga la ficha en PDF</a></strong> para imprimirla y rellenarla a mano.</p>
+<div class="admonition danger">
+<p class="admonition-title">La clave no se apunta aquí</p>
+<p>La <strong>Write API Key</strong> es secreta. En la ficha va el número del canal, que no es secreto, pero <strong>nunca la clave</strong>.</p>
+</div>
+<h2 id="1-mi-canal-y-que-guarda-cada-campo">1. Mi canal y qué guarda cada campo<a class="headerlink" href="#1-mi-canal-y-que-guarda-cada-campo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Lo que apunto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Número del canal (<em>Channel ID</em>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Nombre de mi equipo</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Cada <strong>campo</strong> del canal guarda una medida, y la micro:bit la escribe con el nombre de su campo. Este <strong>mapeo</strong> es el mismo en todas las etapas: ¡no lo cambies!</p>
+<table>
+<thead>
+<tr>
+<th>Campo de ThingSpeak</th>
+<th>Nombre en la línea</th>
+<th>Qué guarda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Field 1</td>
+<td><code>field1</code></td>
+<td>La hora real de la medición, como un <strong>timestamp Unix</strong>: los segundos desde el 1 de enero de 1970, en UTC. La escribe la micro:bit</td>
+</tr>
+<tr>
+<td>Field 2</td>
+<td><code>field2</code></td>
+<td>Temperatura, en grados (°C)</td>
+</tr>
+<tr>
+<td>Field 3</td>
+<td><code>field3</code></td>
+<td>Presión, en hectopascales (hPa)</td>
+</tr>
+<tr>
+<td>Field 4</td>
+<td><code>field4</code></td>
+<td>Humedad, en tanto por ciento (%)</td>
+</tr>
+<tr>
+<td>Field 5</td>
+<td><code>field5</code></td>
+<td>Batería, en voltios (V). Hasta la etapa 5 siempre vale 3.9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-cuantos-datos-gasta-mi-equipo">2. Cuántos datos gasta mi equipo<a class="headerlink" href="#2-cuantos-datos-gasta-mi-equipo" title="Permanent link">&para;</a></h2>
+<p>El programa que sube las medidas te dice cuántos datos gasta cada mensaje. Cuenta también el saludo con el que empieza cada envío. Es importante porque la red de móviles <strong>se paga por los datos que se gastan</strong>. Con estos números, el adulto elegirá la tarifa.</p>
+<p>En las etapas 0 y 1, copia el resumen que sale al terminar. En la etapa 2, copia lo último que haya escrito el programa antes de pulsar <strong>Parar</strong>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Etapa 0</th>
+<th>Etapa 1</th>
+<th>Etapa 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mensajes enviados</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Consumo total (MB)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Consumo medio por mensaje (KB)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Consumo al día, al ritmo de la prueba (MB)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">¿KB y MB?</p>
+<p>Un <strong>KB</strong> (kilobyte) son 1000 bytes. Un <strong>MB</strong> (megabyte) son 1000 KB. Un mensaje gasta unos pocos KB, ¡pero hay muchos mensajes!</p>
+</div>
+<h2 id="3-haz-las-cuentas">3. Haz las cuentas<a class="headerlink" href="#3-haz-las-cuentas" title="Permanent link">&para;</a></h2>
+<p>¿Cuántos datos gastaría tu equipo en un día y en 30 días? Usa el <strong>consumo medio por mensaje</strong>:</p>
+<ol>
+<li>Multiplica los KB de un mensaje por los mensajes que hay en un día.</li>
+<li>Divide entre 1000 para pasar de KB a MB. Ese es el consumo de <strong>un día</strong>.</li>
+<li>Multiplica por 30. Ese es el consumo de <strong>30 días</strong>.</li>
+</ol>
+<p><strong>Con el consumo de la etapa 0:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Ritmo</th>
+<th>Mensajes al día</th>
+<th>En un día (MB)</th>
+<th>En 30 días (MB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un mensaje al minuto</td>
+<td>1440</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Un mensaje a la hora</td>
+<td>24</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Un mensaje cada 15 minutos (el de tu equipo)</td>
+<td>96</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Con el consumo de la etapa 2:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Ritmo</th>
+<th>Mensajes al día</th>
+<th>En un día (MB)</th>
+<th>En 30 días (MB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un mensaje al minuto</td>
+<td>1440</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Un mensaje a la hora</td>
+<td>24</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Un mensaje cada 15 minutos (el de tu equipo)</td>
+<td>96</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Un ejemplo con números inventados</p>
+<p>Si cada mensaje gastara <strong>5 KB</strong>, a un mensaje por hora serían 5 × 24 = 120 KB, que son <strong>0,12 MB al día</strong>. En 30 días, 0,12 × 30 = <strong>3,6 MB</strong>. Tus números serán distintos: usa los tuyos.</p>
+</div>
+<p><strong>Piensa y contesta:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Mi respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Gasta lo mismo un mensaje con medidas inventadas que con medidas de verdad?</td>
+<td></td>
+</tr>
+<tr>
+<td>¿Cuánto cambia el gasto de 30 días entre un mensaje al minuto y uno a la hora?</td>
+<td></td>
+</tr>
+<tr>
+<td>¿Qué ritmo necesitas para ver cómo cambian las medidas? ¿Hace falta un mensaje al minuto?</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-comprobacion-de-los-datos">4. Comprobación de los datos<a class="headerlink" href="#4-comprobacion-de-los-datos" title="Permanent link">&para;</a></h2>
+<p>En cada etapa, mira en ThingSpeak el último punto de cada gráfica. Apunta su valor y pon un ✔ si la medida ha caído en <strong>su</strong> campo.</p>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Campo</th>
+<th>Etapa 0</th>
+<th>Etapa 1</th>
+<th>Etapa 2</th>
+<th>Etapa 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hora</td>
+<td>Field 1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Temperatura</td>
+<td>Field 2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Presión</td>
+<td>Field 3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Humedad</td>
+<td>Field 4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Batería</td>
+<td>Field 5</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">¿Es la hora correcta?</p>
+<p>Desde la etapa 1, compara el Field 1 con el número de <a href="https://www.unixtimestamp.com/">unixtimestamp.com</a>. Es una comprobación aproximada: unos minutos de diferencia son normales. Si es de horas, la hora de la micro:bit está mal puesta.</p>
+</div>
+<h2 id="5-mis-resultados-etapa-a-etapa">5. Mis resultados, etapa a etapa<a class="headerlink" href="#5-mis-resultados-etapa-a-etapa" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Fecha</th>
+<th>¿Ha funcionado un día entero?</th>
+<th>Lo que ha fallado y cómo lo arreglé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0: ThingSpeak</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1: simulador</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2: sensor</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3: wifi</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4: red de móviles</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5: energía solar</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-etapa-4-llegan-todos-los-mensajes">6. Etapa 4: ¿llegan todos los mensajes?<a class="headerlink" href="#6-etapa-4-llegan-todos-los-mensajes" title="Permanent link">&para;</a></h2>
+<p>Con un mensaje cada 15 minutos, en un día tienen que llegar <strong>96</strong>. Deja el equipo funcionando 24 horas y cuenta los puntos de ThingSpeak.</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Lo que apunto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mensajes que han llegado</td>
+<td></td>
+</tr>
+<tr>
+<td>Mensajes que se han perdido (96 menos los que han llegado)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Si llegan menos de 91, hay algo que arreglar. Avisa al adulto.</p>
+<h2 id="7-etapa-5-la-bateria-cada-manana">7. Etapa 5: la batería cada mañana<a class="headerlink" href="#7-etapa-5-la-bateria-cada-manana" title="Permanent link">&para;</a></h2>
+<p>Mira en el móvil la batería (Field 5) al despertarte y apúntala durante una semana.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Día 1</th>
+<th>Día 2</th>
+<th>Día 3</th>
+<th>Día 4</th>
+<th>Día 5</th>
+<th>Día 6</th>
+<th>Día 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fecha</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Batería (V)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Si cada día amanece un poco más baja, el panel no da suficiente energía. Avisa al adulto.</p>
+<h2 id="lo-has-conseguido">¿Lo has conseguido?<a class="headerlink" href="#lo-has-conseguido" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Tengo apuntado el número de mi canal, y no he apuntado la clave.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Tengo el consumo medio por mensaje de las etapas 0, 1 y 2.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> He calculado el consumo de un día y de 30 días con los datos de la etapa 0 y de la etapa 2.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> He comprobado en cada etapa que cada medida cae en su campo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> He contado los mensajes que llegan en un día por la red de móviles.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> He apuntado la batería durante una semana.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../etapa-5-energia-solar/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Etapa 5: la energía del sol">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Etapa 5: la energía del sol
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../soluciones/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Soluciones de los retos">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Soluciones de los retos
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.footer"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.caa56a14.min.js"></script>
+      
+        <script src="../../javascripts/makecode-blocks.js"></script>
+      
+    
+  </body>
+</html>

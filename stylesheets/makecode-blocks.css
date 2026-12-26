@@ -1,0 +1,20 @@
+/* Mientras se cargan los bloques, se ve el programa como texto. */
+div.makecode-blocks {
+    white-space: pre;
+    overflow-x: auto;
+    font-family: var(--md-code-font-family);
+    font-size: 0.8em;
+    margin: 1em 0;
+}
+
+div.makecode-blocks[data-rendered="done"] {
+    white-space: normal;
+}
+
+img.makecode-blocks-image {
+    max-width: 100%;
+    height: auto;
+    background: #ffffff;
+    border-radius: 0.2rem;
+    padding: 0.4rem;
+}
