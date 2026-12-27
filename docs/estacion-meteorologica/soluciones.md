@@ -82,21 +82,128 @@ Vuelve a la [etapa 2, paso 2](etapa-2-sensor.md#paso-2-cambia-el-programa).
     })
     ```
 
-## Reto 2: sin pantalla OLED { #reto-2 }
+## Etapa 3: el programa con wifi { #etapa-3 }
+
+Vuelve a la [etapa 3, paso 2](etapa-3-wifi.md#paso-2-cambia-el-programa).
+
+??? success "El programa entero"
+
+    Necesita las extensiones **ESP8266_IoT**, **BME280** y **hora-internet**.
+
+    ```typescript
+    // La batería se mide en la etapa 5: de momento, este número es inventado.
+    let simulatedBatteryVoltageInVolts: number = 3.9
+
+    ESP8266_IoT.initWIFI(SerialPin.P8, SerialPin.P12, BaudRate.BaudRate115200)
+    ESP8266_IoT.connectWifi("NOMBRE_WIFI", "CLAVE_WIFI")
+    ESP8266_IoT.connectThingSpeak()
+
+    basic.forever(function () {
+        internetTime.setClockFromWifi()
+        if (internetTime.isClockSet()) {
+            ESP8266_IoT.setData(
+                "TU_CLAVE_DE_ESCRITURA",
+                internetTime.getUnixTimestampInSeconds(),
+                BME280.temperature(BME280_T.T_C),
+                BME280.pressure(BME280_P.hPa),
+                BME280.humidity(),
+                simulatedBatteryVoltageInVolts
+            )
+            ESP8266_IoT.uploadData()
+            basic.pause(900000)
+        }
+    })
+    ```
+
+## Reto 2: el aviso del wifi { #reto-2 }
 
 Vuelve al [reto 2, en la etapa 3](etapa-3-wifi.md).
 
 ??? success "Solución"
 
-    Quita la línea `OLED.init(128, 64)` del principio y cambia el bloque que comprueba el wifi por este:
+    Va en **al iniciar**, justo después de **connect Wifi**. En **Wifi connected** se deja **verdadero**.
 
     ```typescript
-    let isWifiConnected: boolean = ESP8266_IoT.wifiState(true)
-    if (isWifiConnected) {
+    if (ESP8266_IoT.wifiState(true)) {
         basic.showIcon(IconNames.Yes)
     } else {
         basic.showIcon(IconNames.No)
     }
+    ```
+
+## Etapa 4: el programa con el módem { #etapa-4 }
+
+Vuelve a la [etapa 4, paso 4](etapa-4-red-movil.md#paso-4-el-programa).
+
+??? success "El programa entero"
+
+    Necesita las extensiones **modem-sim7000**, **BME280** y **hora-internet**.
+
+    ```typescript
+    // La batería se mide en la etapa 5: de momento, este número es inventado.
+    let simulatedBatteryVoltageInVolts: number = 3.9
+
+    modem.connect("APN_DE_LA_SIM", SerialPin.P15, SerialPin.P14)
+
+    basic.forever(function () {
+        internetTime.setClockFromModem("APN_DE_LA_SIM")
+        if (internetTime.isClockSet()) {
+            modem.sendToThingSpeak(
+                "TU_CLAVE_DE_ESCRITURA",
+                internetTime.getUnixTimestampInSeconds(),
+                BME280.temperature(BME280_T.T_C),
+                BME280.pressure(BME280_P.hPa),
+                BME280.humidity(),
+                simulatedBatteryVoltageInVolts
+            )
+            if (modem.hasLastUploadArrived()) {
+                basic.showIcon(IconNames.Yes)
+            } else {
+                basic.showIcon(IconNames.No)
+            }
+            basic.pause(900000)
+        }
+    })
+    ```
+
+## Explorador de señal: el programa { #explorador }
+
+Vuelve al [explorador de señal](explorador-de-senal.md).
+
+??? success "El programa entero"
+
+    Necesita las extensiones **modem-sim7000**, **BME280** y **hora-internet**.
+
+    ```typescript
+    modem.connect("APN_DE_LA_SIM", SerialPin.P15, SerialPin.P14)
+
+    // A: la señal y si está conectado
+    input.onButtonPressed(Button.A, function () {
+        basic.showNumber(modem.getSignal())
+        if (modem.isConnected()) {
+            basic.showIcon(IconNames.Yes)
+        } else {
+            basic.showIcon(IconNames.No)
+        }
+    })
+
+    // B: un envío de prueba
+    input.onButtonPressed(Button.B, function () {
+        internetTime.setClockFromModem("APN_DE_LA_SIM")
+        modem.sendToThingSpeak(
+            "TU_CLAVE_DE_ESCRITURA",
+            internetTime.getUnixTimestampInSeconds(),
+            BME280.temperature(BME280_T.T_C),
+            BME280.pressure(BME280_P.hPa),
+            BME280.humidity(),
+            3.9
+        )
+        if (modem.hasLastUploadArrived()) {
+            basic.showIcon(IconNames.Yes)
+        } else {
+            basic.showIcon(IconNames.No)
+        }
+    })
     ```
 
 ## Reto 3: el aviso de batería baja { #reto-3 }

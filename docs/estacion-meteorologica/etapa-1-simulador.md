@@ -6,6 +6,8 @@ Después guardarás las medidas del simulador en un archivo y, con el programa d
 
 El simulador tiene termómetro, pero no tiene sensor de presión ni de humedad. Así que de momento tendrás que **inventarte** esas medidas. ¿Cómo? Eso lo decides tú.
 
+🎬 ¿Prefieres verlo primero? Busca el vídeo de esta etapa en el [canal de Roby](https://www.youtube.com/@robotica-o7h){ target=_blank }, el robot cartero.
+
 ## Paso 1: abre MakeCode
 
 1. Entra en [makecode.microbit.org](https://makecode.microbit.org).

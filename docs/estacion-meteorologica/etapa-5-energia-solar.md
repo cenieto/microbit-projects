@@ -16,6 +16,8 @@ El **gestor solar** es el cerebro de la energía: decide cuándo cargar las bate
 
     Las baterías de litio guardan mucha energía y pueden ser peligrosas si se montan mal. **El adulto las monta la primera vez y vigila la primera carga.** Tú no las toques hasta que el adulto te diga que está todo bien.
 
+🎬 ¿Prefieres verlo primero? Busca el vídeo de esta etapa en el [canal de Roby](https://www.youtube.com/@robotica-o7h){ target=_blank }, el robot cartero.
+
 ## Qué necesitas
 
 - [ ] Todo lo de la etapa 4
@@ -29,7 +31,7 @@ El **gestor solar** es el cerebro de la energía: decide cuándo cargar las bate
 
 !!! note "🧑 Con un adulto"
 
-    Primero se prueba todo en casa. En lugar del panel, el adulto usa un **adaptador de corriente** de 12 a 18 V que hace como si fuera el sol. Pone las tres baterías en el gestor y conecta la IoT:bit a una salida USB y el módem a la otra.
+    Primero se prueba todo en casa. En lugar del panel, el adulto usa un **adaptador de corriente** de 12 a 18 V que hace como si fuera el sol. Pone las tres baterías en el gestor y conecta la placa Keyestudio a una salida USB y el módem a la otra.
 
     El gestor tiene un interruptor llamado **MPPT**. Se pone en el valor más parecido a la tensión del adaptador (o del panel, cuando se use).
 
@@ -47,22 +49,24 @@ Para saber si a la estación le queda energía, la micro:bit medirá la batería
 
 !!! note "🧑 Con un adulto"
 
-    El adulto conecta las dos resistencias en fila entre el **+** de la batería y **GND**. El punto del medio va al pin **P1** de la micro:bit, y el condensador va entre P1 y GND.
+    El adulto conecta las dos resistencias en fila entre el **+** de la batería y **GND**. El punto del medio va a la señal del pin **1** de la placa Keyestudio (el **P1** de la micro:bit), y el condensador va entre P1 y GND.
 
-🧒 **Tú**: añade esta función al programa y úsala en lugar de la variable de batería inventada:
+🧒 **Tú**: cambia en el programa el `3.9` inventado por la medida de verdad. Pon este bloque **al principio de para siempre**, con tu variable de la batería, y quita el `3.9` de **al iniciar**:
 
-```typescript
-function readBatteryVoltageInVolts(): number {
-    let rawBatteryReading: number = pins.analogReadPin(AnalogPin.P1)
-    return rawBatteryReading / 1023 * 3.3 * 2
-}
+```blocks
+let bateria = 0
+basic.forever(function () {
+    bateria = pins.analogReadPin(AnalogPin.P1) / 1023 * 3.3 * 2
+})
 ```
+
+**lectura analógica pin P1** está en **Pines**, dentro de **Avanzado**. Las cuentas están en **Matemáticas**.
 
 !!! info "¿Por qué dos resistencias?"
 
-    La batería tiene más tensión de la que la micro:bit puede medir. Las dos resistencias iguales la **parten por la mitad**. Por eso, en la función, el resultado se multiplica por 2.
+    La batería tiene más tensión de la que la micro:bit puede medir. Las dos resistencias iguales la **parten por la mitad**. Por eso, en la cuenta, el resultado se multiplica por 2.
 
-🧒 **Tú**: comprueba con el adulto la medida con un **polímetro**. Si la micro:bit da un número un poco distinto, ajustad la cuenta de la función hasta que coincidan.
+🧒 **Tú**: comprueba con el adulto la medida con un **polímetro**. Si la micro:bit da un número un poco distinto, ajustad la cuenta hasta que coincidan.
 
 ## Paso 3: 🏆 Reto: el aviso de batería baja
 
@@ -83,7 +87,7 @@ El adulto puede preparar también una alerta en Grafana, para que llegue un avis
 ## Paso 4: al huerto
 
 1. 🧒 **Tú**: busca un sitio donde dé el sol todo el día. El panel tiene que **mirar al sur** y estar bastante inclinado en invierno, unos 60 grados.
-2. 🧑 **Con un adulto**: metéis el gestor, las baterías, la IoT:bit y el módem en la **caja estanca**. Los cables salen por unos agujeros especiales con tapón de goma.
+2. 🧑 **Con un adulto**: metéis el gestor, las baterías, la placa Keyestudio con la micro:bit y el módem en la **caja estanca**. Los cables salen por unos agujeros especiales con tapón de goma.
 3. 🧒 **Tú**: mete dentro unas **bolsitas de sílice**. Chupan la humedad y protegen la electrónica.
 4. Pon la antena alta, en el sitio donde mejor señal mediste.
 
@@ -95,7 +99,7 @@ El adulto puede preparar también una alerta en Grafana, para que llegue un avis
 
 - [ ] La estación manda datos varios días seguidos sin que nadie la toque.
 - [ ] En Grafana ves la gráfica de la batería (campo 5).
-- [ ] 🧒 **Tú**: cada mañana, al despertarte, mira la batería en el móvil y apúntala en el apartado 7 de la [ficha de diseño](ficha-de-diseno.md). Si cada día amanece un poco más baja, el panel no da suficiente energía y hay que avisar al adulto.
+- [ ] 🧒 **Tú**: cada mañana, al despertarte, mira la batería en el móvil y apúntala en el apartado 8 de la [ficha de diseño](ficha-de-diseno.md). Si cada día amanece un poco más baja, el panel no da suficiente energía y hay que avisar al adulto.
 
 ## ¡Enhorabuena! 🎉
 

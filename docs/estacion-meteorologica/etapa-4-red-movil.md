@@ -4,15 +4,22 @@ En el huerto no hay wifi. La solución es un **módem**: un aparato que se conec
 
 !!! note "🧑 Esta etapa la dirige el adulto"
 
-    El módem es la parte más difícil del proyecto. El adulto elige la tarjeta SIM, conecta la alimentación y escribe la parte del programa que habla con el módem. Tú le ayudas en los pasos que tienen tu nombre: 🧒 **Tú**.
+    El módem es la parte más difícil del proyecto. El adulto elige la tarjeta SIM, conecta la alimentación y lo prueba desde el ordenador. **El programa lo haces tú**, con bloques. Tus pasos llevan tu nombre: 🧒 **Tú**.
+
+🎬 ¿Prefieres verlo primero? Busca el vídeo de esta etapa en el [canal de Roby](https://www.youtube.com/@robotica-o7h){ target=_blank }, el robot cartero.
 
 ## Qué necesitas
 
-- [ ] Todo lo de la etapa 3
+- [ ] La micro:bit V2
+- [ ] La placa de expansión **Keyestudio** y el sensor BME280, conectados como en la [etapa 2](etapa-2-sensor.md#paso-1-conecta-el-sensor)
 - [ ] El módem **Waveshare SIM7000E** con su antena
 - [ ] Una tarjeta SIM para aparatos IoT
+- [ ] 3 cables Dupont hembra-hembra
 - [ ] Un condensador de 1000 µF
 - [ ] Un cargador USB de 5 V y 2 A con dos puertos (o dos cargadores)
+- [ ] 2 cables USB: uno para la placa Keyestudio y otro para el módem
+
+La placa wifi de la etapa 3 **no se usa** aquí.
 
 !!! danger "La regla del módem"
 
@@ -37,74 +44,120 @@ Antes de conectarlo a la micro:bit, vais a hablar con el módem desde el ordenad
 |---|---|---|
 | `AT` | ¿Me oyes? | `OK` |
 | `AT+CPIN?` | ¿Tienes bien la SIM? | `READY` |
-| `AT+CSQ` | ¿Cuánta señal tienes? | Un número de 10 o más (ver la tabla de abajo) |
+| `AT+CSQ` | ¿Cuánta señal tienes? | Un número de 10 o más (mira [cómo leer la señal](explorador-de-senal.md#como-leer-la-senal)) |
 | `AT+CEREG?` | ¿Te has conectado a la red? | Un `1` o un `5` |
 
 ## Paso 3: conecta el módem a la micro:bit
 
-!!! note "🧑 Con un adulto"
+!!! danger "Con todo desenchufado"
 
-    El adulto conecta los cables con todo desenchufado:
+    Quita los cables USB de la micro:bit, de la placa Keyestudio y del módem antes de conectar nada.
 
-    | Módem | micro:bit (por la regleta de la IoT:bit) |
-    |---|---|
-    | RX | P15 |
-    | TX | P14 |
-    | GND | GND |
-    | 5 V | La salida de 5 V del cargador. **Nunca** el pin 3V de la micro:bit |
+1. Saca la micro:bit de la placa wifi y pínchala en la placa **Keyestudio**.
+2. Conecta el sensor BME280 al bloque **IIC**, igual que en la [etapa 2](etapa-2-sensor.md#paso-1-conecta-el-sensor), con el puente **V2** en **3V3**.
+3. Une el módem con la placa Keyestudio con tres cables. Cada pin de la placa tiene una fila de tres patillas: la señal, que lleva el número del pin; la energía, y la **G**:
 
-    Antes hay que comprobar en el esquema de la IoT:bit que P14 y P15 están libres, y en la guía del módem por dónde se alimenta. El condensador de 1000 µF va entre 5 V y GND, pegado al módem: le ayuda cuando necesita mucha energía de golpe.
+    | Módem | Placa Keyestudio | Para qué sirve |
+    |---|---|---|
+    | **RXD** | Señal del pin **15** | Por aquí el módem **escucha** a la micro:bit |
+    | **TXD** | Señal del pin **14** | Por aquí el módem **contesta** |
+    | **GND** | Una patilla **G** | El "menos" de la energía, que comparten los dos |
 
-    La IoT:bit y el módem llevan **un cable de alimentación cada uno**. El módem gasta tanto en algunos momentos que la micro:bit no podría con él.
+!!! note "🧑 Con un adulto: la energía"
+
+    - La placa Keyestudio y el módem llevan **un cable USB cada uno**, los dos al cargador. En algunos momentos el módem gasta tanto que la micro:bit no podría con él.
+    - **No conectéis** el pin de 5 V del módem a la placa Keyestudio, ni nada del módem al pin 3V de la micro:bit.
+    - El condensador de 1000 µF va entre **5V** y **GND** del módem, pegado a él: le ayuda cuando necesita mucha energía de golpe. Tiene un lado "menos", marcado con una raya: va a **GND**.
+    - El módem Waveshare habla a 3,3 V tal como viene de fábrica, igual que la micro:bit. Si es de segunda mano, comprobad en su manual que nadie lo ha cambiado a 5 V.
+    - Revisad los cables antes de enchufar. Y recordad la regla: **la antena, siempre puesta**.
 
 ## Paso 4: el programa
 
-Ahora la micro:bit hablará con el módem por los pines P14 y P15. Ya no puede mandar mensajes al ordenador por el cable, así que los avisos salen en la pantalla OLED.
+El módem solo entiende comandos AT, los que escribiste en el paso 2. Pero no tienes que programarlos: una **extensión** los escribe por ti.
 
-El programa empieza con una función que manda un comando AT y lee la respuesta:
+### Añade la extensión del módem
 
-```typescript
-serial.redirect(SerialPin.P15, SerialPin.P14, BaudRate.BaudRate115200)
+1. 🧒 **Tú**: abre tu proyecto en MakeCode y pulsa **Extensiones**.
+2. Pega este enlace **entero** en el buscador y pulsa ++enter++:
 
-function sendAtCommandAndReadReply(atCommandText: string, waitMilliseconds: number): string {
-    serial.writeString(atCommandText + "\r\n")
-    basic.pause(waitMilliseconds)
-    return serial.readString()
-}
-```
+    ```text
+    https://github.com/cenieto/microbit-projects-extensions/modem-sim7000
+    ```
+
+3. Aparece la categoría **Módem**. Las extensiones **BME280** y **Hora de internet** ya las tienes de las etapas anteriores.
+4. Quita los bloques del wifi (**ESP8266_IoT**): en esta etapa no se usan. La micro:bit solo puede hablar con uno de los dos.
+
+### Al iniciar: conecta el módem
+
+🧒 **Tú**: deja la variable de la batería, con su `3.9`, y pon el bloque **conectar el módem**:
+
+| Hueco | Qué pones |
+|---|---|
+| APN | El APN de la tarjeta SIM. Os lo dice el adulto |
+| RX del módem en | **P15** |
+| TX del módem en | **P14** |
+
+El **APN** es el nombre de la puerta de entrada a internet de tu tarjeta SIM. Lo dice la empresa de la tarjeta.
+
+Mientras se conecta, la micro:bit dibuja una **antena**. Puede tardar un par de minutos. Después sale un **✔** si lo ha conseguido, o una **✖** si no.
+
+### Para siempre: pregunta la hora y manda las medidas
+
+🧒 **Tú**:
+
+1. Pon **poner en hora por el módem**, de **Hora de internet**, y escribe el mismo APN.
+2. Debajo, pon un bloque **si** con **está en hora** como condición.
+3. **Dentro del si**, pon **enviar a ThingSpeak**, de **Módem**, y rellénalo:
+
+    | Hueco | Qué pones |
+    |---|---|
+    | clave de escritura | La clave del canal. La escribe el adulto |
+    | campo 1 | **hora real** |
+    | campo 2 | **temperature**, en **C** |
+    | campo 3 | **pressure**, en **hPa** |
+    | campo 4 | **humidity** |
+    | campo 5 | Tu variable de la batería |
+
+4. Debajo, pon un **si ... si no** con **el último envío ha llegado** como condición. Si es verdad, muestra un **✔**. Si no, una **✖**.
+5. Termina con una **pausa** de **15 minutos**: `900000` milisegundos. Va dentro del primer **si**.
+
+??? tip "¿No te sale? El programa entero"
+
+    Inténtalo tú primero. Si te atascas, compáralo con el de las [soluciones](soluciones.md#etapa-4).
+
+!!! info "Pruébalo antes en el simulador"
+
+    El simulador no tiene módem, pero los bloques hacen como si todo fuera bien. En la **consola** verás lo que se enviaría: `ThingSpeak: field1=...`. ¿Está cada medida en su campo?
+
+### Pasa el programa a la micro:bit
+
+1. Desenchufa del cargador la placa Keyestudio y el módem, y saca la micro:bit de la placa.
+2. Conéctala al ordenador con su cable USB y pulsa **Descargar** en MakeCode.
+3. Vuelve a pincharla en la placa Keyestudio.
+4. Enchufa primero el **módem**, con la antena puesta, y después la **placa**.
 
 ### La hora en esta etapa { #la-hora }
 
-Aquí no hay wifi, así que la extensión de la IoT:bit ya no sirve para preguntar la hora. Ahora la pregunta a internet la hace el **módem**, y la extensión **hora-internet** se encarga de todo: le manda los comandos AT, entiende la respuesta y pone en hora la micro:bit. Va antes de cada envío:
+Aquí no hay wifi, así que la pregunta a internet la hace el **módem**. El bloque **poner en hora por el módem** le manda los comandos AT, entiende la respuesta y pone en hora la micro:bit. Está dentro de **para siempre**, así que la pregunta antes de cada envío.
 
-```typescript
-basic.forever(function () {
-    internetTime.setClockFromModem("APN_DE_LA_SIM")
-    let isClockSet: boolean = internetTime.isClockSet()
-    if (isClockSet) {
-        // Aquí va el envío, con internetTime.getUnixTimestampInSeconds() en el campo 1
-        basic.pause(900000)
-    }
-})
-```
+Mientras espera, la micro:bit dibuja un **reloj**. Si sale un **✔**, ya está en hora. Si sale una **✖**, no lo ha conseguido y vuelve a intentarlo.
 
-El **APN** es el nombre de la puerta de entrada a internet de tu tarjeta SIM: lo dice la empresa de la tarjeta. Si hay poca señal, la hora puede tardar un par de minutos en llegar.
+### Si algo falla
 
-Mientras espera, la micro:bit dibuja un **reloj**. Si sale un **✔**, ya está en hora. Si sale una **✖**, no lo ha conseguido y vuelve a intentarlo: mirad la señal y que el APN esté bien escrito.
+| Lo que ves | Qué mirar |
+|---|---|
+| Sale una **✖** después de la **antena** | ¿Está encendido el módem? ¿Están bien los cables de **RXD** y **TXD**, o cruzados? ¿Está bien escrito el APN? ¿Hay señal? |
+| Sale una **✖** después del **reloj** | El módem no ha conseguido la hora. Mira la señal y el APN |
+| Sale una **✖** después del **envío** | ThingSpeak no ha guardado la medida. Revisa la clave de escritura y que haya al menos 15 segundos entre envíos |
 
-Quita del programa las extensiones y los bloques del wifi: en esta etapa no se usan.
+## Paso 5: explora la señal
 
-### El envío
-
-Con la función `sendAtCommandAndReadReply`, el adulto escribe la secuencia completa: comprobar el módem, comprobar la SIM, esperar a la red, abrir los datos, mandar las medidas a ThingSpeak y cerrar. Los comandos exactos dependen de la SIM y están en el manual de comandos AT de SIMCom para la serie SIM7000.
-
-!!! warning "El wifi y el módem no van juntos"
-
-    La micro:bit solo puede hablar con uno de los dos. En esta etapa no se usa el wifi.
+Antes de llevar la estación al huerto, hay que saber si allí llega la red. Haced el ensayo del [explorador de señal](explorador-de-senal.md) y apuntad los resultados en el apartado 6 de la [ficha de diseño](ficha-de-diseno.md).
 
 ## ¿Lo has conseguido?
 
-- [ ] Antes de instalar nada, medisteis la señal en el huerto (mira [Explorador de señal](explorador-de-senal.md)).
+- [ ] Al encender la estación, sale el ✔ después de la antena.
+- [ ] Antes de instalar nada, medisteis la señal en el huerto y el apartado 6 de la [ficha de diseño](ficha-de-diseno.md) está relleno.
 - [ ] ThingSpeak recibe datos **con el wifi de casa apagado**.
 - [ ] El Field 1 se parece al timestamp de [unixtimestamp.com](https://www.unixtimestamp.com/): el módem ha preguntado bien la hora.
-- [ ] Durante un día, contaste cuántos envíos se perdieron y lo apuntaste en el apartado 6 de la [ficha de diseño](ficha-de-diseno.md).
+- [ ] Durante un día, contaste cuántos envíos se perdieron y lo apuntaste en el apartado 7 de la [ficha de diseño](ficha-de-diseno.md).

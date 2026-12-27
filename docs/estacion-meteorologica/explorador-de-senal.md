@@ -1,13 +1,25 @@
 # Explorador de señal: mide la cobertura en el huerto
 
-Antes de llevar la estación al huerto, hay que saber si allí llega la red de móviles. Vas a ser el **explorador de señal**: tú mides y apuntas, y el adulto maneja el módem.
+Antes de llevar la estación al huerto, hay que saber si allí llega la red de móviles. Vas a ser el **explorador de señal**: tú mides y apuntas, y el adulto se ocupa de la energía y de la antena.
+
+## Antes de salir: el programa del explorador
+
+🧒 **Tú**: crea en MakeCode un proyecto **nuevo**, `explorador`, para no tocar el de la estación. Añade las extensiones **Módem**, **Hora de internet** y **BME280**, como en la [etapa 4](etapa-4-red-movil.md#paso-4-el-programa). Los cables son los mismos.
+
+| Dónde | Qué hace |
+|---|---|
+| **Al iniciar** | **conectar el módem**, con el APN de la SIM |
+| **Al presionar el botón A** | Enseña el número de **señal del módem**. Después, un ✔ si **el módem está conectado** y una ✖ si no |
+| **Al presionar el botón B** | Pone en hora, manda **un mensaje de prueba** a ThingSpeak y enseña un ✔ si **el último envío ha llegado** o una ✖ si no |
+
+¿Atascado? Está entero en las [soluciones](soluciones.md#explorador). Pruébalo en casa antes de salir.
 
 ## Qué lleváis al huerto
 
 - [ ] El módem con la antena puesta y la SIM
-- [ ] Una batería externa USB para el módem
-- [ ] El portátil con batería
-- [ ] Tu cuaderno y un lápiz
+- [ ] La micro:bit en la placa Keyestudio, con el sensor y el programa del explorador
+- [ ] Una batería externa USB con dos salidas, para el módem y la placa
+- [ ] La [ficha de diseño](ficha-de-diseno.md) impresa y un lápiz
 - [ ] Un metro
 - [ ] El móvil, para hacer fotos de dónde estaba la antena
 
@@ -15,13 +27,13 @@ Antes de llevar la estación al huerto, hay que saber si allí llega la red de m
 
 1. Elegid el **sitio exacto** donde irá la estación y tres puntos más alrededor, a unos 5 o 10 pasos.
 2. Poned la antena **de pie y a unos 2 metros de altura**, donde irá de verdad. Medir en el suelo sale peor.
-3. Encended el módem y **esperad 2 minutos** para que encuentre la red.
-4. Escribid los comandos y apunta las respuestas en la tabla.
+3. Encended el módem y la placa y **esperad** a que se vaya la antena. Puede tardar un par de minutos.
+4. Pulsa **A** y apunta en la ficha el número de la señal y si está conectado.
 5. Repetid las medidas **por la mañana, a mediodía y por la tarde**. La señal cambia a lo largo del día.
 
-## Cómo leer la señal (`AT+CSQ`)
+## Cómo leer la señal
 
-El primer número de la respuesta dice cuánta señal hay:
+El número que sale al pulsar **A** va de 0 a 31. Es el mismo que da el comando `AT+CSQ`:
 
 | Número | Señal |
 |---|---|
@@ -30,27 +42,32 @@ El primer número de la respuesta dice cuánta señal hay:
 | Menos de 10 | 🔴 Floja |
 | 99 | ❓ El módem no lo sabe |
 
-Y en `AT+CEREG?`, el segundo número dice si está conectado:
+!!! note "🧑 Con un adulto: si no se conecta"
 
-| Número | Qué significa |
-|---|---|
-| 1 o 5 | ✅ Conectado a la red |
-| 2 | ⏳ Buscando red |
-| 0 | ❌ Sin conectar |
-| 3 | 🚫 La red no le deja entrar |
+    Con el módem unido al ordenador, como en el [paso 2 de la etapa 4](etapa-4-red-movil.md#paso-2-habla-con-el-modem), el segundo número de `AT+CEREG?` dice qué pasa:
 
-## Tabla para tu cuaderno
+    | Número | Qué significa |
+    |---|---|
+    | 1 o 5 | ✅ Conectado a la red |
+    | 2 | ⏳ Buscando red |
+    | 0 | ❌ Sin conectar |
+    | 3 | 🚫 La red no le deja entrar |
 
-| Punto | Altura de la antena | Hora | Señal (CSQ) | ¿Conectado? (CEREG) | Envíos que llegan (de 10) |
-|---|---|---|---|---|---|
-| Sitio de la estación | 2 m | | | | |
-| Punto 2 | 2 m | | | | |
-| Punto 3 | 2 m | | | | |
-| Punto 4 | 2 m | | | | |
+## La prueba de envío
 
-!!! note "🧑 Con un adulto: la prueba de envío"
+Tener señal no garantiza que los datos lleguen. En el sitio de la estación:
 
-    Tener señal no garantiza que los datos lleguen. En el sitio de la estación, el adulto manda **10 mensajes de prueba** a ThingSpeak, con al menos 20 segundos entre uno y otro. Tú cuentas cuántos llegan al canal. El adulto también prueba los dos tipos de red (LTE-M y NB-IoT) y apunta cuál va mejor.
+1. 🧒 **Tú**: pulsa **B** y espera al ✔ o a la ✖. Espera **20 segundos** antes de volver a pulsar. Hazlo **10 veces**.
+2. Cuenta cuántas veces ha salido el ✔.
+3. En casa, comprueba en ThingSpeak que han llegado los mismos.
+
+!!! note "🧑 Con un adulto: los dos tipos de red"
+
+    El módem sabe usar **LTE-M** y **NB-IoT**. El adulto elige una desde el ordenador (`AT+CMNB=1` es LTE-M y `AT+CMNB=2` es NB-IoT). Repetid la prueba con cada una y apuntad cuál va mejor.
+
+## Apunta los resultados
+
+Todo va en el **apartado 6** de la [ficha de diseño](ficha-de-diseno.md): la señal de cada punto a cada hora, los envíos que llegan y el sitio elegido.
 
 ## ¿Qué hacemos con los resultados?
 
@@ -63,4 +80,4 @@ Y en `AT+CEREG?`, el segundo número dice si está conectado:
 
 !!! tip "Prueba final de 24 horas"
 
-    Con la estación montada y mandando cada 15 minutos, déjala un día entero. Al día siguiente, cuenta los puntos de ThingSpeak: deberían ser **96** (4 por hora × 24 horas). Si llegan menos de 91, hay algo que arreglar antes de dejarla en el huerto.
+    Con la estación montada y mandando cada 15 minutos, déjala un día entero. Al día siguiente, cuenta los puntos de ThingSpeak: deberían ser **96** (4 por hora × 24 horas). Si llegan menos de 91, hay algo que arreglar antes de dejarla en el huerto. Apúntalo en el apartado 7 de la ficha.

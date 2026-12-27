@@ -6,7 +6,7 @@ Así, cuando lleguen las medidas de verdad, ya sabrás que el canal funciona. Si
 
 En esta etapa **no necesitas la micro:bit**. Solo el ordenador.
 
-🎬 ¿Prefieres verlo primero? [Mira el vídeo de Roby](video-etapa-0.md), que hace esta etapa paso a paso.
+🎬 ¿Prefieres verlo primero? Busca el vídeo de esta etapa en el [canal de Roby](https://www.youtube.com/@robotica-o7h){ target=_blank }, el robot cartero.
 
 ## Paso 1: crea el canal de ThingSpeak
 

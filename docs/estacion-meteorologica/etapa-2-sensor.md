@@ -2,6 +2,8 @@
 
 Ahora la micro:bit va a medir el aire de verdad con el sensor **BME280**: mide la **temperatura**, la **presión** y la **humedad**. La micro:bit estará conectada al ordenador por el cable USB, y el programa `estacion-thingspeak.exe` de las etapas anteriores leerá las medidas por el cable y las subirá a ThingSpeak al momento.
 
+🎬 ¿Prefieres verlo primero? Busca el vídeo de esta etapa en el [canal de Roby](https://www.youtube.com/@robotica-o7h){ target=_blank }, el robot cartero.
+
 ## Qué necesitas
 
 - [ ] La micro:bit V2
