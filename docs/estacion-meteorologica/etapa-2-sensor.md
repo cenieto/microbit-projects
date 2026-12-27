@@ -80,7 +80,7 @@ Además, de la etapa 1 necesitas:
 
     !!! warning "Cada vez que enciendes, hay que poner la hora"
 
-        La micro:bit se olvida de la hora cuando se apaga. **Cada vez que la enciendas, tienes que poner el reloj en hora otra vez**, descargando el programa de nuevo. Las micro:bit con una pila de reloj no se olvidan: la tendrás en la [etapa 3](etapa-3-wifi.md).
+        La micro:bit se olvida de la hora cuando se apaga. Cuando la desenchufas y la vuelves a enchufar, empieza otra vez con la hora que escribiste en **al iniciar**, y `field1` se queda atrasado. **Cada vez que la enciendas**, cambia la fecha y la hora de **al iniciar** por las de ahora y pulsa **Descargar** otra vez. Las micro:bit con una pila de reloj no se olvidan: la tendrás en la [etapa 3](etapa-3-wifi.md).
 
 !!! tip "Si no encuentras un bloque"
 
@@ -124,7 +124,7 @@ Si prefieres comprobarlo tú mismo, o el programa no la encuentra:
 
 1. Haz clic derecho en el botón de **Inicio** de Windows y elige **Administrador de dispositivos**.
 2. Abre la sección **Puertos (COM y LPT)**.
-3. Desenchufa la micro:bit y mira qué puerto desaparece. Vuelve a enchufarla y mira cuál aparece. ¡Ese es el tuyo! Suele llamarse **mbed Serial Port** o **Dispositivo de serie USB**.
+3. Desenchufa la micro:bit y mira qué puerto desaparece. Vuelve a enchufarla y mira cuál aparece. ¡Ese es el tuyo! Suele llamarse **mbed Serial Port** o **Dispositivo de serie USB**. Como la has desenchufado, [pon la hora de nuevo](#paso-2-cambia-el-programa).
 4. Escribe ese nombre (`COM3`, por ejemplo) en **Puerto de la micro:bit**.
 
 !!! note "🧑 Con un adulto: si no sale ningún puerto"
@@ -156,7 +156,7 @@ Ahora el programa no lee un archivo, sino **el cable**: cada vez que la micro:bi
 
     - Comprueba que has elegido el puerto correcto: pulsa **Buscar puertos** otra vez.
     - Comprueba que MakeCode está cerrado.
-    - Desenchufa la micro:bit, vuelve a enchufarla, pulsa **Buscar puertos** y prueba otra vez.
+    - Desenchufa la micro:bit, vuelve a enchufarla, pulsa **Buscar puertos** y prueba otra vez. Después [pon la hora de nuevo](#paso-2-cambia-el-programa): la micro:bit la ha olvidado.
 
 ## Paso 6: comprueba los campos y apunta los consumos
 
@@ -168,7 +168,7 @@ Ahora el programa no lee un archivo, sino **el cable**: cada vez que la micro:bi
 
     Mira el `field1` y compáralo con el timestamp de ahora en [unixtimestamp.com](https://www.unixtimestamp.com/), una web que enseña el timestamp Unix de este momento. Tienen que empezar por **las mismas cifras** y ser parecidos.
 
-    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, la hora de la micro:bit está mal puesta: mira las horas que va por delante de UTC.
+    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es mayor, la hora de la micro:bit está mal: ponla otra vez y mira también las horas que va por delante de UTC.
 
 ## ¿Lo has conseguido?
 
