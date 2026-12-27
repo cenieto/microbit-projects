@@ -20,7 +20,7 @@ Los datos hacen un viaje largo, como una carrera de relevos:
 Sensor ──► micro:bit ──► internet ──► ThingSpeak ──► Grafana ──► tu móvil
 ```
 
-1. El **sensor BMP280** mide el aire: la temperatura y la presión. (La humedad solo la miden otros sensores, como el BME280. Con el BMP280, ese número será inventado.)
+1. El **sensor BME280** mide el aire: la temperatura, la presión y la humedad.
 2. La **micro:bit** lee el sensor y prepara un mensaje con las medidas.
 3. El mensaje viaja por **internet**: primero a través del ordenador, luego por el wifi de casa y al final por la red de móviles.
 4. **ThingSpeak** es una web que guarda todas las medidas.

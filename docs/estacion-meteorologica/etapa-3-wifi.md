@@ -4,7 +4,7 @@
 
 ## Qué necesitas
 
-- [ ] La micro:bit V2 y el sensor BMP280
+- [ ] La micro:bit V2 y el sensor BME280
 - [ ] La placa wifi **IoT:bit**
 - [ ] La pantalla OLED (si la tienes)
 - [ ] El cable USB de la micro:bit, para programarla
@@ -14,7 +14,7 @@
 ## Paso 1: monta las placas
 
 1. Saca la micro:bit de la placa Keyestudio y pínchala en la **IoT:bit**. Las dos placas usan el mismo conector, así que **no se pueden usar a la vez**.
-2. Conecta el sensor BMP280 (y la pantalla OLED, si la tienes) al conector que pone **IIC** en la IoT:bit.
+2. Conecta el sensor BME280 (y la pantalla OLED, si la tienes) al conector que pone **IIC** en la IoT:bit.
 
 ## Paso 2: el programa con wifi
 
@@ -59,7 +59,7 @@ basic.forever(function () {
 })
 ```
 
-4. Vuelve a **Bloques** y cambia, igual que en la etapa 2, la temperatura y las variables inventadas por los bloques del BMP280 (la humedad se queda como está: ese sensor no la mide).
+4. Vuelve a **Bloques** y cambia, igual que en la etapa 2, la temperatura y las variables inventadas de la presión y la humedad por los bloques del **BME280**. La batería se queda como está hasta la etapa 5.
 
 ### La hora en esta etapa { #la-hora }
 

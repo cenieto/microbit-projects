@@ -1,12 +1,12 @@
 # Etapa 2: tu primer sensor de verdad
 
-Ahora la micro:bit va a medir el aire de verdad con el sensor **BMP280**: mide la **temperatura** y la **presión**. La micro:bit estará conectada al ordenador por el cable USB, y el programa `estacion-thingspeak.exe` de las etapas anteriores leerá las medidas por el cable y las subirá a ThingSpeak al momento.
+Ahora la micro:bit va a medir el aire de verdad con el sensor **BME280**: mide la **temperatura**, la **presión** y la **humedad**. La micro:bit estará conectada al ordenador por el cable USB, y el programa `estacion-thingspeak.exe` de las etapas anteriores leerá las medidas por el cable y las subirá a ThingSpeak al momento.
 
 ## Qué necesitas
 
 - [ ] La micro:bit V2
 - [ ] La placa de expansión Keyestudio
-- [ ] El sensor BMP280 (el que tiene cuatro patillas: VIN, GND, SCL y SDA)
+- [ ] El sensor BME280 (el que tiene cuatro patillas: VIN, GND, SCL y SDA)
 - [ ] 4 cables Dupont hembra-hembra
 - [ ] El cable USB de la micro:bit (uno **de datos**, no solo de carga)
 
@@ -41,22 +41,28 @@ Además, de la etapa 1 necesitas:
 
     Antes de enchufar, el adulto revisa los cuatro cables, uno por uno, y que el puente **V2** está en **3V3**.
 
-!!! info "¿Tu sensor pone BME280?"
+!!! info "¿Tu sensor es un BME280 o un BMP280?"
 
-    Se parecen mucho, y muchas placas llevan impresos los dos nombres. El **BME280** mide también la **humedad**; el **BMP280** no. Se conectan igual. Si el tuyo es un BME280, usa la extensión `BME280` en el paso 2 y cambia también la humedad.
+    Se parecen mucho, y muchas placas llevan impresos los dos nombres. El **BME280** mide la **humedad**; el **BMP280** no.
+
+    Lo sabrás cuando lleguen las medidas: **echa el aliento** cerca del sensor. Si la humedad sube y luego baja, es un BME280. Si no se mueve, o siempre sale 0 o 100, seguramente es un BMP280. La temperatura y la presión funcionan igual, pero la humedad la tendrás que inventar, como en la etapa 1.
 
 ## Paso 2: cambia el programa
 
 1. Abre tu proyecto `estacion` en MakeCode.
-2. Pulsa **Extensiones** (está en la lista de bloques, abajo), busca `BMP280` y añádela.
-3. Aparece una categoría nueva, **BMP280**. Tiene dos bloques que necesitas: **get temperature** (leer la temperatura) y **get pressure** (leer la presión).
+2. Pulsa **Extensiones** (está en la lista de bloques, abajo), busca `BME280` y añádela.
+3. Aparece una categoría nueva, **BME280**. Tiene tres bloques que necesitas: **temperature** (temperatura), **pressure** (presión) y **humidity** (humedad).
 4. Ahora cambia los números inventados por los de verdad. La línea que escribe la micro:bit **no cambia**: tiene los mismos nombres y el mismo orden que en la etapa 1, para que cada medida caiga en el mismo campo de ThingSpeak.
-    - **Temperatura:** donde ponía **temperatura (°C)** de la micro:bit, pon **get temperature**.
-    - **Presión:** donde ponía la variable, pon **get pressure** dividido entre **100**. El sensor la da en pascales (`101300`) y nosotros la queremos en hectopascales (`1013`). Mételo todo en el bloque **redondear**, de **Matemáticas**, para que no salgan decimales.
-    - **Humedad:** el BMP280 no la mide. Deja la variable con su número inventado, y acuérdate de que esa medida **no es de verdad**.
+    - **Temperatura:** donde ponía **temperatura (°C)** de la micro:bit, pon **temperature** y elige **C** (grados centígrados).
+    - **Presión:** donde ponía la variable, pon **pressure** y elige **hPa** (hectopascales). Si dejas **Pa**, saldrá un número cien veces más grande: `101300` en lugar de `1013`.
+    - **Humedad:** donde ponía la variable, pon **humidity**. Ya es un tanto por ciento.
     - **Batería:** se queda en `3.9` de momento. La medirás de verdad en la etapa 5.
     - **Hora:** deja el bloque **hora real** donde está y añade **poner en hora por el cable USB**. Lo explica [el apartado de abajo](#la-hora).
 5. Deja la pausa en **20 segundos** para las pruebas. Cuando todo funcione, cámbiala a **15 minutos**, que son `900000` milisegundos.
+
+??? tip "¿No te sale? El programa entero"
+
+    Inténtalo tú primero. Si te atascas, compáralo con el de las [soluciones](soluciones.md#etapa-2).
 
 ### La hora en esta etapa { #la-hora }
 
@@ -163,7 +169,7 @@ Si desenchufas la micro:bit o pulsas su botón de reinicio, se le olvida la hora
 
 ## Paso 6: comprueba los campos y apunta los consumos
 
-1. En ThingSpeak, abre la pestaña **Private View** y mira que cada medida ha caído en **su** campo: la temperatura en **Temperatura** y la presión en **Presión**. En **Humedad** cae el número inventado. Apúntalo en el apartado 4 de la [ficha de diseño](ficha-de-diseno.md).
+1. En ThingSpeak, abre la pestaña **Private View** y mira que cada medida ha caído en **su** campo: la temperatura en **Temperatura**, la presión en **Presión** y la humedad en **Humedad**. Apúntalo en el apartado 4 de la [ficha de diseño](ficha-de-diseno.md).
 2. Deja el programa enviando un rato y apunta en la ficha, en la columna de la **etapa 2**, el consumo medio por mensaje.
 3. Con ese consumo, vuelve a calcular los datos que gastarías en **30 días** para los **mismos ritmos de la etapa 0**: un mensaje cada minuto y un mensaje cada hora. ¿Se parecen a los de la etapa 0?
 
