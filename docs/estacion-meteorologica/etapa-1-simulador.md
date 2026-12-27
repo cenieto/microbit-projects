@@ -46,19 +46,19 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
     La micro:bit no sabe qué hora es, pero tu ordenador sí. Con esta **extensión** (bloques nuevos que se añaden a MakeCode), el simulador le pregunta la hora al ordenador:
 
     1. Pulsa **Extensiones**, al final de la lista de bloques.
-    2. Pega este enlace en el buscador, pulsa ++enter++ y elige **hora-real**:
+    2. Pega este enlace en el buscador, pulsa ++enter++ y elige **hora-internet**:
 
         ```text
-        https://github.com/cenieto/microbit-projects-extensions/hora-real
+        https://github.com/cenieto/microbit-projects-extensions/hora-internet
         ```
 
         Este enlace es solo para MakeCode: si lo abres en el navegador, da error.
 
-    3. En la lista de bloques aparece **Hora real**. Usa el bloque **hora real**: ya da el número que va en `field1`. En el simulador no tienes que poner nada en hora.
+    3. En la lista de bloques aparece **Hora de internet**. Usa el bloque **hora real**: ya da el número que va en `field1`. En el simulador no tienes que poner nada en hora.
 
     En las pistas y en las soluciones, donde pone `horaReal`, pon tú ese bloque.
 
-    El otro bloque, **poner en hora el reloj**, es para la micro:bit de verdad. Lo usarás en la [etapa 2](etapa-2-sensor.md).
+    Los bloques **poner en hora** son para la micro:bit de verdad. Los usarás desde la [etapa 2](etapa-2-sensor.md).
 
 No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y busca tu manera.
 
@@ -67,7 +67,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
     - Para escribir por el puerto serie: **Avanzado → Serie → serie escribir línea**.
     - Para pegar textos y números en una sola línea: **Avanzado → Texto → unir**. Pulsa el **+** del bloque para añadir más trozos.
     - Las llaves, las comillas, los dos puntos y las comas son **texto**: escríbelos dentro de los bloques de texto del **unir**, junto a los nombres. Por ejemplo, el primer trozo es `{"field1":` y el segundo es la hora.
-    - Para la hora: **Hora real → hora real**, de la extensión del recuadro de arriba. Aquí la llamamos `horaReal`.
+    - Para la hora: **Hora de internet → hora real**, de la extensión del recuadro de arriba. Aquí la llamamos `horaReal`.
     - Para la temperatura: **Entrada → temperatura (°C)**.
     - Para esperar: **Básico → pausa (ms)**. Recuerda que 1 segundo son 1000 milisegundos.
 

@@ -55,20 +55,20 @@ Además, de la etapa 1 necesitas:
     - **Presión:** donde ponía la variable, pon **get pressure** dividido entre **100**. El sensor la da en pascales (`101300`) y nosotros la queremos en hectopascales (`1013`). Mételo todo en el bloque **redondear**, de **Matemáticas**, para que no salgan decimales.
     - **Humedad:** el BMP280 no la mide. Deja la variable con su número inventado, y acuérdate de que esa medida **no es de verdad**.
     - **Batería:** se queda en `3.9` de momento. La medirás de verdad en la etapa 5.
-    - **Hora:** deja el bloque **hora real** donde está y añade **poner en hora el reloj**. Mira el recuadro de abajo.
+    - **Hora:** deja el bloque **hora real** donde está y añade **poner en hora por el cable USB**. Mira el recuadro de abajo.
 5. Deja la pausa en **20 segundos** para las pruebas. Cuando todo funcione, cámbiala a **15 minutos**, que son `900000` milisegundos.
 
-!!! info "La hora real: ahora la micro:bit usa su propio reloj"
+!!! info "La hora real: la micro:bit se la pregunta al ordenador"
 
-    En el simulador, el bloque **hora real** le preguntaba la hora al ordenador. En la micro:bit de verdad se la pregunta al **reloj de la micro:bit**. Pero ese reloj no tiene pila: cada vez que la enciendes, **no sabe qué hora es** y hay que ponerlo en hora.
+    La micro:bit de verdad **no sabe qué hora es** cuando la enciendes. Alguien se lo tiene que decir. En esta etapa está unida al ordenador por el cable USB, así que se lo pregunta a él:
 
-    Para eso está el otro bloque de la extensión, **poner en hora el reloj**:
-
-    1. Abre **Hora real** en la lista de bloques.
-    2. Arrastra **poner en hora el reloj** dentro de **al iniciar**.
+    1. Abre **Hora de internet** en la lista de bloques.
+    2. Arrastra **poner en hora por el cable USB** dentro de **al iniciar**.
     3. Deja el bloque **hora real** donde estaba, detrás de `"field1":`.
 
-    **¿No encuentras el bloque?** Tienes una versión antigua de la extensión. Bórrala, y añádela otra vez como en la [etapa 1](etapa-1-simulador.md).
+    El ordenador solo contesta si el programa `estacion-thingspeak.exe` está enviando. En las etapas siguientes, sin ordenador, la micro:bit le preguntará la hora a **internet**.
+
+    **¿No tienes Hora de internet?** Añade la extensión como en la [etapa 1](etapa-1-simulador.md).
 
 ## Paso 3: pasa el programa a la micro:bit
 
@@ -171,7 +171,7 @@ Si desenchufas la micro:bit o pulsas su botón de reinicio, se le olvida la hora
 
     Mira el `field1` y compáralo con el timestamp de ahora en [unixtimestamp.com](https://www.unixtimestamp.com/), una web que enseña el timestamp Unix de este momento. Tienen que empezar por **las mismas cifras** y ser parecidos.
 
-    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, mira el reloj de tu ordenador: la micro:bit copia su hora. Si `field1` es `0`, falta el bloque **poner en hora el reloj** en **al iniciar**.
+    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, mira el reloj de tu ordenador: la micro:bit copia su hora. Si `field1` es `0`, falta el bloque **poner en hora por el cable USB** en **al iniciar**.
 
 ## ¿Lo has conseguido?
 

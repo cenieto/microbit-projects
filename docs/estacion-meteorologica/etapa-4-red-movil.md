@@ -73,7 +73,28 @@ function sendAtCommandAndReadReply(atCommandText: string, waitMilliseconds: numb
 }
 ```
 
-Con esa función, el adulto escribe la secuencia completa: comprobar el módem, comprobar la SIM, esperar a la red, abrir los datos, mandar las medidas a ThingSpeak y cerrar. Los comandos exactos dependen de la SIM y están en el manual de comandos AT de SIMCom para la serie SIM7000.
+### La hora, por el módem
+
+Aquí tampoco hay wifi para preguntar la hora, así que se le pregunta a internet **con el módem**. La extensión **hora-internet** ya sabe los comandos AT. Va antes de cada envío:
+
+```typescript
+basic.forever(function () {
+    internetTime.setClockFromModem("APN_DE_LA_SIM")
+    let isClockSet: boolean = internetTime.isClockSet()
+    if (isClockSet) {
+        // Aquí va el envío, con internetTime.getUnixTimestampInSeconds() en el campo 1
+        basic.pause(900000)
+    }
+})
+```
+
+El **APN** es el nombre de la puerta de entrada a internet de tu tarjeta SIM: lo dice la empresa de la tarjeta. Si hay poca señal, la hora puede tardar un par de minutos en llegar.
+
+Quita del programa las extensiones y los bloques del wifi: en esta etapa no se usan.
+
+### El envío
+
+Con la función `sendAtCommandAndReadReply`, el adulto escribe la secuencia completa: comprobar el módem, comprobar la SIM, esperar a la red, abrir los datos, mandar las medidas a ThingSpeak y cerrar. Los comandos exactos dependen de la SIM y están en el manual de comandos AT de SIMCom para la serie SIM7000.
 
 !!! warning "El wifi y el módem no van juntos"
 
@@ -83,4 +104,5 @@ Con esa función, el adulto escribe la secuencia completa: comprobar el módem, 
 
 - [ ] Antes de instalar nada, medisteis la señal en el huerto (mira [Explorador de señal](explorador-de-senal.md)).
 - [ ] ThingSpeak recibe datos **con el wifi de casa apagado**.
+- [ ] El Field 1 se parece al timestamp de [unixtimestamp.com](https://www.unixtimestamp.com/): el módem ha preguntado bien la hora.
 - [ ] Durante un día, contaste cuántos envíos se perdieron y lo apuntaste en el apartado 6 de la [ficha de diseño](ficha-de-diseno.md).
