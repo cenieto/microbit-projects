@@ -39,13 +39,10 @@ if (isWifiConnected) {
     OLED.writeStringNewLine("WiFi FALLO")
 }
 
-// Activa el servicio de hora de internet. El 0 es la zona horaria: UTC
-ESP8266_IoT.sendRequest("AT+CIPSNTPCFG=1,0,\"pool.ntp.org\",\"time.google.com\"", "OK", 3000)
 ESP8266_IoT.connectThingSpeak()
 
 basic.forever(function () {
-    let timeAnswer: string = ESP8266_IoT.sendRequest("AT+CIPSNTPTIME?", "+CIPSNTPTIME:", 3000)
-    internetTime.setClockFromWifiAnswer(timeAnswer)
+    internetTime.setClockFromWifi()
     let isClockSet: boolean = internetTime.isClockSet()
     if (isClockSet) {
         ESP8266_IoT.setData(
@@ -58,8 +55,6 @@ basic.forever(function () {
         )
         ESP8266_IoT.uploadData()
         basic.pause(900000)
-    } else {
-        basic.pause(2000)
     }
 })
 ```
@@ -68,22 +63,14 @@ basic.forever(function () {
 
 ### La hora en esta etapa { #la-hora }
 
-Ya no hay ordenador que le diga la hora, así que la micro:bit se la pregunta a un **servicio de hora**: un ordenador de internet que siempre la sabe. Lo hacen dos extensiones en equipo:
+Ya no hay ordenador que le diga la hora, así que la micro:bit se la pregunta a un **servicio de hora**: un ordenador de internet que siempre la sabe. Son dos pasos, y ya están en el programa:
 
-| Quién | Qué hace |
-|---|---|
-| La de la **IoT:bit** (`ESP8266_IoT`, de ELECFREAKS) | Se conecta al wifi, activa el servicio de hora y le pregunta |
-| **hora-internet** | Entiende la respuesta y pone en hora la micro:bit |
+1. **Conectarse al wifi.** Lo hacen los bloques de la extensión de la IoT:bit, con el nombre y la clave de tu wifi.
+2. **Preguntar la hora.** Lo hace un solo bloque de **Hora de internet**: **poner en hora por wifi**. Está dentro de **para siempre**, así que la micro:bit la pregunta antes de cada envío.
 
-En el programa son estas tres partes, que ya están puestas:
+**No tienes que hacer nada al encenderla.** Mientras espera, la micro:bit dibuja un **reloj**. Cuando sabe la hora, sale un **✔** y manda las medidas. Si sale una **✖**, no lo ha conseguido y vuelve a intentarlo ella sola.
 
-1. `AT+CIPSNTPCFG` **activa** el servicio de hora, en UTC. Se hace una vez, después de conectar el wifi.
-2. `AT+CIPSNTPTIME?` **pregunta** la hora. Se hace antes de cada envío.
-3. `setClockFromWifiAnswer` **pone en hora** la micro:bit con la respuesta.
-
-**No tienes que poner nada en hora**, tampoco al encenderla. Mientras espera, la micro:bit dibuja un **reloj** y vuelve a preguntar cada 2 segundos. Cuando sabe la hora, sale un **✔** y manda las medidas.
-
-!!! tip "Si el reloj no se va"
+!!! tip "Si sale una ✖ todo el rato"
 
     No le llega la hora de internet. Comprueba que el wifi funciona, que el nombre y la clave están bien escritos y que la red es de **2,4 GHz**: la IoT:bit no ve las de 5 GHz.
 
