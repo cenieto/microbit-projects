@@ -46,13 +46,13 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
     La micro:bit no sabe qué hora es, pero tu ordenador sí. Con esta **extensión** (bloques nuevos que se añaden a MakeCode), el simulador le pregunta la hora al ordenador:
 
     1. Pulsa **Extensiones**, al final de la lista de bloques.
-    2. Pega este enlace en el buscador, pulsa ++enter++ y elige **hora-internet**:
+    2. Pega este enlace **entero** en el buscador y pulsa ++enter++. Si escribes solo el nombre, no la encuentra:
 
         ```text
         https://github.com/cenieto/microbit-projects-extensions/hora-internet
         ```
 
-        Este enlace es solo para MakeCode: si lo abres en el navegador, da error.
+        Sale una sola tarjeta, que se llama **microbit-projects-extensions-…**: púlsala. El enlace es solo para MakeCode: si lo abres en el navegador, da error.
 
     3. En la lista de bloques aparece **Hora de internet**. Usa el bloque **hora real**: ya da el número que va en `field1`. En el simulador no tienes que poner nada en hora.
 
