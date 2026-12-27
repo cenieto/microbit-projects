@@ -9,7 +9,6 @@
 - [ ] La pantalla OLED (si la tienes)
 - [ ] El cable USB de la micro:bit, para programarla
 - [ ] Otro cable USB para la IoT:bit
-- [ ] Una pila de botón **CR1220** para el reloj de la IoT:bit (si no la tienes, hay que poner la hora cada vez que se enciende)
 - [ ] Un cargador USB de pared de 5 V
 
 ## Paso 1: monta las placas
@@ -17,41 +16,16 @@
 1. Saca la micro:bit de la placa Keyestudio y pínchala en la **IoT:bit**. Las dos placas usan el mismo conector, así que **no se pueden usar a la vez**.
 2. Conecta el sensor BME280 (y la pantalla OLED, si la tienes) al conector que pone **IIC** en la IoT:bit.
 
-!!! tip "La pila pequeña de la IoT:bit: el reloj"
-
-    La IoT:bit tiene un **reloj** (se llama RTC, *real time clock*) que guarda la hora real. Para que siga contando la hora aunque la apagues, necesita una **pila de botón CR1220**. La pila no viene con la placa: hay que comprarla y ponerla en su hueco, con el adulto.
-
-    - **Con la pila CR1220:** pones el reloj en hora una vez y la IoT:bit se acuerda de la hora, aunque la desenchufes.
-    - **Sin la pila:** el reloj se olvida de la hora cada vez que se apaga. **Hay que ponerlo en hora cada vez que se enciende.**
-
-    Este reloj es el que usa `field1`, la hora real de cada medida.
-
 ## Paso 2: el programa con wifi
 
 1. En MakeCode, añade las **extensiones** de la IoT:bit (la del wifi) y de la pantalla OLED. Pide al adulto que mire en la página del fabricante cuáles son.
-2. Cambia a **JavaScript** y copia este programa:
+2. Comprueba que sigue estando la extensión **hora-internet**, la de la [etapa 1](etapa-1-simulador.md).
+3. Cambia a **JavaScript**, borra todo lo que haya y copia este programa:
 
 ```typescript
 let simulatedPressureInHectopascals: number = 1013
 let simulatedHumidityInPercent: number = 50
 let simulatedBatteryVoltageInVolts: number = 3.9
-let realTimeNumber: number = 0
-
-function buildUnixTimestampInSeconds(year: number, month: number, day: number, hour: number, minute: number, second: number, hoursAheadOfUtc: number): number {
-    let yearStartingInMarch = year
-    let monthStartingInMarch = month - 3
-    let isJanuaryOrFebruary = month <= 2
-    if (isJanuaryOrFebruary) {
-        yearStartingInMarch = year - 1
-        monthStartingInMarch = month + 9
-    }
-    let eraNumber = Math.idiv(yearStartingInMarch, 400)
-    let yearOfEra = yearStartingInMarch - eraNumber * 400
-    let dayOfYearStartingInMarch = Math.idiv(153 * monthStartingInMarch + 2, 5) + day - 1
-    let dayOfEra = yearOfEra * 365 + Math.idiv(yearOfEra, 4) - Math.idiv(yearOfEra, 100) + dayOfYearStartingInMarch
-    let daysSinceUnixEpoch = eraNumber * 146097 + dayOfEra - 719468
-    return daysSinceUnixEpoch * 86400 + (hour - hoursAheadOfUtc) * 3600 + minute * 60 + second
-}
 
 OLED.init(128, 64)
 ESP8266_IoT.initWIFI(SerialPin.P8, SerialPin.P12, BaudRate.BaudRate115200)
@@ -68,24 +42,37 @@ if (isWifiConnected) {
 ESP8266_IoT.connectThingSpeak()
 
 basic.forever(function () {
-    // Step 4 of the page: replace the zeros with the RTC blocks of the IoT:bit extension
-    realTimeNumber = buildUnixTimestampInSeconds(0, 0, 0, 0, 0, 0, 1)
-    ESP8266_IoT.setData(
-        "TU_CLAVE_DE_ESCRITURA",
-        realTimeNumber,
-        input.temperature(),
-        simulatedPressureInHectopascals,
-        simulatedHumidityInPercent,
-        simulatedBatteryVoltageInVolts
-    )
-    ESP8266_IoT.uploadData()
-    basic.pause(900000)
+    internetTime.setClockFromWifi()
+    let isClockSet: boolean = internetTime.isClockSet()
+    if (isClockSet) {
+        ESP8266_IoT.setData(
+            "TU_CLAVE_DE_ESCRITURA",
+            internetTime.getUnixTimestampInSeconds(),
+            input.temperature(),
+            simulatedPressureInHectopascals,
+            simulatedHumidityInPercent,
+            simulatedBatteryVoltageInVolts
+        )
+        ESP8266_IoT.uploadData()
+        basic.pause(900000)
+    }
 })
 ```
 
-3. Vuelve a **Bloques** y cambia, igual que en la etapa 2, la temperatura y las variables inventadas por los bloques del BME280.
+4. Vuelve a **Bloques** y cambia, igual que en la etapa 2, la temperatura y las variables inventadas de la presión y la humedad por los bloques del **BME280**. La batería se queda como está hasta la etapa 5.
 
-4. **Pon la hora real.** En la extensión de la IoT:bit busca los bloques del **reloj** (RTC): unos para **poner** la fecha y la hora, y otros para **leer** año, mes, día, hora, minuto y segundo. Cambia los seis primeros ceros de `buildUnixTimestampInSeconds` por los bloques que leen la hora. El último número, el `1`, son las horas que va tu hora por delante de UTC: 1 en invierno y 2 en verano. Pon la hora de tu reloj una sola vez en **al iniciar**, descarga el programa, y después quita ese bloque si tienes la pila CR1220 (así no se pone en hora otra vez al encender). Sin la pila, déjalo: se pondrá la hora cada vez que enciendas, así que descarga el programa justo antes de dejarlo trabajando.
+### La hora en esta etapa { #la-hora }
+
+Ya no hay ordenador que le diga la hora, así que la micro:bit se la pregunta a un **servicio de hora**: un ordenador de internet que siempre la sabe. Son dos pasos, y ya están en el programa:
+
+1. **Conectarse al wifi.** Lo hacen los bloques de la extensión de la IoT:bit, con el nombre y la clave de tu wifi.
+2. **Preguntar la hora.** Lo hace un solo bloque de **Hora de internet**: **poner en hora por wifi**. Está dentro de **para siempre**, así que la micro:bit la pregunta antes de cada envío.
+
+**No tienes que hacer nada al encenderla.** Mientras espera, la micro:bit dibuja un **reloj**. Cuando sabe la hora, sale un **✔** y manda las medidas. Si sale una **✖**, no lo ha conseguido y vuelve a intentarlo ella sola.
+
+!!! tip "Si sale una ✖ todo el rato"
+
+    No le llega la hora de internet. Comprueba que el wifi funciona, que el nombre y la clave están bien escritos y que la red es de **2,4 GHz**: la IoT:bit no ve las de 5 GHz.
 
 !!! note "🧑 Con un adulto: las claves"
 
@@ -93,7 +80,7 @@ basic.forever(function () {
 
 !!! info "El orden importa"
 
-    El programa hace las cosas en este orden: **1)** enciende el módulo wifi, **2)** se conecta al wifi de casa, **3)** se conecta a ThingSpeak, y **4)** manda datos para siempre, cada 15 minutos. Si cambias el orden, no funcionará.
+    El programa hace las cosas en este orden: **1)** enciende el módulo wifi, **2)** se conecta al wifi de casa, **3)** se conecta a ThingSpeak, y **4)** para siempre, cada 15 minutos, pregunta la hora y manda los datos. Si cambias el orden, no funcionará.
 
 !!! tip "🏆 Reto: ¿y si no tienes pantalla OLED?"
 
@@ -122,14 +109,14 @@ basic.forever(function () {
 
     Mira el `field1` y compáralo con el timestamp de ahora en [unixtimestamp.com](https://www.unixtimestamp.com/), una web que enseña el timestamp Unix de este momento. Tienen que empezar por **las mismas cifras** y ser parecidos.
 
-    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, la hora de la micro:bit está mal puesta: mira las horas que va por delante de UTC.
+    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. La hora de `field1` está en UTC, igual que la de la web.
 
 ## ¿Lo has conseguido?
 
 - [ ] La pantalla dice `WiFi OK` (o la micro:bit muestra el ✔).
 - [ ] El ensayo de envío directo ha funcionado con el ordenador apagado.
 - [ ] Cada medida cae en su campo de ThingSpeak.
-- [ ] El Field 1 enseña la hora real de la medida y se parece al timestamp de unixtimestamp.com (la comprobación es aproximada). Si no tienes la pila CR1220, has puesto el reloj en hora al encender.
+- [ ] El Field 1 enseña la hora real de la medida y se parece al timestamp de unixtimestamp.com (la comprobación es aproximada).
 - [ ] ThingSpeak recibe un punto cada 15 minutos.
 - [ ] Al día siguiente, en la gráfica no falta ningún punto.
 

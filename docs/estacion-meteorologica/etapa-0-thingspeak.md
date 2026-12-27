@@ -47,6 +47,14 @@ Para subir las medidas hay un programa que se llama **`estacion-thingspeak.exe`*
 
 Vas a inventarte unas medidas y a escribirlas en un archivo. Cada línea lleva cinco datos: la **hora real** a la que se hizo la medida, como un **timestamp Unix**: los segundos que han pasado desde el 1 de enero de 1970 a las 00:00 en UTC (la hora del meridiano de Greenwich). Por ejemplo, `1798101720` es el 24 de diciembre de 2026 a las 08:42:00 UTC, que son las 09:42:00 en Francia o en España en invierno y cuatro medidas (temperatura, presión, humedad y batería). Las medidas se escriben en **JSON**.
 
+### La hora en esta etapa { #la-hora }
+
+Aquí no hay micro:bit, así que la hora la pones **tú, a mano**. En el ejemplo de abajo ya está escrita. Si quieres poner la de ahora:
+
+1. Entra en [unixtimestamp.com](https://www.unixtimestamp.com/) y copia el número que enseña: es el timestamp de este momento.
+2. Ponlo en el `field1` de la primera línea.
+3. En cada línea siguiente, suma **20**: son 20 segundos más.
+
 !!! info "¿Qué es JSON?"
 
     **JSON** es una forma de escribir datos que entienden casi todos los programas del mundo. Cada medida tiene un **nombre** entre comillas, dos puntos `:` y su **valor**. Las medidas se separan con comas `,` y todo va entre llaves `{ }`:

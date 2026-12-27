@@ -1,12 +1,12 @@
 # Etapa 2: tu primer sensor de verdad
 
-Ahora la micro:bit va a medir el aire de verdad con el sensor **BME280**. La micro:bit estará conectada al ordenador por el cable USB, y el programa `estacion-thingspeak.exe` de las etapas anteriores leerá las medidas por el cable y las subirá a ThingSpeak al momento.
+Ahora la micro:bit va a medir el aire de verdad con el sensor **BME280**: mide la **temperatura**, la **presión** y la **humedad**. La micro:bit estará conectada al ordenador por el cable USB, y el programa `estacion-thingspeak.exe` de las etapas anteriores leerá las medidas por el cable y las subirá a ThingSpeak al momento.
 
 ## Qué necesitas
 
 - [ ] La micro:bit V2
 - [ ] La placa de expansión Keyestudio
-- [ ] El sensor BME280
+- [ ] El sensor BME280 (el que tiene cuatro patillas: VIN, GND, SCL y SDA)
 - [ ] 4 cables Dupont hembra-hembra
 - [ ] El cable USB de la micro:bit (uno **de datos**, no solo de carga)
 
@@ -22,41 +22,65 @@ Además, de la etapa 1 necesitas:
     Quita el cable USB antes de conectar nada.
 
 1. Pincha la micro:bit en la placa Keyestudio.
-2. Conecta el sensor con los cuatro cables. Fíjate bien en las letras que hay escritas en el sensor y en la placa:
+2. Busca en la placa el puente **V2** (una pieza pequeña de plástico que une dos patillas) y ponlo en **3V3**. La placa puede dar 3,3 o 5 voltios por el pin V2, y el sensor y la micro:bit trabajan a 3,3.
+3. Busca en la placa el bloque de cuatro pines que pone **IIC**. Sus pines se llaman **G**, **V2**, **19** y **20**.
+4. Une cada patilla del sensor con su pareja de la placa. Mira las letras, no el orden:
 
-    | Patilla del sensor | Patilla de la placa | Para qué sirve |
+    | Patilla del sensor | Pin de la placa (bloque IIC) | Para qué sirve |
     |---|---|---|
-    | **VCC** o **3V** | **3V** | Le da energía |
-    | **GND** | **GND** | El "menos" de la energía |
-    | **SDA** | **P20** | Por aquí viajan los datos |
-    | **SCL** | **P19** | Marca el ritmo, como un metrónomo |
+    | **VIN** | **V2** | Le da energía |
+    | **GND** | **G** | El "menos" de la energía |
+    | **SCL** | **19** | Marca el ritmo, como un metrónomo |
+    | **SDA** | **20** | Por aquí viajan los datos |
 
-!!! tip "Mira las letras de la placa"
+!!! warning "Dos cables que no se pueden cruzar"
 
-    Las letras impresas en la placa se llaman **serigrafía**. Si tu placa Keyestudio pone **SDA** y **SCL** en otro sitio, haz caso a la placa.
+    Si cambias **VIN** y **GND**, el sensor se puede estropear. Si cambias **SCL** y **SDA**, no se rompe nada, pero el sensor no contesta.
 
-3. Pide al adulto que revise los cables antes de enchufar.
+!!! note "🧑 Con un adulto: la revisión"
+
+    Antes de enchufar, el adulto revisa los cuatro cables, uno por uno, y que el puente **V2** está en **3V3**.
+
+!!! info "¿Tu sensor es un BME280 o un BMP280?"
+
+    Se parecen mucho, y muchas placas llevan impresos los dos nombres. El **BME280** mide la **humedad**; el **BMP280** no.
+
+    Lo sabrás cuando lleguen las medidas: **echa el aliento** cerca del sensor. Si la humedad sube y luego baja, es un BME280. Si no se mueve, o siempre sale 0 o 100, seguramente es un BMP280. La temperatura y la presión funcionan igual, pero la humedad la tendrás que inventar, como en la etapa 1.
 
 ## Paso 2: cambia el programa
 
 1. Abre tu proyecto `estacion` en MakeCode.
 2. Pulsa **Extensiones** (está en la lista de bloques, abajo), busca `BME280` y añádela.
-3. Aparecerá una categoría nueva de bloques. En ella hay bloques para leer la **presión** y la **humedad**.
-4. Ahora cambia los números inventados por los de verdad. La línea que escribe la micro:bit **no cambia**: tiene los mismos nombres y el mismo orden que en la etapa 1, para que cada medida caiga en el mismo campo de ThingSpeak. Eso incluye la hora real de `field1`. Recuerda que **la micro:bit se olvida de la hora cuando se apaga**: cada vez que la enciendas, descarga el programa para ponerla en hora.
-    - Donde ponía la variable de **presión**, pon el bloque de presión del BME280.
-    - Donde ponía la variable de **humedad**, pon el bloque de humedad del BME280.
-    - Si la extensión tiene bloque de temperatura, úsalo también: es más preciso que el termómetro de la micro:bit.
-    - La **batería** se queda en `3.9` de momento. La medirás de verdad en la etapa 5.
+3. Aparece una categoría nueva, **BME280**. Tiene tres bloques que necesitas: **temperature** (temperatura), **pressure** (presión) y **humidity** (humedad).
+4. Ahora cambia los números inventados por los de verdad. La línea que escribe la micro:bit **no cambia**: tiene los mismos nombres y el mismo orden que en la etapa 1, para que cada medida caiga en el mismo campo de ThingSpeak.
+    - **Temperatura:** donde ponía **temperatura (°C)** de la micro:bit, pon **temperature** y elige **C** (grados centígrados).
+    - **Presión:** donde ponía la variable, pon **pressure** y elige **hPa** (hectopascales). Si dejas **Pa**, saldrá un número cien veces más grande: `101300` en lugar de `1013`.
+    - **Humedad:** donde ponía la variable, pon **humidity**. Ya es un tanto por ciento.
+    - **Batería:** se queda en `3.9` de momento. La medirás de verdad en la etapa 5.
+    - **Hora:** deja el bloque **hora real** donde está y añade **poner en hora por el cable USB**. Lo explica [el apartado de abajo](#la-hora).
 5. Deja la pausa en **20 segundos** para las pruebas. Cuando todo funcione, cámbiala a **15 minutos**, que son `900000` milisegundos.
 
-!!! tip "Si no encuentras un bloque"
+??? tip "¿No te sale? El programa entero"
 
-    Cada extensión llama a sus bloques de una forma un poco distinta. Busca en su categoría los que digan *pressure* (presión) y *humidity* (humedad).
+    Inténtalo tú primero. Si te atascas, compáralo con el de las [soluciones](soluciones.md#etapa-2).
+
+### La hora en esta etapa { #la-hora }
+
+La micro:bit de verdad **no sabe qué hora es** cuando la enciendes. Alguien se lo tiene que decir. En esta etapa está unida al ordenador por el cable USB, así que se lo pregunta a él:
+
+1. Abre **Hora de internet** en la lista de bloques.
+2. Arrastra **poner en hora por el cable USB** dentro de **al iniciar**.
+3. Deja el bloque **hora real** donde estaba, detrás de `"field1":`.
+
+El ordenador solo contesta si el programa `estacion-thingspeak.exe` está enviando. En las etapas siguientes, sin ordenador, la micro:bit le preguntará la hora a **internet**.
+
+**¿No tienes Hora de internet?** Añade la extensión como en la [etapa 1](etapa-1-simulador.md#la-hora).
 
 ## Paso 3: pasa el programa a la micro:bit
 
 1. Conecta la micro:bit al ordenador con el cable USB.
 2. En MakeCode pulsa **Descargar**. La micro:bit parpadeará un poco mientras recibe el programa.
+3. En las luces aparece el dibujo de un **reloj**. ¡Va bien! La micro:bit está esperando a que le digan la hora. Lo harás en el paso 5.
 
 ## Paso 4: busca el puerto de la micro:bit
 
@@ -106,14 +130,32 @@ Ahora el programa no lee un archivo, sino **el cable**: cada vez que la micro:bi
 2. Abre tu carpeta `estacion` y haz doble clic en `estacion-thingspeak.exe`.
 3. Rellena el **número del canal**, la **clave de escritura** y deja los campos como vienen, igual que en la [etapa 0](etapa-0-thingspeak.md#paso-4-envia-las-medidas-a-thingspeak).
 4. Abre la pestaña **USB**. En **Puerto de la micro:bit**, pulsa **Buscar puertos**: debería salir `COM3 (micro:bit)`, con el número que apuntaste en el paso 4.
-5. Pulsa **Empezar a enviar**. Cada segundo, el programa mira el cable, **coge todo lo que ha llegado y se queda solo con la última línea**. Si no ha llegado nada, no envía nada. Cada vez que sube una medida, escribe:
+5. Pulsa **Empezar a enviar**. Lo primero que hace el programa es **decirle la hora a la micro:bit** por el cable. El dibujo del reloj cambia a un **✔**: ¡ya está en hora!
+6. Ahora empiezan los envíos. Cada segundo, el programa mira el cable, **coge todo lo que ha llegado y se queda solo con la última línea**. Si no ha llegado nada, no envía nada. Cada vez que sube una medida, escribe:
 
     ```
-    Entrada 1 subida: field1=1798101720, field2=22.5, field3=1013, field4=48, field5=3.9 (HTTPS 200; este mensaje ha gastado ...)
+    Entrada 1 subida: field1=1798101720, field2=22, field3=1013, field4=50, field5=3.9 (HTTPS 200; este mensaje ha gastado ...)
     ```
 
     Y debajo, cuánto gasta cada mensaje, la **media**, el **total** y lo que gastarías **al día** a ese ritmo.
-6. Para pararlo, pulsa **Parar**.
+7. Para pararlo, pulsa **Parar**.
+
+### Cada vez que enciendas la micro:bit, ponla en hora
+
+Si desenchufas la micro:bit o pulsas su botón de reinicio, se le olvida la hora. Al encenderla otra vez:
+
+1. **Enchúfala** al ordenador. Sale el dibujo del **reloj**.
+2. Comprueba que **MakeCode está cerrado**.
+3. En la pestaña **USB** del programa, pulsa **Empezar a enviar**. Si ya estaba enviando, no toques nada: le dice la hora él solo.
+4. Espera al **✔**. Hasta entonces, la micro:bit no manda ninguna medida, así que nunca llegará una con la hora mal.
+
+!!! tip "Si el reloj no se va"
+
+    La micro:bit no ha recibido la hora. Mira estas tres cosas:
+
+    - Necesitas la versión **0.1.3** del programa o una más nueva: las anteriores no dicen la hora. [Descárgalo otra vez](https://github.com/cenieto/microbit-projects-tools/releases/latest) y cambia el de tu carpeta `estacion`.
+    - MakeCode tiene que estar cerrado.
+    - El puerto tiene que ser el de la micro:bit: pulsa **Parar**, **Buscar puertos** y **Empezar a enviar**.
 
 !!! note "🧑 Con un adulto: la prueba de un día"
 
@@ -135,14 +177,14 @@ Ahora el programa no lee un archivo, sino **el cable**: cada vez que la micro:bi
 
     Mira el `field1` y compáralo con el timestamp de ahora en [unixtimestamp.com](https://www.unixtimestamp.com/), una web que enseña el timestamp Unix de este momento. Tienen que empezar por **las mismas cifras** y ser parecidos.
 
-    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, la hora de la micro:bit está mal puesta: mira las horas que va por delante de UTC.
+    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, mira el reloj de tu ordenador: la micro:bit copia su hora. Si `field1` es `0`, falta el bloque **poner en hora por el cable USB** en **al iniciar**.
 
 ## ¿Lo has conseguido?
 
 - [ ] En la ventana sale `Entrada 1 subida`, luego `Entrada 2 subida`...
 - [ ] En ThingSpeak, cada gráfica del canal recibe un punto nuevo.
-- [ ] En Grafana, al pulsar **Refresh**, aparecen tus medidas.
-- [ ] Sopla con cuidado cerca del sensor: la humedad debería subir un poco.
+- [ ] Pon un dedo encima del sensor, sin apretar, durante medio minuto: la temperatura debería subir un poco.
+- [ ] Al enchufar la micro:bit sale el reloj, y al pulsar **Empezar a enviar** sale el ✔.
 - [ ] Cada medida cae en su campo.
 - [ ] El Field 1 se parece al timestamp de unixtimestamp.com (sabes que la comprobación es aproximada).
 - [ ] Has apuntado en la ficha los consumos de 30 días, para un mensaje al minuto y uno a la hora.

@@ -12,7 +12,7 @@ Las soluciones del reto 1 están en **bloques**: constrúyelas tú en MakeCode, 
 
 Vuelve al [reto 1, en la etapa 1](etapa-1-simulador.md).
 
-En los bloques, `horaReal` sale con un número fijo (un timestamp Unix) para poder dibujarlos. En tu programa es la hora real: se calcula con `timeanddate` y `buildUnixTimestampInSeconds`, como en el recuadro *La hora real* de la etapa 1.
+En los bloques, `horaReal` sale con un número fijo (un timestamp Unix) para poder dibujarlos. En tu programa, pon en su lugar el bloque **hora real** de la extensión, como se explica en [la hora en la etapa 1](etapa-1-simulador.md#la-hora).
 
 ??? success "Solución A: la presión la controlas tú con los botones"
 
@@ -56,6 +56,31 @@ En los bloques, `horaReal` sale con un número fijo (un timestamp Unix) para pod
 
     - Junta las dos soluciones: que la presión cambie al azar, pero que con los botones puedas provocar una **tormenta** (la presión baja mucho de golpe).
     - En la naturaleza, cuando la temperatura sube, la humedad suele bajar. ¿Sabrías hacer que tu humedad inventada dependa de la temperatura?
+
+## Etapa 2: el programa con el sensor { #etapa-2 }
+
+Vuelve a la [etapa 2, paso 2](etapa-2-sensor.md#paso-2-cambia-el-programa).
+
+??? success "El programa entero"
+
+    Necesita las extensiones **BME280** y **hora-internet**.
+
+    ```typescript
+    // La batería se mide en la etapa 5: de momento, este número es inventado.
+    let simulatedBatteryVoltageInVolts: number = 3.9
+
+    // Dibuja un reloj y espera a que el ordenador diga la hora por el cable USB.
+    internetTime.setClockFromComputer()
+
+    basic.forever(function () {
+        let timestampInSeconds: number = internetTime.getUnixTimestampInSeconds()
+        let temperatureInCelsius: number = BME280.temperature(BME280_T.T_C)
+        let pressureInHectopascals: number = BME280.pressure(BME280_P.hPa)
+        let humidityInPercent: number = BME280.humidity()
+        serial.writeLine("{\"field1\":" + timestampInSeconds + ",\"field2\":" + temperatureInCelsius + ",\"field3\":" + pressureInHectopascals + ",\"field4\":" + humidityInPercent + ",\"field5\":" + simulatedBatteryVoltageInVolts + "}")
+        basic.pause(20000)
+    })
+    ```
 
 ## Reto 2: sin pantalla OLED { #reto-2 }
 

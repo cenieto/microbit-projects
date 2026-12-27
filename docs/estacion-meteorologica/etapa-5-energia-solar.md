@@ -33,6 +33,14 @@ El **gestor solar** es el cerebro de la energía: decide cuándo cargar las bate
 
     El gestor tiene un interruptor llamado **MPPT**. Se pone en el valor más parecido a la tensión del adaptador (o del panel, cuando se use).
 
+### La hora en esta etapa { #la-hora }
+
+Funciona igual que en la [etapa 4](etapa-4-red-movil.md#la-hora): el módem se la pregunta a internet antes de cada envío. No hay que cambiar nada.
+
+Aquí es más importante que nunca, porque no estarás delante. Si una semana nublada deja la estación **sin batería**, se apagará y se le olvidará la hora. Cuando vuelva el sol y se encienda, la preguntará ella sola.
+
+🧒 **Tú**: compruébalo en casa. Apaga la estación, espera un minuto y enciéndela otra vez. El primer punto que llegue a ThingSpeak tiene que tener la hora bien en **Field 1**.
+
 ## Paso 2: mide la batería
 
 Para saber si a la estación le queda energía, la micro:bit medirá la batería.

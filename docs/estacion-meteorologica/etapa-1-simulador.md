@@ -41,38 +41,26 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
 
     Fíjate en que los nombres son `field1`, `field2`... hasta `field5`, como los campos de tu canal. La hora (`field1`) la escribe la micro:bit en la línea, como las demás medidas. Y, como en tu archivo de prueba, cada medida va en su propia línea.
 
-!!! info "La hora real: la extensión `timeanddate`"
+### La hora en esta etapa { #la-hora }
 
-    La micro:bit no sabe qué hora es. Hay que decírselo, y la línea lleva esa hora en `field1`. Hazlo así:
+La micro:bit no sabe qué hora es, pero tu ordenador sí. Con esta **extensión** (bloques nuevos que se añaden a MakeCode), el simulador le pregunta la hora al ordenador:
 
-    1. Pulsa **Extensiones**, busca `timeanddate` y añádela.
-    2. En **al iniciar**, pon la fecha y la hora de tu reloj con los bloques **set date** y **set 24 hour time**. Descarga el programa justo después: así la micro:bit arranca con tu hora.
-    3. Dentro de **para siempre**, usa **numeric time**: te da la hora, los minutos, los segundos, el mes, el día y el año.
-    4. Con esos seis números, la función `buildUnixTimestampInSeconds` calcula el timestamp Unix, el que va en `field1`. Le dices cuántas horas va tu hora por delante de UTC (`hoursAheadOfUtc`): **1** en invierno y **2** en verano en España o Francia.
+1. Pulsa **Extensiones**, al final de la lista de bloques.
+2. Pega este enlace **entero** en el buscador y pulsa ++enter++. Si escribes solo el nombre, no la encuentra:
 
-    ```typescript
-    function buildUnixTimestampInSeconds(year: number, month: number, day: number, hour: number, minute: number, second: number, hoursAheadOfUtc: number): number {
-        let yearStartingInMarch = year
-        let monthStartingInMarch = month - 3
-        let isJanuaryOrFebruary = month <= 2
-        if (isJanuaryOrFebruary) {
-            yearStartingInMarch = year - 1
-            monthStartingInMarch = month + 9
-        }
-        let eraNumber = Math.idiv(yearStartingInMarch, 400)
-        let yearOfEra = yearStartingInMarch - eraNumber * 400
-        let dayOfYearStartingInMarch = Math.idiv(153 * monthStartingInMarch + 2, 5) + day - 1
-        let dayOfEra = yearOfEra * 365 + Math.idiv(yearOfEra, 4) - Math.idiv(yearOfEra, 100) + dayOfYearStartingInMarch
-        let daysSinceUnixEpoch = eraNumber * 146097 + dayOfEra - 719468
-        return daysSinceUnixEpoch * 86400 + (hour - hoursAheadOfUtc) * 3600 + minute * 60 + second
-    }
+    ```text
+    https://github.com/cenieto/microbit-projects-extensions/hora-internet
     ```
 
-    En las pistas y en las soluciones, la hora ya hecha se llama `horaReal`.
+    Sale una sola tarjeta, que se llama **microbit-projects-extensions-…**: púlsala. El enlace es solo para MakeCode: si lo abres en el navegador, da error.
 
-    !!! warning "Cada vez que enciendes, hay que poner la hora"
+3. En la lista de bloques aparece **Hora de internet**. Usa el bloque **hora real**: ya da el número que va en `field1`. En el simulador no tienes que poner nada en hora.
 
-        La micro:bit se olvida de la hora cuando se apaga. **Cada vez que la enciendas, tienes que poner el reloj en hora otra vez**, descargando el programa de nuevo. Las micro:bit con una pila de reloj no se olvidan: la tendrás en la [etapa 3](etapa-3-wifi.md).
+En las pistas y en las soluciones, donde pone `horaReal`, pon tú ese bloque.
+
+Los bloques **poner en hora** son para la micro:bit de verdad. Los usarás desde la [etapa 2](etapa-2-sensor.md#la-hora).
+
+### Ahora te toca a ti
 
 No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y busca tu manera.
 
@@ -81,7 +69,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
     - Para escribir por el puerto serie: **Avanzado → Serie → serie escribir línea**.
     - Para pegar textos y números en una sola línea: **Avanzado → Texto → unir**. Pulsa el **+** del bloque para añadir más trozos.
     - Las llaves, las comillas, los dos puntos y las comas son **texto**: escríbelos dentro de los bloques de texto del **unir**, junto a los nombres. Por ejemplo, el primer trozo es `{"field1":` y el segundo es la hora.
-    - Para la hora: mira el recuadro de arriba, *La hora real*. Aquí la llamamos `horaReal`.
+    - Para la hora: **Hora de internet → hora real**, de la extensión que acabas de añadir. Aquí la llamamos `horaReal`.
     - Para la temperatura: **Entrada → temperatura (°C)**.
     - Para esperar: **Básico → pausa (ms)**. Recuerda que 1 segundo son 1000 milisegundos.
 
@@ -128,7 +116,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
 
     Mira el `field1` y compáralo con el timestamp de ahora en [unixtimestamp.com](https://www.unixtimestamp.com/), una web que enseña el timestamp Unix de este momento. Tienen que empezar por **las mismas cifras** y ser parecidos.
 
-    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, la hora de la micro:bit está mal puesta: mira las horas que va por delante de UTC.
+    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, mira el reloj de tu ordenador: puede que esté mal puesto.
 
 ### ¿Funciona el simulador?
 
@@ -142,15 +130,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
 
     Esa línea es el **idioma** que usa la micro:bit para hablar con el programa del ordenador. Si te falta unas comillas, una coma o una llave, o cambias un nombre, el programa no la entenderá.
 
-## Paso 4: prepara el panel de Grafana
-
-Tu canal de ThingSpeak ya está listo desde la [etapa 0](etapa-0-thingspeak.md). Ahora falta **Grafana**, la web que convierte las medidas en gráficas bonitas para el móvil.
-
-!!! note "🧑 Con un adulto"
-
-    El adulto prepara el panel de **Grafana Cloud**. Cada gráfica lee las medidas del canal y elige su campo: la temperatura del campo 2, la presión del 3 y la humedad del 4.
-
-## Paso 5: guarda las medidas en un archivo
+## Paso 4: guarda las medidas en un archivo
 
 1. Vuelve a poner en marcha el simulador y abre la consola.
 2. Deja que escriba unas **10 líneas**. Tardará unos 3 minutos. Mientras tanto, mueve el termómetro (y pulsa los botones, si tu programa los usa): así, luego, las gráficas tendrán subidas y bajadas.
@@ -161,7 +141,7 @@ Tu canal de ThingSpeak ya está listo desde la [etapa 0](etapa-0-thingspeak.md).
 
     Selecciona con el ratón todas las líneas de la consola, cópialas (++ctrl+c++), pégalas en el **Bloc de notas** (++ctrl+v++), pulsa **Intro** al final de la última línea y guarda el archivo como `datos.txt` en la carpeta `estacion`.
 
-## Paso 6: envía las medidas a ThingSpeak
+## Paso 5: envía las medidas a ThingSpeak
 
 El simulador no puede llegar a internet. Para subir sus medidas usarás el cartero de la etapa 0: el programa **`estacion-thingspeak.exe`**.
 
@@ -194,7 +174,7 @@ El simulador no puede llegar a internet. Para subir sus medidas usarás el carte
 
     Si te dice que **la última línea no está terminada**, pulsa **Intro** al final de esa línea y guarda el archivo.
 
-## Paso 7: apunta cuántos datos gastas
+## Paso 6: apunta cuántos datos gastas
 
 Igual que en la etapa 0, el programa ha escrito el resumen de lo que han gastado los envíos. Apúntalo en la columna de la **etapa 1** de la [ficha de diseño](ficha-de-diseno.md), y comprueba que cada medida ha caído en su campo.
 
@@ -206,5 +186,4 @@ Igual que en la etapa 0, el programa ha escrito el resumen de lo que han gastado
 - [ ] Tienes el archivo de datos en la carpeta `estacion`.
 - [ ] El programa ha escrito `Entrada ... subida` por cada línea.
 - [ ] En ThingSpeak, las gráficas del canal tienen tus puntos. ¿Ves cómo suben y bajan tus medidas inventadas?
-- [ ] En Grafana, al pulsar **Refresh**, aparecen tus medidas.
 - [ ] Has apuntado en la ficha de diseño el consumo de datos de la etapa 1.
