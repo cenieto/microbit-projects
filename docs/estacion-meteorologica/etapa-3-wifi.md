@@ -4,7 +4,7 @@
 
 ## Qué necesitas
 
-- [ ] La micro:bit V2 y el sensor BME280
+- [ ] La micro:bit V2 y el sensor BMP280
 - [ ] La placa wifi **IoT:bit**
 - [ ] La pantalla OLED (si la tienes)
 - [ ] El cable USB de la micro:bit, para programarla
@@ -15,7 +15,7 @@
 ## Paso 1: monta las placas
 
 1. Saca la micro:bit de la placa Keyestudio y pínchala en la **IoT:bit**. Las dos placas usan el mismo conector, así que **no se pueden usar a la vez**.
-2. Conecta el sensor BME280 (y la pantalla OLED, si la tienes) al conector que pone **IIC** en la IoT:bit.
+2. Conecta el sensor BMP280 (y la pantalla OLED, si la tienes) al conector que pone **IIC** en la IoT:bit.
 
 !!! tip "La pila pequeña de la IoT:bit: el reloj"
 
@@ -83,7 +83,7 @@ basic.forever(function () {
 })
 ```
 
-3. Vuelve a **Bloques** y cambia, igual que en la etapa 2, la temperatura y las variables inventadas por los bloques del BME280.
+3. Vuelve a **Bloques** y cambia, igual que en la etapa 2, la temperatura y las variables inventadas por los bloques del BMP280 (la humedad se queda como está: ese sensor no la mide).
 
 4. **Pon la hora real.** En la extensión de la IoT:bit busca los bloques del **reloj** (RTC): unos para **poner** la fecha y la hora, y otros para **leer** año, mes, día, hora, minuto y segundo. Cambia los seis primeros ceros de `buildUnixTimestampInSeconds` por los bloques que leen la hora. El último número, el `1`, son las horas que va tu hora por delante de UTC: 1 en invierno y 2 en verano. Pon la hora de tu reloj una sola vez en **al iniciar**, descarga el programa, y después quita ese bloque si tienes la pila CR1220 (así no se pone en hora otra vez al encender). Sin la pila, déjalo: se pondrá la hora cada vez que enciendas, así que descarga el programa justo antes de dejarlo trabajando.
 

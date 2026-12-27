@@ -58,7 +58,7 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
 
     En las pistas y en las soluciones, donde pone `horaReal`, pon tú ese bloque.
 
-    **Solo funciona en el simulador.** Una micro:bit de verdad no puede mirar el reloj del ordenador: en la [etapa 2](etapa-2-sensor.md) aprenderás a ponerla en hora.
+    Una micro:bit de verdad no puede mirar el reloj del ordenador. En la [etapa 2](etapa-2-sensor.md) usarás el mismo bloque, y el ordenador le dirá la hora por el cable USB.
 
 No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y busca tu manera.
 
