@@ -70,8 +70,8 @@ Por ejemplo:
 Estoy construyendo esta estación meteorológica con una micro:bit:
 https://cenieto.github.io/microbit-projects/estacion-meteorologica/etapa-3-wifi/
 
-Estoy en la etapa 3, paso 3. Esperaba que la pantalla dijera "WiFi OK",
-pero dice "WiFi FALLO". ¿Qué puedo revisar?
+Estoy en la etapa 3, paso 3. Esperaba que saliera un ✔ en las luces de la
+micro:bit, pero sale una ✖. ¿Qué puedo revisar?
 ```
 
 !!! tip "Si la IA no puede abrir el enlace"
