@@ -29,7 +29,7 @@
 ## Paso 2: el programa con wifi
 
 1. En MakeCode, añade las **extensiones** de la IoT:bit (la del wifi) y de la pantalla OLED. Pide al adulto que mire en la página del fabricante cuáles son.
-2. Cambia a **JavaScript** y copia este programa:
+2. Cambia a **JavaScript**, borra todo lo que haya y copia este programa. No lleva el bloque **poner en hora el reloj** de la etapa 2: sin el cable del ordenador se quedaría esperando. Aquí la hora sale del reloj de la IoT:bit.
 
 ```typescript
 let simulatedPressureInHectopascals: number = 1013

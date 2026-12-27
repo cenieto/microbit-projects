@@ -53,36 +53,28 @@ Además, de la etapa 1 necesitas:
 4. Ahora cambia los números inventados por los de verdad. La línea que escribe la micro:bit **no cambia**: tiene los mismos nombres y el mismo orden que en la etapa 1, para que cada medida caiga en el mismo campo de ThingSpeak.
     - **Temperatura:** donde ponía **temperatura (°C)** de la micro:bit, pon **get temperature**.
     - **Presión:** donde ponía la variable, pon **get pressure** dividido entre **100**. El sensor la da en pascales (`101300`) y nosotros la queremos en hectopascales (`1013`). Mételo todo en el bloque **redondear**, de **Matemáticas**, para que no salgan decimales.
-    - **Humedad:** el BMP280 no la mide. Deja la variable con su número inventado, y acuérdate de que en Grafana esa gráfica **no es de verdad**.
+    - **Humedad:** el BMP280 no la mide. Deja la variable con su número inventado, y acuérdate de que esa medida **no es de verdad**.
     - **Batería:** se queda en `3.9` de momento. La medirás de verdad en la etapa 5.
-    - **Hora:** deja el bloque **hora real** donde está. Mira el recuadro de abajo.
+    - **Hora:** deja el bloque **hora real** donde está y añade **poner en hora el reloj**. Mira el recuadro de abajo.
 5. Deja la pausa en **20 segundos** para las pruebas. Cuando todo funcione, cámbiala a **15 minutos**, que son `900000` milisegundos.
 
-!!! info "La hora real: el mismo bloque de la etapa 1"
+!!! info "La hora real: ahora la micro:bit usa su propio reloj"
 
-    La micro:bit no tiene reloj, pero ahora está unida al ordenador por el cable USB. Al pulsar **Empezar a enviar**, el programa `estacion-thingspeak.exe` **le dice la hora por el cable**, y el bloque **hora real** la usa. No tienes que poner nada en hora.
+    En el simulador, el bloque **hora real** le preguntaba la hora al ordenador. En la micro:bit de verdad se la pregunta al **reloj de la micro:bit**. Pero ese reloj no tiene pila: cada vez que la enciendes, **no sabe qué hora es** y hay que ponerlo en hora.
 
-    **Si ya tienes el bloque de la etapa 1**, no cambies nada. **Si no lo tienes**, añádelo así:
+    Para eso está el otro bloque de la extensión, **poner en hora el reloj**:
 
-    1. Pulsa **Extensiones**.
-    2. Pega este enlace en el buscador, pulsa ++enter++ y elige **hora-real**:
+    1. Abre **Hora real** en la lista de bloques.
+    2. Arrastra **poner en hora el reloj** dentro de **al iniciar**.
+    3. Deja el bloque **hora real** donde estaba, detrás de `"field1":`.
 
-        ```text
-        https://github.com/cenieto/microbit-projects-extensions/hora-real
-        ```
-
-    3. En la lista de bloques aparece **Hora real**. Arrastra su bloque **hora real** al hueco del número que va detrás de `"field1":`.
-
-    **Tres cosas que tienes que saber:**
-
-    - Al encender, el bloque **espera la hora hasta 15 segundos**. Si todavía no has pulsado **Empezar a enviar**, no le llega y vale `0`.
-    - Si desenchufas la micro:bit, **se le olvida la hora**. No pasa nada: el programa se la repite cada 10 segundos mientras está enviando.
-    - Necesitas la versión **0.1.3** del programa o una más nueva. Si tienes una anterior, [descárgalo otra vez](https://github.com/cenieto/microbit-projects-tools/releases/latest).
+    **¿No encuentras el bloque?** Tienes una versión antigua de la extensión. Bórrala, y añádela otra vez como en la [etapa 1](etapa-1-simulador.md).
 
 ## Paso 3: pasa el programa a la micro:bit
 
 1. Conecta la micro:bit al ordenador con el cable USB.
 2. En MakeCode pulsa **Descargar**. La micro:bit parpadeará un poco mientras recibe el programa.
+3. En las luces aparece el dibujo de un **reloj**. ¡Va bien! La micro:bit está esperando a que le digan la hora. Lo harás en el paso 5.
 
 ## Paso 4: busca el puerto de la micro:bit
 
@@ -132,14 +124,32 @@ Ahora el programa no lee un archivo, sino **el cable**: cada vez que la micro:bi
 2. Abre tu carpeta `estacion` y haz doble clic en `estacion-thingspeak.exe`.
 3. Rellena el **número del canal**, la **clave de escritura** y deja los campos como vienen, igual que en la [etapa 0](etapa-0-thingspeak.md#paso-4-envia-las-medidas-a-thingspeak).
 4. Abre la pestaña **USB**. En **Puerto de la micro:bit**, pulsa **Buscar puertos**: debería salir `COM3 (micro:bit)`, con el número que apuntaste en el paso 4.
-5. Pulsa **Empezar a enviar**. Cada segundo, el programa mira el cable, **coge todo lo que ha llegado y se queda solo con la última línea**. Si no ha llegado nada, no envía nada. Cada vez que sube una medida, escribe:
+5. Pulsa **Empezar a enviar**. Lo primero que hace el programa es **decirle la hora a la micro:bit** por el cable. El dibujo del reloj cambia a un **✔**: ¡ya está en hora!
+6. Ahora empiezan los envíos. Cada segundo, el programa mira el cable, **coge todo lo que ha llegado y se queda solo con la última línea**. Si no ha llegado nada, no envía nada. Cada vez que sube una medida, escribe:
 
     ```
     Entrada 1 subida: field1=1798101720, field2=22, field3=1013, field4=50, field5=3.9 (HTTPS 200; este mensaje ha gastado ...)
     ```
 
     Y debajo, cuánto gasta cada mensaje, la **media**, el **total** y lo que gastarías **al día** a ese ritmo.
-6. Para pararlo, pulsa **Parar**.
+7. Para pararlo, pulsa **Parar**.
+
+### Cada vez que enciendas la micro:bit, ponla en hora
+
+Si desenchufas la micro:bit o pulsas su botón de reinicio, se le olvida la hora. Al encenderla otra vez:
+
+1. **Enchúfala** al ordenador. Sale el dibujo del **reloj**.
+2. Comprueba que **MakeCode está cerrado**.
+3. En la pestaña **USB** del programa, pulsa **Empezar a enviar**. Si ya estaba enviando, no toques nada: le dice la hora él solo.
+4. Espera al **✔**. Hasta entonces, la micro:bit no manda ninguna medida, así que nunca llegará una con la hora mal.
+
+!!! tip "Si el reloj no se va"
+
+    La micro:bit no ha recibido la hora. Mira estas tres cosas:
+
+    - Necesitas la versión **0.1.3** del programa o una más nueva: las anteriores no dicen la hora. [Descárgalo otra vez](https://github.com/cenieto/microbit-projects-tools/releases/latest) y cambia el de tu carpeta `estacion`.
+    - MakeCode tiene que estar cerrado.
+    - El puerto tiene que ser el de la micro:bit: pulsa **Parar**, **Buscar puertos** y **Empezar a enviar**.
 
 !!! note "🧑 Con un adulto: la prueba de un día"
 
@@ -161,14 +171,14 @@ Ahora el programa no lee un archivo, sino **el cable**: cada vez que la micro:bi
 
     Mira el `field1` y compáralo con el timestamp de ahora en [unixtimestamp.com](https://www.unixtimestamp.com/), una web que enseña el timestamp Unix de este momento. Tienen que empezar por **las mismas cifras** y ser parecidos.
 
-    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, mira el reloj de tu ordenador. Si `field1` es `0`, a la micro:bit no le ha llegado la hora: comprueba que tienes la extensión **hora-real** y la última versión del programa, pulsa **Parar** y vuelve a pulsar **Empezar a enviar**.
+    **Es una comprobación aproximada.** El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. Si es de horas, mira el reloj de tu ordenador: la micro:bit copia su hora. Si `field1` es `0`, falta el bloque **poner en hora el reloj** en **al iniciar**.
 
 ## ¿Lo has conseguido?
 
 - [ ] En la ventana sale `Entrada 1 subida`, luego `Entrada 2 subida`...
 - [ ] En ThingSpeak, cada gráfica del canal recibe un punto nuevo.
-- [ ] En Grafana, al pulsar **Refresh**, aparecen tus medidas.
 - [ ] Pon un dedo encima del sensor, sin apretar, durante medio minuto: la temperatura debería subir un poco.
+- [ ] Al enchufar la micro:bit sale el reloj, y al pulsar **Empezar a enviar** sale el ✔.
 - [ ] Cada medida cae en su campo.
 - [ ] El Field 1 se parece al timestamp de unixtimestamp.com (sabes que la comprobación es aproximada).
 - [ ] Has apuntado en la ficha los consumos de 30 días, para un mensaje al minuto y uno a la hora.

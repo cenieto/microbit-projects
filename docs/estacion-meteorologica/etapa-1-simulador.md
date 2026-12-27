@@ -54,11 +54,11 @@ Tienes que programar una micro:bit que se comporte como una estación meteoroló
 
         Este enlace es solo para MakeCode: si lo abres en el navegador, da error.
 
-    3. En la lista de bloques aparece **Hora real**. Dentro hay un solo bloque, también llamado **hora real**: ya da el número que va en `field1`. ¡No tienes que poner nada en hora!
+    3. En la lista de bloques aparece **Hora real**. Usa el bloque **hora real**: ya da el número que va en `field1`. En el simulador no tienes que poner nada en hora.
 
     En las pistas y en las soluciones, donde pone `horaReal`, pon tú ese bloque.
 
-    Una micro:bit de verdad no puede mirar el reloj del ordenador. En la [etapa 2](etapa-2-sensor.md) usarás el mismo bloque, y el ordenador le dirá la hora por el cable USB.
+    El otro bloque, **poner en hora el reloj**, es para la micro:bit de verdad. Lo usarás en la [etapa 2](etapa-2-sensor.md).
 
 No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y busca tu manera.
 
@@ -128,15 +128,7 @@ No hay una única forma de hacerlo. Piensa cómo cambia el tiempo de verdad y bu
 
     Esa línea es el **idioma** que usa la micro:bit para hablar con el programa del ordenador. Si te falta unas comillas, una coma o una llave, o cambias un nombre, el programa no la entenderá.
 
-## Paso 4: prepara el panel de Grafana
-
-Tu canal de ThingSpeak ya está listo desde la [etapa 0](etapa-0-thingspeak.md). Ahora falta **Grafana**, la web que convierte las medidas en gráficas bonitas para el móvil.
-
-!!! note "🧑 Con un adulto"
-
-    El adulto prepara el panel de **Grafana Cloud**. Cada gráfica lee las medidas del canal y elige su campo: la temperatura del campo 2, la presión del 3 y la humedad del 4.
-
-## Paso 5: guarda las medidas en un archivo
+## Paso 4: guarda las medidas en un archivo
 
 1. Vuelve a poner en marcha el simulador y abre la consola.
 2. Deja que escriba unas **10 líneas**. Tardará unos 3 minutos. Mientras tanto, mueve el termómetro (y pulsa los botones, si tu programa los usa): así, luego, las gráficas tendrán subidas y bajadas.
@@ -147,7 +139,7 @@ Tu canal de ThingSpeak ya está listo desde la [etapa 0](etapa-0-thingspeak.md).
 
     Selecciona con el ratón todas las líneas de la consola, cópialas (++ctrl+c++), pégalas en el **Bloc de notas** (++ctrl+v++), pulsa **Intro** al final de la última línea y guarda el archivo como `datos.txt` en la carpeta `estacion`.
 
-## Paso 6: envía las medidas a ThingSpeak
+## Paso 5: envía las medidas a ThingSpeak
 
 El simulador no puede llegar a internet. Para subir sus medidas usarás el cartero de la etapa 0: el programa **`estacion-thingspeak.exe`**.
 
@@ -180,7 +172,7 @@ El simulador no puede llegar a internet. Para subir sus medidas usarás el carte
 
     Si te dice que **la última línea no está terminada**, pulsa **Intro** al final de esa línea y guarda el archivo.
 
-## Paso 7: apunta cuántos datos gastas
+## Paso 6: apunta cuántos datos gastas
 
 Igual que en la etapa 0, el programa ha escrito el resumen de lo que han gastado los envíos. Apúntalo en la columna de la **etapa 1** de la [ficha de diseño](ficha-de-diseno.md), y comprueba que cada medida ha caído en su campo.
 
@@ -192,5 +184,4 @@ Igual que en la etapa 0, el programa ha escrito el resumen de lo que han gastado
 - [ ] Tienes el archivo de datos en la carpeta `estacion`.
 - [ ] El programa ha escrito `Entrada ... subida` por cada línea.
 - [ ] En ThingSpeak, las gráficas del canal tienen tus puntos. ¿Ves cómo suben y bajan tus medidas inventadas?
-- [ ] En Grafana, al pulsar **Refresh**, aparecen tus medidas.
 - [ ] Has apuntado en la ficha de diseño el consumo de datos de la etapa 1.
