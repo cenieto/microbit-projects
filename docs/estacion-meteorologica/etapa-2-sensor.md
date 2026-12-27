@@ -55,20 +55,20 @@ Además, de la etapa 1 necesitas:
     - **Presión:** donde ponía la variable, pon **get pressure** dividido entre **100**. El sensor la da en pascales (`101300`) y nosotros la queremos en hectopascales (`1013`). Mételo todo en el bloque **redondear**, de **Matemáticas**, para que no salgan decimales.
     - **Humedad:** el BMP280 no la mide. Deja la variable con su número inventado, y acuérdate de que esa medida **no es de verdad**.
     - **Batería:** se queda en `3.9` de momento. La medirás de verdad en la etapa 5.
-    - **Hora:** deja el bloque **hora real** donde está y añade **poner en hora por el cable USB**. Mira el recuadro de abajo.
+    - **Hora:** deja el bloque **hora real** donde está y añade **poner en hora por el cable USB**. Lo explica [el apartado de abajo](#la-hora).
 5. Deja la pausa en **20 segundos** para las pruebas. Cuando todo funcione, cámbiala a **15 minutos**, que son `900000` milisegundos.
 
-!!! info "La hora real: la micro:bit se la pregunta al ordenador"
+### La hora en esta etapa { #la-hora }
 
-    La micro:bit de verdad **no sabe qué hora es** cuando la enciendes. Alguien se lo tiene que decir. En esta etapa está unida al ordenador por el cable USB, así que se lo pregunta a él:
+La micro:bit de verdad **no sabe qué hora es** cuando la enciendes. Alguien se lo tiene que decir. En esta etapa está unida al ordenador por el cable USB, así que se lo pregunta a él:
 
-    1. Abre **Hora de internet** en la lista de bloques.
-    2. Arrastra **poner en hora por el cable USB** dentro de **al iniciar**.
-    3. Deja el bloque **hora real** donde estaba, detrás de `"field1":`.
+1. Abre **Hora de internet** en la lista de bloques.
+2. Arrastra **poner en hora por el cable USB** dentro de **al iniciar**.
+3. Deja el bloque **hora real** donde estaba, detrás de `"field1":`.
 
-    El ordenador solo contesta si el programa `estacion-thingspeak.exe` está enviando. En las etapas siguientes, sin ordenador, la micro:bit le preguntará la hora a **internet**.
+El ordenador solo contesta si el programa `estacion-thingspeak.exe` está enviando. En las etapas siguientes, sin ordenador, la micro:bit le preguntará la hora a **internet**.
 
-    **¿No tienes Hora de internet?** Añade la extensión como en la [etapa 1](etapa-1-simulador.md).
+**¿No tienes Hora de internet?** Añade la extensión como en la [etapa 1](etapa-1-simulador.md#la-hora).
 
 ## Paso 3: pasa el programa a la micro:bit
 

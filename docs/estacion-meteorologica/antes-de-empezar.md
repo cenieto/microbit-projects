@@ -49,6 +49,21 @@ Vas a construir la estación en cinco etapas, después de una etapa 0 para prepa
 | [4](etapa-4-red-movil.md) | Mandar los datos por la red de móviles | Llegan datos con el wifi apagado |
 | [5](etapa-5-energia-solar.md) | Hacer que funcione con el sol | Aguanta varios días sola en el huerto |
 
+## ¿Quién le dice la hora a la micro:bit?
+
+Cada medida lleva la **hora** a la que se hizo. Pero la micro:bit **no tiene reloj con pila**: cuando la enciendes, no sabe qué hora es y tiene que preguntarla. A quién se la pregunta cambia en cada etapa:
+
+| Etapa | ¿Quién sabe la hora? | ¿Cómo se pone en hora? |
+|---|---|---|
+| [0](etapa-0-thingspeak.md#la-hora) | Tú | Escribes el número a mano |
+| [1](etapa-1-simulador.md#la-hora) | El reloj del ordenador | Sola: el simulador lo mira |
+| [2](etapa-2-sensor.md#la-hora) | El ordenador, por el cable USB | Al pulsar **Empezar a enviar** |
+| [3](etapa-3-wifi.md#la-hora) | Un servicio de internet, por el wifi | Sola, antes de cada envío |
+| [4](etapa-4-red-movil.md#la-hora) | Un servicio de internet, por el módem | Sola, antes de cada envío |
+| [5](etapa-5-energia-solar.md#la-hora) | Lo mismo que en la etapa 4 | Sola, también si se queda sin batería y vuelve a encenderse |
+
+La hora se escribe siempre en **UTC**, la misma para todo el mundo. En España y en Francia, tu reloj va 1 hora por delante en invierno y 2 en verano.
+
 !!! tip "Tu cuaderno de científico"
 
     Ten a mano una libreta. Apunta la fecha, lo que hiciste en cada etapa, lo que falló y cómo lo arreglaste. Los científicos de verdad lo hacen siempre.

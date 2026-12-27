@@ -12,7 +12,7 @@ Las soluciones del reto 1 están en **bloques**: constrúyelas tú en MakeCode, 
 
 Vuelve al [reto 1, en la etapa 1](etapa-1-simulador.md).
 
-En los bloques, `horaReal` sale con un número fijo (un timestamp Unix) para poder dibujarlos. En tu programa, pon en su lugar el bloque **hora real** de la extensión, como en el recuadro *La hora real* de la etapa 1.
+En los bloques, `horaReal` sale con un número fijo (un timestamp Unix) para poder dibujarlos. En tu programa, pon en su lugar el bloque **hora real** de la extensión, como se explica en [la hora en la etapa 1](etapa-1-simulador.md#la-hora).
 
 ??? success "Solución A: la presión la controlas tú con los botones"
 

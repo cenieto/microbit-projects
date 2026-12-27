@@ -73,9 +73,9 @@ function sendAtCommandAndReadReply(atCommandText: string, waitMilliseconds: numb
 }
 ```
 
-### La hora, por el módem
+### La hora en esta etapa { #la-hora }
 
-Aquí tampoco hay wifi para preguntar la hora, así que se le pregunta a internet **con el módem**. La extensión **hora-internet** ya sabe los comandos AT. Va antes de cada envío:
+Aquí no hay wifi, así que la extensión de la IoT:bit ya no sirve para preguntar la hora. Ahora la pregunta a internet la hace el **módem**, y la extensión **hora-internet** se encarga de todo: le manda los comandos AT, entiende la respuesta y pone en hora la micro:bit. Va antes de cada envío:
 
 ```typescript
 basic.forever(function () {
@@ -89,6 +89,8 @@ basic.forever(function () {
 ```
 
 El **APN** es el nombre de la puerta de entrada a internet de tu tarjeta SIM: lo dice la empresa de la tarjeta. Si hay poca señal, la hora puede tardar un par de minutos en llegar.
+
+Mientras espera, la micro:bit dibuja un **reloj**. Si sale un **✔**, ya está en hora. Si sale una **✖**, no lo ha conseguido y vuelve a intentarlo: mirad la señal y que el APN esté bien escrito.
 
 Quita del programa las extensiones y los bloques del wifi: en esta etapa no se usan.
 
