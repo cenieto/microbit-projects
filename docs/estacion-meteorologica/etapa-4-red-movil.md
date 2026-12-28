@@ -14,7 +14,7 @@ En el huerto no hay wifi. La solución es un **módem**: un aparato que se conec
 - [ ] La placa de expansión **Keyestudio** y el sensor BME280, conectados como en la [etapa 2](etapa-2-sensor.md#paso-1-conecta-el-sensor)
 - [ ] El módem **Waveshare SIM7000E** con su antena
 - [ ] Una tarjeta SIM para aparatos IoT
-- [ ] 3 cables Dupont hembra-hembra
+- [ ] 3 cables Dupont hembra-hembra para el módem: uno **verde**, uno **naranja** y uno **negro**
 - [ ] Un condensador de 1000 µF
 - [ ] Un cargador USB de 5 V y 2 A con dos puertos (o dos cargadores)
 - [ ] 2 cables USB: uno para la placa Keyestudio y otro para el módem
@@ -55,13 +55,19 @@ Antes de conectarlo a la micro:bit, vais a hablar con el módem desde el ordenad
 
 1. Saca la micro:bit de la placa wifi y pínchala en la placa **Keyestudio**.
 2. Conecta el sensor BME280 al bloque **IIC**, igual que en la [etapa 2](etapa-2-sensor.md#paso-1-conecta-el-sensor), con el puente **V2** en **3V3**.
-3. Une el módem con la placa Keyestudio con tres cables. Cada pin de la placa tiene una fila de tres patillas: la señal, que lleva el número del pin; la energía, y la **G**:
+3. Une el módem con la placa Keyestudio con tres cables. Cada pin de la placa tiene una fila de tres patillas: la señal, que lleva el número del pin; la energía, y la **G**. Usa **los mismos colores que el dibujo**:
 
-    | Módem | Placa Keyestudio | Para qué sirve |
-    |---|---|---|
-    | **RXD** | Señal del pin **15** | Por aquí el módem **escucha** a la micro:bit |
-    | **TXD** | Señal del pin **14** | Por aquí el módem **contesta** |
-    | **GND** | Una patilla **G** | El "menos" de la energía, que comparten los dos |
+    ![El módem en la placa Keyestudio: RXD con cable verde a la señal del pin 15, TXD con cable naranja a la señal del pin 14 y GND con cable negro a una patilla G](imagenes/etapa-4-modem-keyestudio.svg)
+
+    | Color del cable | Módem | Placa Keyestudio | Para qué sirve |
+    |---|---|---|---|
+    | 🟢 Verde | **RXD** | Señal del pin **15** | Por aquí el módem **escucha** a la micro:bit |
+    | 🟠 Naranja | **TXD** | Señal del pin **14** | Por aquí el módem **contesta** |
+    | ⚫ Negro | **GND** | Una patilla **G** | El "menos" de la energía, que comparten los dos |
+
+!!! danger "GND, solo a la G"
+
+    Si el cable negro va a una patilla de **energía** en lugar de a la **G**, se produce un **cortocircuito**: se pueden romper el módem, la placa y la micro:bit. Comprueba ese cable dos veces antes de enchufar.
 
 !!! note "🧑 Con un adulto: la energía"
 
@@ -69,7 +75,7 @@ Antes de conectarlo a la micro:bit, vais a hablar con el módem desde el ordenad
     - **No conectéis** el pin de 5 V del módem a la placa Keyestudio, ni nada del módem al pin 3V de la micro:bit.
     - El condensador de 1000 µF va entre **5V** y **GND** del módem, pegado a él: le ayuda cuando necesita mucha energía de golpe. Tiene un lado "menos", marcado con una raya: va a **GND**.
     - El módem Waveshare habla a 3,3 V tal como viene de fábrica, igual que la micro:bit. Si es de segunda mano, comprobad en su manual que nadie lo ha cambiado a 5 V.
-    - Revisad los cables antes de enchufar. Y recordad la regla: **la antena, siempre puesta**.
+    - Revisad los cables antes de enchufar, comparando los colores con los dibujos. Los primeros, el **negro** del módem y el **rojo** y el **negro** del sensor. Y recordad la regla: **la antena, siempre puesta**.
 
 ## Paso 4: el programa
 
