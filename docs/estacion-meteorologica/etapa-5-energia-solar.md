@@ -16,6 +16,8 @@ El **gestor solar** es el cerebro de la energía: decide cuándo cargar las bate
 
     Las baterías de litio guardan mucha energía y pueden ser peligrosas si se montan mal. **El adulto las monta la primera vez y vigila la primera carga.** Tú no las toques hasta que el adulto te diga que está todo bien.
 
+    **El + y el − de una batería no se pueden tocar nunca**, ni con un cable ni con una herramienta de metal. Aquí un cortocircuito no solo rompe cosas: puede provocar un incendio.
+
 🎬 ¿Prefieres verlo primero? Busca el vídeo de esta etapa en el [canal de Roby](https://www.youtube.com/@robotica-o7h){ target=_blank }, el robot cartero.
 
 ## Qué necesitas

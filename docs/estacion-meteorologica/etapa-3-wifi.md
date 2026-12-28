@@ -8,6 +8,7 @@
 
 - [ ] La micro:bit V2 y el sensor BME280
 - [ ] La placa wifi **ELECFREAKS IoT:bit** (referencia N8123; la del fabricante es EF03426)
+- [ ] Los 4 cables de la etapa 2: rojo, negro, amarillo y azul
 - [ ] El cable USB de la micro:bit, para programarla
 - [ ] Otro cable USB para la IoT:bit
 - [ ] Un cargador USB de pared de 5 V
@@ -19,7 +20,53 @@
 ## Paso 1: monta las placas
 
 1. Saca la micro:bit de la placa Keyestudio y pínchala en la **IoT:bit**. Las dos placas usan el mismo conector, así que **no se pueden usar a la vez**.
-2. Conecta el sensor BME280 al conector que pone **IIC** en la IoT:bit.
+2. Conecta el sensor, como se explica aquí abajo.
+
+### Conecta el sensor
+
+!!! danger "Con todo desenchufado"
+
+    Quita los cables USB de la micro:bit y de la IoT:bit antes de conectar nada.
+
+En la placa Keyestudio buscabas las letras **IIC**. En la IoT:bit **no lo pone en ningún sitio**: busca estas letras y números, y usa los mismos colores que en los dibujos:
+
+| Color del cable | Patilla del sensor | Pin de la IoT:bit |
+|---|---|---|
+| 🔴 Rojo | **VIN** | **V** |
+| ⚫ Negro | **GND** | **G** |
+| 🟡 Amarillo | **SCL** | **19** |
+| 🔵 Azul | **SDA** | **20** |
+
+Hay **dos sitios** donde hacerlo. Los dos funcionan igual: elige **uno**.
+
+**Opción A: los pines de colores de la derecha.** Es la más fácil, porque sirven los mismos cables hembra-hembra de la etapa 2.
+
+![Opción A: SCL con cable amarillo a la columna 19 de la fila S, SDA con cable azul a la columna 20 de la fila S, VIN con cable rojo a un pin de la fila V y GND con cable negro a un pin de la fila G](imagenes/etapa-3-sensor-iotbit-pines.svg)
+
+- **SCL** y **SDA** van a la fila **amarilla (S)**: SCL en la columna **19** y SDA en la **20**.
+- **VIN** va a cualquier pin de la fila **roja (V)**.
+- **GND** va a cualquier pin de la fila **negra (G)**.
+
+**Opción B: el conector negro del centro.** Tiene agujeros en lugar de pines, así que hacen falta cables **macho-hembra**. Encima de cada columna pone **G**, **V**, **19** y **20**.
+
+![Opción B: en el conector negro del centro, GND con cable negro a la columna G, VIN con cable rojo a la V, SCL con cable amarillo a la 19 y SDA con cable azul a la 20](imagenes/etapa-3-sensor-iotbit-conector.svg)
+
+!!! danger "No pinches el sensor directamente en el conector negro"
+
+    Parece que encaja, pero sus patillas van en otro orden (**VIN, GND**...) y el conector empieza por **G, V**. La energía entraría al revés y el sensor se podría quemar. Usa siempre los cables.
+
+!!! danger "Rojo y negro: el error que rompe cosas"
+
+    Los cables de la **energía** (VIN, rojo) y de **GND** (negro) son los más importantes:
+
+    - **No los cambies de sitio.** Si VIN va a GND y GND a la energía, el sensor se puede quemar al enchufar.
+    - **No dejes que se toquen**, ni los unas entre ellos. Eso se llama **cortocircuito**, y puede romper la placa, la micro:bit o el puerto USB del ordenador.
+
+    Si algo se calienta o huele raro, **desenchufa enseguida** y avisa al adulto.
+
+!!! note "🧑 Con un adulto: la revisión"
+
+    Antes de enchufar, el adulto revisa los cuatro cables, comparando los colores con el dibujo. Empieza por el **rojo** y el **negro**.
 
 ## Paso 2: cambia el programa
 
@@ -108,6 +155,7 @@ Ya no hay ordenador que le diga la hora, así que la micro:bit se la pregunta a 
 1. **Saca la micro:bit de la IoT:bit** y conéctala directamente al ordenador para descargar el programa. Si lo haces con la IoT:bit puesta, puede fallar.
 2. Vuelve a pincharla en la IoT:bit.
 3. Enchufa el cargador de pared al **USB de la IoT:bit**, no al de la micro:bit.
+4. Pon el interruptor de la IoT:bit en **ON**.
 
 ## Paso 4: haz un ensayo de envío directo
 

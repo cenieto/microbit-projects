@@ -9,7 +9,7 @@ Ahora la micro:bit va a medir el aire de verdad con el sensor **BME280**: mide l
 - [ ] La micro:bit V2
 - [ ] La placa de expansión Keyestudio
 - [ ] El sensor BME280 (el que tiene cuatro patillas: VIN, GND, SCL y SDA)
-- [ ] 4 cables Dupont hembra-hembra
+- [ ] 4 cables Dupont hembra-hembra: uno **rojo**, uno **negro**, uno **amarillo** y uno **azul**
 - [ ] El cable USB de la micro:bit (uno **de datos**, no solo de carga)
 
 Además, de la etapa 1 necesitas:
@@ -26,22 +26,31 @@ Además, de la etapa 1 necesitas:
 1. Pincha la micro:bit en la placa Keyestudio.
 2. Busca en la placa el puente **V2** (una pieza pequeña de plástico que une dos patillas) y ponlo en **3V3**. La placa puede dar 3,3 o 5 voltios por el pin V2, y el sensor y la micro:bit trabajan a 3,3.
 3. Busca en la placa el bloque de cuatro pines que pone **IIC**. Sus pines se llaman **G**, **V2**, **19** y **20**.
-4. Une cada patilla del sensor con su pareja de la placa. Mira las letras, no el orden:
+4. Une cada patilla del sensor con su pareja de la placa. Mira las letras, no el orden, y usa **los mismos colores que el dibujo**: así es mucho más fácil comprobarlo.
 
-    | Patilla del sensor | Pin de la placa (bloque IIC) | Para qué sirve |
-    |---|---|---|
-    | **VIN** | **V2** | Le da energía |
-    | **GND** | **G** | El "menos" de la energía |
-    | **SCL** | **19** | Marca el ritmo, como un metrónomo |
-    | **SDA** | **20** | Por aquí viajan los datos |
+    ![El sensor en el bloque IIC de la placa Keyestudio: VIN a V2 con cable rojo, GND a G con cable negro, SCL a 19 con cable amarillo y SDA a 20 con cable azul](imagenes/etapa-2-sensor-keyestudio.svg)
 
-!!! warning "Dos cables que no se pueden cruzar"
+    | Color del cable | Patilla del sensor | Pin de la placa (bloque IIC) | Para qué sirve |
+    |---|---|---|---|
+    | 🔴 Rojo | **VIN** | **V2** | Le da energía |
+    | ⚫ Negro | **GND** | **G** | El "menos" de la energía |
+    | 🟡 Amarillo | **SCL** | **19** | Marca el ritmo, como un metrónomo |
+    | 🔵 Azul | **SDA** | **20** | Por aquí viajan los datos |
 
-    Si cambias **VIN** y **GND**, el sensor se puede estropear. Si cambias **SCL** y **SDA**, no se rompe nada, pero el sensor no contesta.
+!!! danger "Rojo y negro: el error que rompe cosas"
+
+    Los cables de la **energía** (VIN, rojo) y de **GND** (negro) son los más importantes:
+
+    - **No los cambies de sitio.** Si VIN va a GND y GND a la energía, el sensor se puede quemar al enchufar.
+    - **No dejes que se toquen**, ni los unas entre ellos. Eso se llama **cortocircuito**, y puede romper la placa, la micro:bit o el puerto USB del ordenador.
+
+    Si algo se calienta o huele raro, **desenchufa enseguida** y avisa al adulto.
+
+Si cambias **SCL** y **SDA** (amarillo y azul), no se rompe nada, pero el sensor no contesta.
 
 !!! note "🧑 Con un adulto: la revisión"
 
-    Antes de enchufar, el adulto revisa los cuatro cables, uno por uno, y que el puente **V2** está en **3V3**.
+    Antes de enchufar, el adulto revisa los cuatro cables, uno por uno, comparando los colores con el dibujo. Empieza por el **rojo** y el **negro**. Comprueba también que el puente **V2** está en **3V3**.
 
 !!! info "¿Tu sensor es un BME280 o un BMP280?"
 
