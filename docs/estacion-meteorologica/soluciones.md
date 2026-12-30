@@ -137,7 +137,7 @@ Vuelve a la [etapa 4, paso 4](etapa-4-red-movil.md#paso-4-el-programa).
 
 ??? success "El programa entero"
 
-    Necesita las extensiones **modem-sim7000**, **BME280** y **hora-internet**.
+    Necesita las extensiones **modem-a7670**, **BME280** y **hora-internet**.
 
     ```typescript
     // La batería se mide en la etapa 5: de momento, este número es inventado.
@@ -146,7 +146,7 @@ Vuelve a la [etapa 4, paso 4](etapa-4-red-movil.md#paso-4-el-programa).
     modem.connect("APN_DE_LA_SIM", SerialPin.P15, SerialPin.P14)
 
     basic.forever(function () {
-        internetTime.setClockFromModem("APN_DE_LA_SIM")
+        internetTime.setClockFromModem()
         if (internetTime.isClockSet()) {
             modem.sendToThingSpeak(
                 "TU_CLAVE_DE_ESCRITURA",
@@ -172,7 +172,7 @@ Vuelve al [explorador de señal](explorador-de-senal.md).
 
 ??? success "El programa entero"
 
-    Necesita las extensiones **modem-sim7000**, **BME280** y **hora-internet**.
+    Necesita las extensiones **modem-a7670**, **BME280** y **hora-internet**.
 
     ```typescript
     modem.connect("APN_DE_LA_SIM", SerialPin.P15, SerialPin.P14)
@@ -189,7 +189,7 @@ Vuelve al [explorador de señal](explorador-de-senal.md).
 
     // B: un envío de prueba
     input.onButtonPressed(Button.B, function () {
-        internetTime.setClockFromModem("APN_DE_LA_SIM")
+        internetTime.setClockFromModem()
         modem.sendToThingSpeak(
             "TU_CLAVE_DE_ESCRITURA",
             internetTime.getUnixTimestampInSeconds(),

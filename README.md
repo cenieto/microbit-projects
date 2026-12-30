@@ -8,7 +8,7 @@ Instrucciones paso a paso para construir proyectos con la [micro:bit](https://mi
 
 | Proyecto | Descripción |
 |---|---|
-| [Estación meteorológica](https://cenieto.github.io/microbit-projects/estacion-meteorologica/) | Mide temperatura, presión y humedad, sube los datos a ThingSpeak y los muestra en Grafana. Se construye en 5 etapas: simulador, sensor por USB, wifi, red móvil LTE-M/NB-IoT y energía solar |
+| [Estación meteorológica](https://cenieto.github.io/microbit-projects/estacion-meteorologica/) | Mide temperatura, presión y humedad, sube los datos a ThingSpeak y los muestra en Grafana. Se construye en 5 etapas: simulador, sensor por USB, wifi, red móvil y energía solar |
 
 ## Estructura del repositorio
 

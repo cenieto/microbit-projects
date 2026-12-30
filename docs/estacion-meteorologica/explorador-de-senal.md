@@ -53,6 +53,8 @@ El número que sale al pulsar **A** va de 0 a 31. Es el mismo que da el comando 
     | 0 | ❌ Sin conectar |
     | 3 | 🚫 La red no le deja entrar |
 
+    `AT+CEREG?` pregunta por la red 4G. Si no está conectado, probad con `AT+CGREG?`, que pregunta por la 2G: los números significan lo mismo.
+
 ## La prueba de envío
 
 Tener señal no garantiza que los datos lleguen. En el sitio de la estación:
@@ -61,9 +63,9 @@ Tener señal no garantiza que los datos lleguen. En el sitio de la estación:
 2. Cuenta cuántas veces ha salido el ✔.
 3. En casa, comprueba en ThingSpeak que han llegado los mismos.
 
-!!! note "🧑 Con un adulto: los dos tipos de red"
+!!! note "🧑 Con un adulto: ¿4G o 2G?"
 
-    El módem sabe usar **LTE-M** y **NB-IoT**. El adulto elige una desde el ordenador (`AT+CMNB=1` es LTE-M y `AT+CMNB=2` es NB-IoT). Repetid la prueba con cada una y apuntad cuál va mejor.
+    El módem elige solo: usa **4G** y, donde no llega, **2G**. Para saber cuál usa en el huerto, conectadlo al ordenador y escribid `AT+CPSI?`: en la respuesta pone `LTE` si es 4G y `GSM` si es 2G. Apuntadlo en la ficha. Si es 2G, buscad un sitio mejor para la antena: esa red es antigua y las compañías la van a apagar.
 
 ## Apunta los resultados
 
@@ -75,7 +77,7 @@ Todo va en el **apartado 6** de la [ficha de diseño](ficha-de-diseno.md): la se
 |---|---|
 | 🟢 Señal de 15 o más y llegan 9 o 10 envíos | ¡Perfecto! Se puede instalar ahí |
 | 🟡 Señal de 10 a 14 y los envíos llegan | Vale, pero pon la antena lo más alta posible |
-| 🔴 Señal de menos de 10, o se conecta y se desconecta | Probad con la antena más alta, en otro sitio o con el otro tipo de red |
+| 🔴 Señal de menos de 10, o se conecta y se desconecta | Probad con la antena más alta o en otro sitio |
 | ❌ No se conecta nunca | El adulto habla con la empresa de la SIM o prueba otra SIM |
 
 !!! tip "Prueba final de 24 horas"
