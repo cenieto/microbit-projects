@@ -114,7 +114,7 @@ Antes de instalar tu equipo, mide si llega la red de móviles. Cómo se hace est
 | Fecha y tiempo que hace | |
 | Altura de la antena (m) | |
 | Empresa de la tarjeta SIM | |
-| Tipo de red (LTE-M o NB-IoT) | |
+| Tipo de red (4G o 2G) | |
 
 **La señal en cada punto.** Pulsa **A** y apunta el número. Pon al lado un ✔ si está conectado y una ✖ si no.
 
@@ -127,12 +127,12 @@ Antes de instalar tu equipo, mide si llega la red de móviles. Cómo se hace est
 
 De 15 a 31 es buena; de 10 a 14, aceptable; menos de 10, floja. Un 99 quiere decir que el módem no la sabe.
 
-**La prueba de envío.** Pulsa **B** 10 veces, con 20 segundos entre una y otra. Si probáis los dos tipos de red, rellena las dos filas.
+**La prueba de envío.** Pulsa **B** 10 veces, con 20 segundos entre una y otra. Si probáis en dos puntos, rellena las dos filas.
 
 | Tipo de red | Punto | Envíos con ✔ (de 10) | Han llegado a ThingSpeak (de 10) |
 |---|---|---|---|
-| LTE-M | | | |
-| NB-IoT | | | |
+| | | | |
+| | | | |
 
 **Mi conclusión:**
 
@@ -140,7 +140,7 @@ De 15 a 31 es buena; de 10 a 14, aceptable; menos de 10, floja. Un 99 quiere dec
 |---|---|
 | ¿En qué punto hay mejor señal? | |
 | ¿A qué hora ha sido peor? | |
-| ¿Dónde pongo el equipo y con qué tipo de red? | |
+| ¿Dónde pongo el equipo? | |
 
 ## 7. Etapa 4: ¿llegan todos los mensajes?
 

@@ -47,8 +47,8 @@ Usa cables **de los mismos colores que los dibujos** de estas instrucciones. As�
 | ⚫ **Negro** | El "menos" de la energía (GND, G) |
 | 🟡 **Amarillo** | SCL, del sensor |
 | 🔵 **Azul** | SDA, del sensor |
-| 🟢 **Verde** | RXD, del módem (etapa 4) |
-| 🟠 **Naranja** | TXD, del módem (etapa 4) |
+| 🟢 **Verde** | RX, del módem (etapa 4) |
+| 🟠 **Naranja** | TX, del módem (etapa 4) |
 
 El color no cambia lo que hace el cable: por dentro son todos iguales. **¿Te falta un color?** Usa otro y apúntalo en tu cuaderno. Pero guarda siempre el **rojo** para la energía y el **negro** para GND.
 
