@@ -1,0 +1,1279 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cenieto.github.io/microbit-projects/estacion-meteorologica/etapa-4-red-movil/">
+      
+      
+        <link rel="prev" href="../etapa-3-wifi/">
+      
+      
+        <link rel="next" href="../explorador-de-senal/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.7">
+    
+    
+      
+        <title>Etapa 4: la red de móviles - Proyectos con micro:bit</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.f2e4d321.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inconsolata:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inconsolata";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/makecode-blocks.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#etapa-4-la-red-de-moviles" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Proyectos con micro:bit" class="md-header__button md-logo" aria-label="Proyectos con micro:bit" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Proyectos con micro:bit
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Etapa 4: la red de móviles
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cenieto/microbit-projects" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Proyectos con micro:bit" class="md-nav__button md-logo" aria-label="Proyectos con micro:bit" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Proyectos con micro:bit
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cenieto/microbit-projects" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Inicio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Estación Meteorológica
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Estación Meteorológica
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Presentación
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antes-de-empezar/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Antes de empezar
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-0-thingspeak/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 0: ThingSpeak
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-1-simulador/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 1: el simulador
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-2-sensor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 2: el sensor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-3-wifi/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 3: el wifi
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Etapa 4: la red de móviles
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 4: la red de móviles
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-necesitas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Qué necesitas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-1-prepara-el-modem" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 1: prepara el módem
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-2-habla-con-el-modem" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 2: habla con el módem
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-3-conecta-el-modem-a-la-microbit" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 3: conecta el módem a la micro:bit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-4-el-programa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 4: el programa
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Paso 4: el programa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anade-la-extension-del-modem" class="md-nav__link">
+    <span class="md-ellipsis">
+      Añade la extensión del módem
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#al-iniciar-conecta-el-modem" class="md-nav__link">
+    <span class="md-ellipsis">
+      Al iniciar: conecta el módem
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#para-siempre-pregunta-la-hora-y-manda-las-medidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Para siempre: pregunta la hora y manda las medidas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pasa-el-programa-a-la-microbit" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pasa el programa a la micro:bit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-hora" class="md-nav__link">
+    <span class="md-ellipsis">
+      La hora en esta etapa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#si-algo-falla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Si algo falla
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-5-explora-la-senal" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 5: explora la señal
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lo-has-conseguido" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¿Lo has conseguido?
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explorador-de-senal/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Explorador de señal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-5-energia-solar/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 5: la energía del sol
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ficha-de-diseno/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ficha de diseño
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../soluciones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Soluciones de los retos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-necesitas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Qué necesitas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-1-prepara-el-modem" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 1: prepara el módem
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-2-habla-con-el-modem" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 2: habla con el módem
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-3-conecta-el-modem-a-la-microbit" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 3: conecta el módem a la micro:bit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-4-el-programa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 4: el programa
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Paso 4: el programa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anade-la-extension-del-modem" class="md-nav__link">
+    <span class="md-ellipsis">
+      Añade la extensión del módem
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#al-iniciar-conecta-el-modem" class="md-nav__link">
+    <span class="md-ellipsis">
+      Al iniciar: conecta el módem
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#para-siempre-pregunta-la-hora-y-manda-las-medidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Para siempre: pregunta la hora y manda las medidas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pasa-el-programa-a-la-microbit" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pasa el programa a la micro:bit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-hora" class="md-nav__link">
+    <span class="md-ellipsis">
+      La hora en esta etapa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#si-algo-falla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Si algo falla
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-5-explora-la-senal" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 5: explora la señal
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lo-has-conseguido" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¿Lo has conseguido?
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="etapa-4-la-red-de-moviles">Etapa 4: la red de móviles<a class="headerlink" href="#etapa-4-la-red-de-moviles" title="Permanent link">&para;</a></h1>
+<p>En el huerto no hay wifi. La solución es un <strong>módem</strong>: un aparato que se conecta a la red de móviles, como un teléfono, y que lleva una tarjeta <strong>SIM</strong>. Usa el <strong>4G</strong>, la misma red que los móviles. Donde no hay 4G, usa la red antigua, el <strong>2G</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">🧑 Esta etapa la dirige el adulto</p>
+<p>El módem es la parte más difícil del proyecto. El adulto elige la tarjeta SIM, conecta la alimentación y lo prueba desde el ordenador. <strong>El programa lo haces tú</strong>, con bloques. Tus pasos llevan tu nombre: 🧒 <strong>Tú</strong>.</p>
+</div>
+<p>🎬 ¿Prefieres verlo primero? Busca el vídeo de esta etapa en el <a href="https://www.youtube.com/@robotica-o7h" target="_blank">canal de Roby</a>, el robot cartero.</p>
+<h2 id="que-necesitas">Qué necesitas<a class="headerlink" href="#que-necesitas" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La micro:bit V2</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La placa de expansión <strong>Keyestudio</strong> y el sensor BME280, conectados como en la <a href="../etapa-2-sensor/#paso-1-conecta-el-sensor">etapa 2</a></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El módem <strong>Waveshare A7670E Cat-1 HAT</strong> con su antena LTE</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Una tarjeta SIM con datos por 4G, <strong>sin PIN</strong></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 3 cables Dupont hembra-hembra para el módem: uno <strong>verde</strong>, uno <strong>naranja</strong> y uno <strong>negro</strong></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un cargador USB de 5 V y 2 A con dos puertos (o dos cargadores)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 2 cables USB: uno para la placa Keyestudio y otro para el módem, que es <strong>USB-C</strong></li>
+</ul>
+<p>La placa wifi de la etapa 3 <strong>no se usa</strong> aquí.</p>
+<div class="admonition danger">
+<p class="admonition-title">La regla del módem</p>
+<p><strong>Nunca enciendas el módem sin la antena puesta.</strong> Se puede estropear.</p>
+</div>
+<h2 id="paso-1-prepara-el-modem">Paso 1: prepara el módem<a class="headerlink" href="#paso-1-prepara-el-modem" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">🧑 Con un adulto: la antena y la SIM</p>
+<ul>
+<li>La antena se conecta al círculo dorado que pone <strong>LTE</strong>. No se enrosca: se pone encima, bien centrada, y se aprieta recto hasta que hace <strong>clic</strong>. Es muy delicada: ponedla una vez y no la quitéis.</li>
+<li>Si la SIM pide <strong>PIN</strong>, quitádselo antes en un teléfono, en los ajustes de seguridad. El módem no sabe escribirlo.</li>
+</ul>
+</div>
+<ol>
+<li>🧒 <strong>Tú</strong>: dale la vuelta al módem y mete la tarjeta SIM en su ranura, con el adulto mirando.</li>
+<li>
+<p>🧒 <strong>Tú</strong>: busca los <strong>dos puentes amarillos</strong>, al lado del conector USB. Son unas piezas que unen dos patillas. Comprueba que están así:</p>
+<p><img alt="Los dos puentes amarillos del módem: el de arriba une VCC y 3V3, y el de abajo une 3V3 y PWR. Las patillas 5V y P4 quedan libres" src="../imagenes/etapa-4-puentes-modem.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Puente</th>
+<th>Une</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El de arriba</td>
+<td><strong>VCC</strong> y <strong>3V3</strong></td>
+<td>El módem habla a 3,3 V, igual que la micro:bit</td>
+</tr>
+<tr>
+<td>El de abajo</td>
+<td><strong>3V3</strong> y <strong>PWR</strong></td>
+<td>El módem se enciende solo al enchufarlo</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">Nunca VCC con 5V</p>
+<p>Si el puente de arriba une <strong>VCC</strong> y <strong>5V</strong>, el módem habla demasiado fuerte y <strong>puede romper la micro:bit</strong>. Si no está como en el dibujo, avisa al adulto y no enchufes nada.</p>
+</div>
+<h2 id="paso-2-habla-con-el-modem">Paso 2: habla con el módem<a class="headerlink" href="#paso-2-habla-con-el-modem" title="Permanent link">&para;</a></h2>
+<p>Antes de conectarlo a la micro:bit, vais a hablar con el módem desde el ordenador. Se le escriben <strong>comandos AT</strong>, que son órdenes cortas que empiezan por <code>AT</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">🧑 Con un adulto</p>
+<ul>
+<li>Conectad el módem al ordenador con su cable USB. Se enciende la luz <strong>PWR</strong> y, unos segundos después, la luz <strong>NET</strong>.</li>
+<li>En Windows puede hacer falta instalar el <em>driver</em> USB, que está en la <a href="https://www.waveshare.com/wiki/A7670E_Cat-1_HAT" target="_blank">página del módem</a> de Waveshare. Después, el <strong>Administrador de dispositivos</strong> enseña varios puertos COM nuevos: el bueno es el que lleva <strong>AT</strong> en el nombre.</li>
+<li>Abrid ese puerto con un programa de terminal, por ejemplo PuTTY, a 115200 baudios.</li>
+<li><strong>Cuidado con los datos de la SIM</strong>: Windows puede ver el módem como una conexión a internet y gastarlos. Si aparece una red nueva al enchufarlo, desactivadla.</li>
+</ul>
+</div>
+<p>🧒 <strong>Tú</strong>: escribe estos comandos uno a uno, pulsa <strong>Intro</strong> después de cada uno y apunta la respuesta en tu cuaderno:</p>
+<table>
+<thead>
+<tr>
+<th>Escribe</th>
+<th>Qué le preguntas</th>
+<th>Respuesta buena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AT</code></td>
+<td>¿Me oyes?</td>
+<td><code>OK</code></td>
+</tr>
+<tr>
+<td><code>AT+CPIN?</code></td>
+<td>¿Tienes bien la SIM?</td>
+<td><code>READY</code></td>
+</tr>
+<tr>
+<td><code>AT+CSQ</code></td>
+<td>¿Cuánta señal tienes?</td>
+<td>Un número de 10 o más (mira <a href="../explorador-de-senal/#como-leer-la-senal">cómo leer la señal</a>)</td>
+</tr>
+<tr>
+<td><code>AT+CEREG?</code></td>
+<td>¿Te has conectado a la red 4G?</td>
+<td>El segundo número es un <code>1</code> o un <code>5</code></td>
+</tr>
+</tbody>
+</table>
+<p>Si <code>AT+CPIN?</code> contesta <code>SIM PIN</code>, la tarjeta todavía pide el PIN.</p>
+<h2 id="paso-3-conecta-el-modem-a-la-microbit">Paso 3: conecta el módem a la micro:bit<a class="headerlink" href="#paso-3-conecta-el-modem-a-la-microbit" title="Permanent link">&para;</a></h2>
+<div class="admonition danger">
+<p class="admonition-title">Con todo desenchufado</p>
+<p>Quita los cables USB de la micro:bit, de la placa Keyestudio y del módem antes de conectar nada.</p>
+</div>
+<ol>
+<li>Saca la micro:bit de la placa wifi y pínchala en la placa <strong>Keyestudio</strong>.</li>
+<li>Conecta el sensor BME280 al bloque <strong>IIC</strong>, igual que en la <a href="../etapa-2-sensor/#paso-1-conecta-el-sensor">etapa 2</a>, con el puente <strong>V2</strong> en <strong>3V3</strong>.</li>
+<li>
+<p>Une el módem con la placa Keyestudio con tres cables. En el módem, usa la fila de <strong>patillas amarillas</strong>: cada una lleva su nombre escrito. Cada pin de la placa tiene una fila de tres patillas: la señal, que lleva el número del pin; la energía, y la <strong>G</strong>. Usa <strong>los mismos colores que el dibujo</strong>:</p>
+<p><img alt="El módem en la placa Keyestudio: RX con cable verde a la señal del pin 15, TX con cable naranja a la señal del pin 14 y GND con cable negro a una patilla G. La patilla 5V del módem no se usa" src="../imagenes/etapa-4-modem-keyestudio.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Color del cable</th>
+<th>Módem</th>
+<th>Placa Keyestudio</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🟢 Verde</td>
+<td><strong>RX</strong></td>
+<td>Señal del pin <strong>15</strong></td>
+<td>Por aquí el módem <strong>escucha</strong> a la micro:bit</td>
+</tr>
+<tr>
+<td>🟠 Naranja</td>
+<td><strong>TX</strong></td>
+<td>Señal del pin <strong>14</strong></td>
+<td>Por aquí el módem <strong>contesta</strong></td>
+</tr>
+<tr>
+<td>⚫ Negro</td>
+<td><strong>GND</strong></td>
+<td>Una patilla <strong>G</strong></td>
+<td>El "menos" de la energía, que comparten los dos</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">Cuidado con la patilla 5V del módem</p>
+<p>En el módem, <strong>GND está justo al lado de 5V</strong>. Lee el nombre antes de poner cada cable: a la patilla <strong>5V</strong> no se conecta nada.</p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">GND, solo a la G</p>
+<p>Si el cable negro va a una patilla de <strong>energía</strong> en lugar de a la <strong>G</strong>, se produce un <strong>cortocircuito</strong>: se pueden romper el módem, la placa y la micro:bit. Comprueba ese cable dos veces antes de enchufar.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">🧑 Con un adulto: la energía</p>
+<ul>
+<li>La placa Keyestudio y el módem llevan <strong>un cable USB cada uno</strong>, los dos al cargador. En algunos momentos el módem gasta tanto que la micro:bit no podría con él.</li>
+<li><strong>No conectéis</strong> el pin de 5 V del módem a la placa Keyestudio, ni nada del módem al pin 3V de la micro:bit.</li>
+<li>Usad un cargador que dé <strong>2 A</strong> o más para el módem. Si se apaga y se enciende justo al enviar, le falta energía: probad con otro cargador o con otro cable.</li>
+<li>Antes de enchufar, mirad otra vez los dos puentes amarillos del paso 1.</li>
+<li>Revisad los cables antes de enchufar, comparando los colores con los dibujos. Los primeros, el <strong>negro</strong> del módem y el <strong>rojo</strong> y el <strong>negro</strong> del sensor. Y recordad la regla: <strong>la antena, siempre puesta</strong>.</li>
+</ul>
+</div>
+<h2 id="paso-4-el-programa">Paso 4: el programa<a class="headerlink" href="#paso-4-el-programa" title="Permanent link">&para;</a></h2>
+<p>El módem solo entiende comandos AT, los que escribiste en el paso 2. Pero no tienes que programarlos: una <strong>extensión</strong> los escribe por ti.</p>
+<h3 id="anade-la-extension-del-modem">Añade la extensión del módem<a class="headerlink" href="#anade-la-extension-del-modem" title="Permanent link">&para;</a></h3>
+<ol>
+<li>🧒 <strong>Tú</strong>: abre tu proyecto en MakeCode y pulsa <strong>Extensiones</strong>.</li>
+<li>
+<p>Pega este enlace <strong>entero</strong> en el buscador y pulsa <span class="keys"><kbd class="key-enter">Enter</kbd></span>:</p>
+<div class="highlight"><pre><span></span><code>https://github.com/cenieto/microbit-projects-extensions/modem-a7670
+</code></pre></div>
+</li>
+<li>
+<p>Aparece la categoría <strong>Módem</strong>. Las extensiones <strong>BME280</strong> y <strong>Hora de internet</strong> ya las tienes de las etapas anteriores. Si el bloque <strong>poner en hora por el módem</strong> te pide un APN, tu <strong>Hora de internet</strong> es antigua: quítala y vuelve a añadirla.</p>
+</li>
+<li>Quita los bloques del wifi (<strong>ESP8266_IoT</strong>): en esta etapa no se usan. La micro:bit solo puede hablar con uno de los dos.</li>
+</ol>
+<h3 id="al-iniciar-conecta-el-modem">Al iniciar: conecta el módem<a class="headerlink" href="#al-iniciar-conecta-el-modem" title="Permanent link">&para;</a></h3>
+<p>🧒 <strong>Tú</strong>: deja la variable de la batería, con su <code>3.9</code>, y pon el bloque <strong>conectar el módem</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Hueco</th>
+<th>Qué pones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>APN</td>
+<td>El APN de la tarjeta SIM. Os lo dice el adulto</td>
+</tr>
+<tr>
+<td>RX del módem en</td>
+<td><strong>P15</strong></td>
+</tr>
+<tr>
+<td>TX del módem en</td>
+<td><strong>P14</strong></td>
+</tr>
+</tbody>
+</table>
+<p>El <strong>APN</strong> es el nombre de la puerta de entrada a internet de tu tarjeta SIM. Lo dice la empresa de la tarjeta.</p>
+<p>Mientras se conecta, la micro:bit dibuja una <strong>antena</strong>. Puede tardar un par de minutos. Después sale un <strong>✔</strong> si lo ha conseguido, o una <strong>✖</strong> si no.</p>
+<h3 id="para-siempre-pregunta-la-hora-y-manda-las-medidas">Para siempre: pregunta la hora y manda las medidas<a class="headerlink" href="#para-siempre-pregunta-la-hora-y-manda-las-medidas" title="Permanent link">&para;</a></h3>
+<p>🧒 <strong>Tú</strong>:</p>
+<ol>
+<li>Pon <strong>poner en hora por el módem</strong>, de <strong>Hora de internet</strong>.</li>
+<li>Debajo, pon un bloque <strong>si</strong> con <strong>está en hora</strong> como condición.</li>
+<li>
+<p><strong>Dentro del si</strong>, pon <strong>enviar a ThingSpeak</strong>, de <strong>Módem</strong>, y rellénalo:</p>
+<table>
+<thead>
+<tr>
+<th>Hueco</th>
+<th>Qué pones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clave de escritura</td>
+<td>La clave del canal. La escribe el adulto</td>
+</tr>
+<tr>
+<td>campo 1</td>
+<td><strong>hora real</strong></td>
+</tr>
+<tr>
+<td>campo 2</td>
+<td><strong>temperature</strong>, en <strong>C</strong></td>
+</tr>
+<tr>
+<td>campo 3</td>
+<td><strong>pressure</strong>, en <strong>hPa</strong></td>
+</tr>
+<tr>
+<td>campo 4</td>
+<td><strong>humidity</strong></td>
+</tr>
+<tr>
+<td>campo 5</td>
+<td>Tu variable de la batería</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Debajo, pon un <strong>si ... si no</strong> con <strong>el último envío ha llegado</strong> como condición. Si es verdad, muestra un <strong>✔</strong>. Si no, una <strong>✖</strong>.</p>
+</li>
+<li>Termina con una <strong>pausa</strong> de <strong>15 minutos</strong>: <code>900000</code> milisegundos. Va dentro del primer <strong>si</strong>.</li>
+</ol>
+<details class="tip">
+<summary>¿No te sale? El programa entero</summary>
+<p>Inténtalo tú primero. Si te atascas, compáralo con el de las <a href="../soluciones/#etapa-4">soluciones</a>.</p>
+</details>
+<div class="admonition info">
+<p class="admonition-title">Pruébalo antes en el simulador</p>
+<p>El simulador no tiene módem, pero los bloques hacen como si todo fuera bien. En la <strong>consola</strong> verás lo que se enviaría: <code>ThingSpeak: field1=...</code>. ¿Está cada medida en su campo?</p>
+</div>
+<h3 id="pasa-el-programa-a-la-microbit">Pasa el programa a la micro:bit<a class="headerlink" href="#pasa-el-programa-a-la-microbit" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Desenchufa del cargador la placa Keyestudio y el módem, y saca la micro:bit de la placa.</li>
+<li>Conéctala al ordenador con su cable USB y pulsa <strong>Descargar</strong> en MakeCode.</li>
+<li>Vuelve a pincharla en la placa Keyestudio.</li>
+<li>Enchufa primero el <strong>módem</strong>, con la antena puesta, y después la <strong>placa</strong>.</li>
+</ol>
+<h3 id="la-hora">La hora en esta etapa<a class="headerlink" href="#la-hora" title="Permanent link">&para;</a></h3>
+<p>Aquí no hay wifi, así que la pregunta a internet la hace el <strong>módem</strong>. El bloque <strong>poner en hora por el módem</strong> le manda los comandos AT, entiende la respuesta y pone en hora la micro:bit. Está dentro de <strong>para siempre</strong>, así que la pregunta antes de cada envío.</p>
+<p>Mientras espera, la micro:bit dibuja un <strong>reloj</strong>. Si sale un <strong>✔</strong>, ya está en hora. Si sale una <strong>✖</strong>, no lo ha conseguido y vuelve a intentarlo.</p>
+<h3 id="si-algo-falla">Si algo falla<a class="headerlink" href="#si-algo-falla" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Lo que ves</th>
+<th>Qué mirar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sale una <strong>✖</strong> después de la <strong>antena</strong></td>
+<td>¿Está encendida la luz <strong>PWR</strong> del módem? ¿Están bien los cables de <strong>RX</strong> y <strong>TX</strong>, o cambiados de sitio? ¿Tiene PIN la SIM? ¿Está bien escrito el APN? ¿Hay señal?</td>
+</tr>
+<tr>
+<td>Sale una <strong>✖</strong> después del <strong>reloj</strong></td>
+<td>El módem no ha conseguido la hora. Mira la señal y el APN. Lo vuelve a intentar solo</td>
+</tr>
+<tr>
+<td>Sale una <strong>✖</strong> después del <strong>envío</strong></td>
+<td>ThingSpeak no ha guardado la medida. Revisa la clave de escritura y que haya al menos 15 segundos entre envíos</td>
+</tr>
+</tbody>
+</table>
+<h2 id="paso-5-explora-la-senal">Paso 5: explora la señal<a class="headerlink" href="#paso-5-explora-la-senal" title="Permanent link">&para;</a></h2>
+<p>Antes de llevar la estación al huerto, hay que saber si allí llega la red. Haced el ensayo del <a href="../explorador-de-senal/">explorador de señal</a> y apuntad los resultados en el apartado 6 de la <a href="../ficha-de-diseno/">ficha de diseño</a>.</p>
+<h2 id="lo-has-conseguido">¿Lo has conseguido?<a class="headerlink" href="#lo-has-conseguido" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Al encender la estación, sale el ✔ después de la antena.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Antes de instalar nada, medisteis la señal en el huerto y el apartado 6 de la <a href="../ficha-de-diseno/">ficha de diseño</a> está relleno.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ThingSpeak recibe datos <strong>con el wifi de casa apagado</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El Field 1 se parece al timestamp de <a href="https://www.unixtimestamp.com/">unixtimestamp.com</a>: el módem ha preguntado bien la hora.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Durante un día, contaste cuántos envíos se perdieron y lo apuntaste en el apartado 7 de la <a href="../ficha-de-diseno/">ficha de diseño</a>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../etapa-3-wifi/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Etapa 3: el wifi">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Etapa 3: el wifi
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../explorador-de-senal/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Explorador de señal">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Explorador de señal
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.footer"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.caa56a14.min.js"></script>
+      
+        <script src="../../javascripts/makecode-blocks.js"></script>
+      
+    
+  </body>
+</html>

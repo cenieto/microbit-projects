@@ -1,0 +1,1215 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cenieto.github.io/microbit-projects/estacion-meteorologica/etapa-3-wifi/">
+      
+      
+        <link rel="prev" href="../etapa-2-sensor/">
+      
+      
+        <link rel="next" href="../etapa-4-red-movil/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.7">
+    
+    
+      
+        <title>Etapa 3: el wifi - Proyectos con micro:bit</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.f2e4d321.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inconsolata:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inconsolata";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/makecode-blocks.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#etapa-3-sin-ordenador-con-el-wifi-de-casa" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Proyectos con micro:bit" class="md-header__button md-logo" aria-label="Proyectos con micro:bit" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Proyectos con micro:bit
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Etapa 3: el wifi
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cenieto/microbit-projects" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Proyectos con micro:bit" class="md-nav__button md-logo" aria-label="Proyectos con micro:bit" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Proyectos con micro:bit
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cenieto/microbit-projects" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Inicio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Estación Meteorológica
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Estación Meteorológica
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Presentación
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antes-de-empezar/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Antes de empezar
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-0-thingspeak/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 0: ThingSpeak
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-1-simulador/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 1: el simulador
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-2-sensor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 2: el sensor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Etapa 3: el wifi
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 3: el wifi
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-necesitas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Qué necesitas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-1-monta-las-placas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 1: monta las placas
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Paso 1: monta las placas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conecta-el-sensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conecta el sensor
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-2-cambia-el-programa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 2: cambia el programa
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Paso 2: cambia el programa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anade-la-extension-del-wifi" class="md-nav__link">
+    <span class="md-ellipsis">
+      Añade la extensión del wifi
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#al-iniciar-conectate" class="md-nav__link">
+    <span class="md-ellipsis">
+      Al iniciar: conéctate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#para-siempre-pregunta-la-hora-y-manda-las-medidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Para siempre: pregunta la hora y manda las medidas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-hora" class="md-nav__link">
+    <span class="md-ellipsis">
+      La hora en esta etapa
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-3-pasa-el-programa-y-enchufa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 3: pasa el programa y enchufa
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-4-haz-un-ensayo-de-envio-directo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 4: haz un ensayo de envío directo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-5-comprueba-los-datos-en-thingspeak" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 5: comprueba los datos en ThingSpeak
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lo-has-conseguido" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¿Lo has conseguido?
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-4-red-movil/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 4: la red de móviles
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explorador-de-senal/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Explorador de señal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etapa-5-energia-solar/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etapa 5: la energía del sol
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ficha-de-diseno/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ficha de diseño
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../soluciones/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Soluciones de los retos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-necesitas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Qué necesitas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-1-monta-las-placas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 1: monta las placas
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Paso 1: monta las placas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conecta-el-sensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conecta el sensor
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-2-cambia-el-programa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 2: cambia el programa
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Paso 2: cambia el programa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anade-la-extension-del-wifi" class="md-nav__link">
+    <span class="md-ellipsis">
+      Añade la extensión del wifi
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#al-iniciar-conectate" class="md-nav__link">
+    <span class="md-ellipsis">
+      Al iniciar: conéctate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#para-siempre-pregunta-la-hora-y-manda-las-medidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Para siempre: pregunta la hora y manda las medidas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-hora" class="md-nav__link">
+    <span class="md-ellipsis">
+      La hora en esta etapa
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-3-pasa-el-programa-y-enchufa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 3: pasa el programa y enchufa
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-4-haz-un-ensayo-de-envio-directo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 4: haz un ensayo de envío directo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-5-comprueba-los-datos-en-thingspeak" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paso 5: comprueba los datos en ThingSpeak
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lo-has-conseguido" class="md-nav__link">
+    <span class="md-ellipsis">
+      ¿Lo has conseguido?
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="etapa-3-sin-ordenador-con-el-wifi-de-casa">Etapa 3: sin ordenador, con el wifi de casa<a class="headerlink" href="#etapa-3-sin-ordenador-con-el-wifi-de-casa" title="Permanent link">&para;</a></h1>
+<p>¡Adiós, ordenador! Ahora la micro:bit se conectará sola al wifi y mandará los datos directamente a ThingSpeak.</p>
+<p>🎬 ¿Prefieres verlo primero? Busca el vídeo de esta etapa en el <a href="https://www.youtube.com/@robotica-o7h" target="_blank">canal de Roby</a>, el robot cartero.</p>
+<h2 id="que-necesitas">Qué necesitas<a class="headerlink" href="#que-necesitas" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La micro:bit V2 y el sensor BME280</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La placa wifi <strong>ELECFREAKS IoT:bit</strong> (referencia N8123; la del fabricante es EF03426)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Los 4 cables de la etapa 2: rojo, negro, amarillo y azul</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El cable USB de la micro:bit, para programarla</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Otro cable USB para la IoT:bit</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un cargador USB de pared de 5 V</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">¿Tienes otra placa wifi?</p>
+<p>Seguro que hay otras que también funcionan. Tienen que ser para la micro:bit y llevar el chip wifi <strong>ESP8266</strong>. Estas instrucciones están hechas con la IoT:bit: con otra placa, pueden cambiar los pines y las extensiones. Pide ayuda al adulto.</p>
+</div>
+<h2 id="paso-1-monta-las-placas">Paso 1: monta las placas<a class="headerlink" href="#paso-1-monta-las-placas" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Saca la micro:bit de la placa Keyestudio y pínchala en la <strong>IoT:bit</strong>. Las dos placas usan el mismo conector, así que <strong>no se pueden usar a la vez</strong>.</li>
+<li>Conecta el sensor, como se explica aquí abajo.</li>
+</ol>
+<h3 id="conecta-el-sensor">Conecta el sensor<a class="headerlink" href="#conecta-el-sensor" title="Permanent link">&para;</a></h3>
+<div class="admonition danger">
+<p class="admonition-title">Con todo desenchufado</p>
+<p>Quita los cables USB de la micro:bit y de la IoT:bit antes de conectar nada.</p>
+</div>
+<p>En la placa Keyestudio buscabas las letras <strong>IIC</strong>. En la IoT:bit <strong>no lo pone en ningún sitio</strong>: busca estas letras y números, y usa los mismos colores que en los dibujos:</p>
+<table>
+<thead>
+<tr>
+<th>Color del cable</th>
+<th>Patilla del sensor</th>
+<th>Pin de la IoT:bit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 Rojo</td>
+<td><strong>VIN</strong></td>
+<td><strong>V</strong></td>
+</tr>
+<tr>
+<td>⚫ Negro</td>
+<td><strong>GND</strong></td>
+<td><strong>G</strong></td>
+</tr>
+<tr>
+<td>🟡 Amarillo</td>
+<td><strong>SCL</strong></td>
+<td><strong>19</strong></td>
+</tr>
+<tr>
+<td>🔵 Azul</td>
+<td><strong>SDA</strong></td>
+<td><strong>20</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Hay <strong>dos sitios</strong> donde hacerlo. Los dos funcionan igual: elige <strong>uno</strong>.</p>
+<p><strong>Opción A: los pines de colores de la derecha.</strong> Es la más fácil, porque sirven los mismos cables hembra-hembra de la etapa 2.</p>
+<p><img alt="Opción A: SCL con cable amarillo a la columna 19 de la fila S, SDA con cable azul a la columna 20 de la fila S, VIN con cable rojo a un pin de la fila V y GND con cable negro a un pin de la fila G" src="../imagenes/etapa-3-sensor-iotbit-pines.svg" /></p>
+<ul>
+<li><strong>SCL</strong> y <strong>SDA</strong> van a la fila <strong>amarilla (S)</strong>: SCL en la columna <strong>19</strong> y SDA en la <strong>20</strong>.</li>
+<li><strong>VIN</strong> va a cualquier pin de la fila <strong>roja (V)</strong>.</li>
+<li><strong>GND</strong> va a cualquier pin de la fila <strong>negra (G)</strong>.</li>
+</ul>
+<p><strong>Opción B: el conector negro del centro.</strong> Tiene agujeros en lugar de pines, así que hacen falta cables <strong>macho-hembra</strong>. Encima de cada columna pone <strong>G</strong>, <strong>V</strong>, <strong>19</strong> y <strong>20</strong>.</p>
+<p><img alt="Opción B: en el conector negro del centro, GND con cable negro a la columna G, VIN con cable rojo a la V, SCL con cable amarillo a la 19 y SDA con cable azul a la 20" src="../imagenes/etapa-3-sensor-iotbit-conector.svg" /></p>
+<div class="admonition danger">
+<p class="admonition-title">No pinches el sensor directamente en el conector negro</p>
+<p>Parece que encaja, pero sus patillas van en otro orden (<strong>VIN, GND</strong>...) y el conector empieza por <strong>G, V</strong>. La energía entraría al revés y el sensor se podría quemar. Usa siempre los cables.</p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Rojo y negro: el error que rompe cosas</p>
+<p>Los cables de la <strong>energía</strong> (VIN, rojo) y de <strong>GND</strong> (negro) son los más importantes:</p>
+<ul>
+<li><strong>No los cambies de sitio.</strong> Si VIN va a GND y GND a la energía, el sensor se puede quemar al enchufar.</li>
+<li><strong>No dejes que se toquen</strong>, ni los unas entre ellos. Eso se llama <strong>cortocircuito</strong>, y puede romper la placa, la micro:bit o el puerto USB del ordenador.</li>
+</ul>
+<p>Si algo se calienta o huele raro, <strong>desenchufa enseguida</strong> y avisa al adulto.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">🧑 Con un adulto: la revisión</p>
+<p>Antes de enchufar, el adulto revisa los cuatro cables, comparando los colores con el dibujo. Empieza por el <strong>rojo</strong> y el <strong>negro</strong>.</p>
+</div>
+<h2 id="paso-2-cambia-el-programa">Paso 2: cambia el programa<a class="headerlink" href="#paso-2-cambia-el-programa" title="Permanent link">&para;</a></h2>
+<p>Vas a partir del programa de la etapa 2. Ahora las medidas ya no se escriben en el cable: se mandan por el wifi.</p>
+<h3 id="anade-la-extension-del-wifi">Añade la extensión del wifi<a class="headerlink" href="#anade-la-extension-del-wifi" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Abre tu proyecto <code>estacion</code> en MakeCode y pulsa <strong>Extensiones</strong>.</li>
+<li>
+<p>Pega este enlace en el buscador, pulsa <span class="keys"><kbd class="key-enter">Enter</kbd></span> y elige la extensión:</p>
+<div class="highlight"><pre><span></span><code>https://github.com/elecfreaks/pxt-esp8266iot
+</code></pre></div>
+</li>
+<li>
+<p>Aparece la categoría <strong>ESP8266_IoT</strong>. Dentro tiene otra más, <strong>ThingSpeak</strong>. Sus bloques están en inglés.</p>
+</li>
+</ol>
+<p>Las extensiones <strong>BME280</strong> y <strong>Hora de internet</strong> ya las tienes de la etapa 2.</p>
+<h3 id="al-iniciar-conectate">Al iniciar: conéctate<a class="headerlink" href="#al-iniciar-conectate" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Quita <strong>poner en hora por el cable USB</strong>: ya no hay cable. Deja la variable de la batería, con su <code>3.9</code>.</li>
+<li>
+<p>Pon estos tres bloques, <strong>en este orden</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Qué escribes</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>set ESP8266</strong></td>
+<td>RX en <strong>P8</strong>, TX en <strong>P12</strong> y velocidad <strong>115200</strong></td>
+<td>Pone en marcha el módulo wifi</td>
+</tr>
+<tr>
+<td><strong>connect Wifi</strong></td>
+<td>En <strong>SSID</strong>, el nombre de tu wifi. En <strong>KEY</strong>, su contraseña</td>
+<td>Se conecta al wifi de casa</td>
+</tr>
+<tr>
+<td><strong>connect thingspeak</strong></td>
+<td>Nada</td>
+<td>Prepara el envío a ThingSpeak</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">🧑 Con un adulto: las claves</p>
+<p>El adulto escribe en los bloques el <strong>nombre del wifi</strong>, su <strong>contraseña</strong> y la <strong>clave de escritura</strong> de ThingSpeak. No hagas capturas de pantalla de esos bloques.</p>
+</div>
+<h3 id="para-siempre-pregunta-la-hora-y-manda-las-medidas">Para siempre: pregunta la hora y manda las medidas<a class="headerlink" href="#para-siempre-pregunta-la-hora-y-manda-las-medidas" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Quita la línea que se escribía por el cable (<strong>serial escribir línea</strong>) y su pausa.</li>
+<li>Pon <strong>poner en hora por wifi</strong>, de <strong>Hora de internet</strong>.</li>
+<li>Debajo, pon un bloque <strong>si</strong>, de <strong>Lógica</strong>, con <strong>está en hora</strong> como condición. Así no mandas nada si la micro:bit no sabe la hora.</li>
+<li>
+<p><strong>Dentro del si</strong>, pon <strong>set data to send ThingSpeak</strong>. Pulsa el <strong>+</strong> hasta que veas el Field 5 y rellénalo:</p>
+<table>
+<thead>
+<tr>
+<th>Hueco</th>
+<th>Qué pones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Write API key</td>
+<td>La clave de escritura</td>
+</tr>
+<tr>
+<td>Field 1</td>
+<td><strong>hora real</strong></td>
+</tr>
+<tr>
+<td>Field 2</td>
+<td><strong>temperature</strong>, en <strong>C</strong></td>
+</tr>
+<tr>
+<td>Field 3</td>
+<td><strong>pressure</strong>, en <strong>hPa</strong></td>
+</tr>
+<tr>
+<td>Field 4</td>
+<td><strong>humidity</strong></td>
+</tr>
+<tr>
+<td>Field 5</td>
+<td>Tu variable de la batería</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Debajo, todavía dentro del <strong>si</strong>, pon <strong>Upload data to ThingSpeak</strong>. Es el que manda las medidas.</p>
+</li>
+<li>Y al final del <strong>si</strong>, una <strong>pausa</strong> de <strong>15 minutos</strong>: <code>900000</code> milisegundos.</li>
+</ol>
+<details class="tip">
+<summary>¿No te sale? El programa entero</summary>
+<p>Inténtalo tú primero. Si te atascas, compáralo con el de las <a href="../soluciones/#etapa-3">soluciones</a>.</p>
+</details>
+<h3 id="la-hora">La hora en esta etapa<a class="headerlink" href="#la-hora" title="Permanent link">&para;</a></h3>
+<p>Ya no hay ordenador que le diga la hora, así que la micro:bit se la pregunta a un <strong>servicio de hora</strong>: un ordenador de internet que siempre la sabe. Son dos pasos:</p>
+<ol>
+<li><strong>Conectarse al wifi.</strong> Lo hacen los bloques de la extensión de la IoT:bit, con el nombre y la clave de tu wifi.</li>
+<li><strong>Preguntar la hora.</strong> Lo hace un solo bloque de <strong>Hora de internet</strong>: <strong>poner en hora por wifi</strong>. Está dentro de <strong>para siempre</strong>, así que la micro:bit la pregunta antes de cada envío.</li>
+</ol>
+<p><strong>No tienes que hacer nada al encenderla.</strong> Mientras espera, la micro:bit dibuja un <strong>reloj</strong>. Cuando sabe la hora, sale un <strong>✔</strong> y manda las medidas. Si sale una <strong>✖</strong>, no lo ha conseguido y vuelve a intentarlo ella sola.</p>
+<div class="admonition tip">
+<p class="admonition-title">Si sale una ✖ todo el rato</p>
+<p>No le llega la hora de internet. Comprueba que el wifi funciona, que el nombre y la clave están bien escritos y que la red es de <strong>2,4 GHz</strong>: la IoT:bit no ve las de 5 GHz.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">El orden importa</p>
+<p>El programa hace las cosas en este orden: <strong>1)</strong> enciende el módulo wifi, <strong>2)</strong> se conecta al wifi de casa, <strong>3)</strong> prepara ThingSpeak, y <strong>4)</strong> para siempre, cada 15 minutos, pregunta la hora y manda los datos. Si cambias el orden, no funcionará.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">🏆 Reto: el aviso del wifi</p>
+<p>Haz que <strong>las luces de la micro:bit</strong> avisen al encenderla: un ✔ si se ha conectado al wifi y una ✖ si no.</p>
+<details class="tip">
+<summary>Pista</summary>
+<p>En <strong>ESP8266_IoT</strong> hay un bloque que dice si el wifi está conectado: <strong>Wifi connected</strong>. ¿Con qué bloque de <strong>Lógica</strong> lo juntarías? ¿Y en qué parte del programa va?</p>
+</details>
+<p>¿Atascado? Mira las <a href="../soluciones/#reto-2">soluciones del reto 2</a>.</p>
+</div>
+<h2 id="paso-3-pasa-el-programa-y-enchufa">Paso 3: pasa el programa y enchufa<a class="headerlink" href="#paso-3-pasa-el-programa-y-enchufa" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Saca la micro:bit de la IoT:bit</strong> y conéctala directamente al ordenador para descargar el programa. Si lo haces con la IoT:bit puesta, puede fallar.</li>
+<li>Vuelve a pincharla en la IoT:bit.</li>
+<li>Enchufa el cargador de pared al <strong>USB de la IoT:bit</strong>, no al de la micro:bit.</li>
+<li>Pon el interruptor de la IoT:bit en <strong>ON</strong>.</li>
+</ol>
+<h2 id="paso-4-haz-un-ensayo-de-envio-directo">Paso 4: haz un ensayo de envío directo<a class="headerlink" href="#paso-4-haz-un-ensayo-de-envio-directo" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Con la micro:bit y la IoT:bit enchufadas al cargador, y <strong>el ordenador apagado o sin el programa abierto</strong>, espera a que la micro:bit envíe sus primeras medidas. Para el ensayo, deja la pausa en 1 minuto (<code>60000</code>).</li>
+<li>Mira las luces: primero sale el <strong>reloj</strong> y después el <strong>✔</strong>.</li>
+<li>Entra en ThingSpeak, abre tu canal y ve a <strong>Private View</strong>. Tienen que aparecer puntos nuevos, aunque el ordenador esté apagado. ¡Esa es la prueba de que la estación manda los datos sola!</li>
+</ol>
+<h2 id="paso-5-comprueba-los-datos-en-thingspeak">Paso 5: comprueba los datos en ThingSpeak<a class="headerlink" href="#paso-5-comprueba-los-datos-en-thingspeak" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Mira que cada medida ha caído en <strong>su</strong> campo, con el mismo mapeo de siempre: Field 2 la temperatura, Field 3 la presión, Field 4 la humedad y Field 5 la batería. Apúntalo en el apartado 4 de la <a href="../ficha-de-diseno/">ficha de diseño</a>.</li>
+<li>Pon la pausa en <strong>15 minutos</strong> (<code>900000</code>) y déjala un día entero. Apunta en el apartado 5 de la ficha si ha funcionado o qué ha fallado.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">¿Es la hora correcta?</p>
+<p>Mira el <code>field1</code> y compáralo con el timestamp de ahora en <a href="https://www.unixtimestamp.com/">unixtimestamp.com</a>, una web que enseña el timestamp Unix de este momento. Tienen que empezar por <strong>las mismas cifras</strong> y ser parecidos.</p>
+<p><strong>Es una comprobación aproximada.</strong> El número de la web sigue subiendo cada segundo y el de tu medida es de cuando se midió, así que nunca serán iguales. Una diferencia de unos minutos es normal. La hora de <code>field1</code> está en UTC, igual que la de la web.</p>
+</div>
+<h2 id="lo-has-conseguido">¿Lo has conseguido?<a class="headerlink" href="#lo-has-conseguido" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Al encenderla, la micro:bit enseña el reloj y después el ✔.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El ensayo de envío directo ha funcionado con el ordenador apagado.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Cada medida cae en su campo de ThingSpeak.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El Field 1 enseña la hora real de la medida y se parece al timestamp de unixtimestamp.com (la comprobación es aproximada).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ThingSpeak recibe un punto cada 15 minutos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Al día siguiente, en la gráfica no falta ningún punto.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Para probar más rápido</p>
+<p>Mientras pruebas, puedes cambiar la pausa a 1 minuto (<code>60000</code>). Pero <strong>nunca</strong> a menos de 15 segundos.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../etapa-2-sensor/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Etapa 2: el sensor">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Etapa 2: el sensor
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../etapa-4-red-movil/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Etapa 4: la red de móviles">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Etapa 4: la red de móviles
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.footer"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.caa56a14.min.js"></script>
+      
+        <script src="../../javascripts/makecode-blocks.js"></script>
+      
+    
+  </body>
+</html>
