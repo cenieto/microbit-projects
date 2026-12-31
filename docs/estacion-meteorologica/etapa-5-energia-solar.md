@@ -55,7 +55,7 @@ Una **powerbank** es una batería con conectores USB, como las que cargan el mó
 
 !!! info "¿Y si dura menos de 3 días?"
 
-    En invierno puede haber varios días seguidos de nubes. Si dura menos de 3 días, hace falta una powerbank más grande o enviar menos veces: cada 30 minutos en lugar de cada 15.
+    En invierno puede haber varios días seguidos de nubes. Si dura menos de 3 días, puede que la estación se apague en una semana nublada. Volverá cuando salga el sol, pero para evitarlo hace falta una powerbank más grande. Enviar menos veces ahorra poco: lo que más gasta es tener el módem encendido.
 
 ### La hora en esta etapa { #la-hora }
 
