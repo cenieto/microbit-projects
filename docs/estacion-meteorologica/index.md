@@ -17,7 +17,7 @@ Cada 15 minutos, la estación sube las medidas a internet. Desde el móvil puede
 - A **programar** la micro:bit con MakeCode.
 - A **conectar un sensor** y leer sus medidas.
 - Cómo viajan los datos por **internet**, por el **wifi** y por la **red de móviles**.
-- Cómo se aprovecha la **energía del sol** con un panel y unas baterías.
+- Cómo se aprovecha la **energía del sol** con un panel y una powerbank.
 - A trabajar como un **científico**: probar, medir, apuntar y mejorar.
 
 ## Cómo está organizado
@@ -32,7 +32,7 @@ Primero, en la **etapa 0**, preparas el sitio de internet donde se guardarán la
 
 No hay prisa. Cada etapa tiene que funcionar **un día entero** antes de pasar a la siguiente. Los resultados, como los datos que gasta la estación, se apuntan en la [ficha de diseño](ficha-de-diseno.md).
 
-Algunas partes las hace un adulto, como el módem y las baterías. Las instrucciones te avisan en cada paso de quién lo hace.
+Algunas partes las hace un adulto, como el módem y la powerbank. Las instrucciones te avisan en cada paso de quién lo hace.
 
 [Empezar a construir →](antes-de-empezar.md){ .md-button .md-button--primary }
 
@@ -84,4 +84,4 @@ micro:bit, pero sale una ✖. ¿Qué puedo revisar?
 
 !!! warning "La IA también se equivoca"
 
-    La IA puede darte una respuesta equivocada aunque parezca muy segura. Antes de cambiar cables o de tocar el módem o las baterías, **enséñale la respuesta a un adulto**. Y si algo que te dice no coincide con las instrucciones, haz caso a las instrucciones.
+    La IA puede darte una respuesta equivocada aunque parezca muy segura. Antes de cambiar cables o de tocar el módem o la powerbank, **enséñale la respuesta a un adulto**. Y si algo que te dice no coincide con las instrucciones, haz caso a las instrucciones.

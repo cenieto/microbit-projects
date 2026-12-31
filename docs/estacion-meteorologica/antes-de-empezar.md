@@ -49,6 +49,7 @@ Usa cables **de los mismos colores que los dibujos** de estas instrucciones. As�
 | 🔵 **Azul** | SDA, del sensor |
 | 🟢 **Verde** | RX, del módem (etapa 4) |
 | 🟠 **Naranja** | TX, del módem (etapa 4) |
+| 🟣 **Morado** | La medida de la batería (etapa 5) |
 
 El color no cambia lo que hace el cable: por dentro son todos iguales. **¿Te falta un color?** Usa otro y apúntalo en tu cuaderno. Pero guarda siempre el **rojo** para la energía y el **negro** para GND.
 

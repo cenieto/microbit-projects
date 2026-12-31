@@ -18,7 +18,7 @@ Antes de llevar la estación al huerto, hay que saber si allí llega la red de m
 
 - [ ] El módem con la antena puesta y la SIM
 - [ ] La micro:bit en la placa Keyestudio, con el sensor y el programa del explorador
-- [ ] Una batería externa USB con dos salidas, para el módem y la placa
+- [ ] Una powerbank con dos salidas USB, para el módem y la placa. Sirve la de la [etapa 5](etapa-5-energia-solar.md)
 - [ ] La [ficha de diseño](ficha-de-diseno.md) impresa y un lápiz
 - [ ] Un metro
 - [ ] El móvil, para hacer fotos de dónde estaba la antena
